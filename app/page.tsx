@@ -17,6 +17,7 @@ export default async function Home() {
   );
   return (
     <Dashboard
+      email={session.email}
       initial={rows}
       today={indiaMonth(new Date())}
       unavailable={!!error || rows.length !== data?.length}

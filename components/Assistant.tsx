@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Simulation } from "@/lib/validation/simulation";
 import { Button } from "./ui/button";
-import { Textarea } from "./ui/textarea";
+import { explanation } from "@/lib/validation/education";
 export function Assistant({
   path,
   data,
@@ -17,8 +17,7 @@ export function Assistant({
   cached?: string;
   onSaved: (value: string) => void;
 }) {
-  const [question, ask] = useState("");
-  const [result, set] = useState(cached || "");
+  const [result, set] = useState(explanation.safeParse(cached).data || "");
   const [busy, wait] = useState(false);
   async function run() {
     wait(true);
@@ -29,11 +28,11 @@ export function Assistant({
         body: JSON.stringify({
           simulation: data,
           simulationId: id,
-          question: path === "chat" ? question : undefined,
         }),
       });
       if (!response.ok) throw Error();
       const answer = (await response.json()).data;
+      explanation.parse(answer.text);
       if (answer.saved) onSaved(answer.text);
       set(
         answer.text +
@@ -53,21 +52,10 @@ export function Assistant({
           : ""}
         {demo
           ? "AI is disabled in the demo."
-          : "Sends hypothetical scenario details to OpenAI. Use synthetic examples only. AI responses may contain mistakes."}
+          : "Sends only categories, frequency and qualitative direction to OpenAI. Use synthetic examples only. AI responses may contain mistakes."}
       </p>
-      {path === "chat" && (
-        <Textarea
-          placeholder="Ask a credit education question"
-          maxLength={800}
-          value={question}
-          onChange={(e) => ask(e.target.value)}
-        />
-      )}
-      <Button
-        disabled={demo || busy || (path === "chat" && !question.trim())}
-        onClick={run}
-      >
-        {busy ? "Working…" : "Ask FinCreds AI"}
+      <Button disabled={demo || busy} onClick={run}>
+        {busy ? "Working…" : "Explain with AI"}
       </Button>
       <p className="whitespace-pre-wrap break-words" role="status">
         {result}

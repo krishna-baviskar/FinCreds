@@ -1,4 +1,4 @@
-﻿# Architecture
+# Architecture
 
 The server verifies the account, retrieves the latest 50 owned simulations and filters invalid snapshots. Dashboard edits stay local until saved. Server actions validate and write through a cookie-bound client. One PostgreSQL row stores the entire snapshot atomically. Concurrent updates use last-write-wins.
 
@@ -8,4 +8,4 @@ lib/engines/simulation.ts starts each point from the baseline. A one-time action
 
 The fresh migration defines fc_simulations.snapshot.baseScore as the sole baseline. Derived scores are recomputed. No score_model or parallel profile fields exist. fc_insights stores analysis, risk and plan text. The fc_record function locks the parent and compares snapshots before saving. Updates invalidate prior insights. SQL enforces shape and basic bounds. Zod validates complete schedules on application reads and writes. Type definitions are manually aligned pending schema access.
 
-Five thin routes share lib/ai/handler.ts. Custom scenario output passes strict validation before entering the engine. Commentary renders as plain text. Chat is single-turn and transient.
+Five thin routes share lib/ai/handler.ts. Custom scenario output passes strict validation before entering the engine. Commentary renders as plain text. Chat is transient. The last four question and answer pairs provide context for a follow-up.

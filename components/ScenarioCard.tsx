@@ -58,12 +58,14 @@ export function ScenarioCard({
       <div className="space-y-3">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-start gap-3 flex-1">
+          <div className="flex items-start gap-3 min-w-0 flex-1">
             <div className={`p-2 rounded-lg ${colorClass}`}>
               <Icon className="size-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="text-sm line-clamp-2">{scenario.action}</h3>
+              <h3 className="text-sm break-all">
+                <button aria-pressed={isSelected}>{scenario.action}</button>
+              </h3>
             </div>
           </div>
           <Button
@@ -81,12 +83,12 @@ export function ScenarioCard({
         </div>
 
         {/* Description */}
-        <p className="text-xs text-gray-600 line-clamp-2">
+        <p className="text-xs text-gray-600 break-words">
           {scenario.frequency} ? {scenario.description}
         </p>
 
         {/* Stats */}
-        <div className="flex items-center justify-between pt-3 border-t border-gray-200">
+        <div className="flex flex-wrap items-center justify-between pt-3 border-t border-gray-200">
           <div className="flex items-center gap-1">
             {scenario.impact > 0 ? (
               <ArrowUp className="size-4 text-green-600" />

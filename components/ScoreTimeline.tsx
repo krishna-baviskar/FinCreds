@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Card } from "./ui/card";
 import {
+  ReferenceDot,
   LineChart,
   Line,
   XAxis,
@@ -18,10 +20,15 @@ interface ScoreTimelineProps {
 }
 
 export function ScoreTimeline({ timeline, baseScore }: ScoreTimelineProps) {
+  const [index, select] = useState(0);
+  const [span, setSpan] = useState(24);
+  const point = timeline[index];
+  const first = Math.min(Math.floor(index / span) * span, 24 - span);
+  const visible = timeline.slice(first, first + span);
   return (
     <Card className="p-6">
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap gap-2 items-center justify-between">
           <div className="flex items-center gap-2">
             <Calendar className="size-5 text-blue-600" />
             <h2>Illustrative timeline</h2>
@@ -33,7 +40,7 @@ export function ScoreTimeline({ timeline, baseScore }: ScoreTimelineProps) {
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-blue-600 rounded-full" />
-              <span className="text-gray-600">24 months</span>
+              <span className="text-gray-600">{span} months</span>
             </div>
           </div>
         </div>
@@ -41,7 +48,7 @@ export function ScoreTimeline({ timeline, baseScore }: ScoreTimelineProps) {
         <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart
-              data={timeline}
+              data={visible}
               margin={{ top: 5, right: 20, left: 0, bottom: 60 }}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -60,7 +67,31 @@ export function ScoreTimeline({ timeline, baseScore }: ScoreTimelineProps) {
                 tick={{ fontSize: 12 }}
                 ticks={[300, 450, 600, 750, 850]}
               />
-              <Tooltip />
+              <Tooltip
+                labelFormatter={(label) =>
+                  [
+                    label,
+                    ...(visible.find((p) => p.label === label)?.events || []),
+                  ].join(" · ")
+                }
+                wrapperStyle={{
+                  maxWidth: 230,
+                  whiteSpace: "normal",
+                  overflowWrap: "anywhere",
+                }}
+              />
+              {visible
+                .filter((p) => p.events.length)
+                .map((p) => (
+                  <ReferenceDot
+                    key={p.label}
+                    x={p.label}
+                    y={p.score}
+                    r={7}
+                    fill="#d97706"
+                    stroke="white"
+                  />
+                ))}
 
               {/* Reference line for base score */}
               <ReferenceLine
@@ -111,6 +142,39 @@ export function ScoreTimeline({ timeline, baseScore }: ScoreTimelineProps) {
               />
             </LineChart>
           </ResponsiveContainer>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          {[6, 12, 24].map((n) => (
+            <button
+              className="rounded border px-3 py-1 aria-pressed:bg-teal-100"
+              key={n}
+              aria-pressed={span === n}
+              onClick={() => setSpan(n)}
+            >
+              {n} mo
+            </button>
+          ))}
+          <span className="text-xs text-amber-800">
+            Orange markers show actions
+          </span>
+        </div>
+        <input
+          aria-label="Timeline month"
+          className="w-full accent-teal-700"
+          type="range"
+          min="0"
+          max="23"
+          value={index}
+          onChange={(e) => select(e.target.valueAsNumber)}
+        />
+        <div
+          aria-live="polite"
+          className="rounded-lg bg-teal-50 p-4 break-words"
+        >
+          <b>
+            {point.label} · {point.score} points
+          </b>
+          <p>{point.events.join(" · ") || "No scheduled action"}</p>
         </div>
       </div>
     </Card>

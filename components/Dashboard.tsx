@@ -19,7 +19,14 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Assistant } from "./Assistant";
 import { Brand } from "./Brand";
 import { browser } from "@/lib/supabase/browser";
-import { logout } from "@/lib/auth-context";
+import { UserNav } from "./UserNav";
+import { ScenarioSelector } from "./ScenarioSelector";
+import { ScenarioEditor } from "./ScenarioEditor";
+import { SimulationHistory, type Entry } from "./SimulationHistory";
+import { AIAnalysisPanel } from "./AIAnalysisPanel";
+import { AIRiskAnalysis } from "./AIRiskAnalysis";
+import { AIActionPlan } from "./AIActionPlan";
+import { AICreditCoach } from "./AICreditCoach";
 import { save, remove } from "@/lib/supabase/actions";
 import {
   simulation,
@@ -29,24 +36,20 @@ import {
 } from "@/lib/validation/simulation";
 import { simulate } from "@/lib/engines/simulation";
 import { indiaDate } from "@/lib/config";
-type Entry = {
-  fc_insights?: { kind: string; content: string }[];
-  id: string;
-  updated_at: string;
-  snapshot: Simulation;
-};
+
 const tools = [
   ["analysis", "generate-analysis"],
   ["risks", "generate-risk-analysis"],
   ["plan", "generate-action-plan"],
-  ["coach", "chat"],
 ];
 export default function Dashboard({
+  email = "",
   today,
   initial,
   demo = false,
   unavailable = false,
 }: {
+  email?: string;
   today: string;
   initial: Entry[];
   demo?: boolean;
@@ -124,7 +127,13 @@ export default function Dashboard({
   async function saveSimulation() {
     busy(true);
     try {
-      const row = await save(data, simulationId);
+      const row = demo
+        ? {
+            id: simulationId || crypto.randomUUID(),
+            snapshot: data,
+            updated_at: new Date().toISOString(),
+          }
+        : await save(data, simulationId);
       if (!row) throw Error();
       setHistory([row, ...history.filter((r) => r.id !== row.id)]);
       setId(row.id);
@@ -135,13 +144,13 @@ export default function Dashboard({
       busy(false);
     }
   }
-  async function discard() {
-    if (!simulationId || !confirm("Delete this simulation?")) return;
+  async function discard(id: string) {
+    if (!id || !confirm("Delete this simulation?")) return;
     busy(true);
     try {
-      if (!(await remove(simulationId))) throw Error();
-      setHistory(history.filter((r) => r.id !== simulationId));
-      startNewSimulation();
+      if (!demo && !(await remove(id))) throw Error();
+      setHistory(history.filter((r) => r.id !== id));
+      if (id === simulationId) startNewSimulation();
     } catch {
       notify("Delete failed.");
     } finally {
@@ -151,7 +160,10 @@ export default function Dashboard({
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-emerald-50">
-      <div inert={saving} className="container mx-auto px-4 py-8 max-w-7xl">
+      <div
+        inert={saving}
+        className="container mx-auto px-4 pt-8 pb-24 max-w-7xl"
+      >
         <div>
           <div className="flex flex-wrap justify-between gap-4 mb-6">
             <Brand />
@@ -183,9 +195,7 @@ export default function Dashboard({
               )}
               <Button
                 onClick={saveSimulation}
-                disabled={
-                  demo || saving || (!simulationId && scenarios.length === 0)
-                }
+                disabled={saving || (!simulationId && scenarios.length === 0)}
                 className="bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700"
               >
                 {saving ? (
@@ -202,29 +212,36 @@ export default function Dashboard({
               </Button>
               {!demo && (
                 <>
-                  <button onClick={logout}>Sign out</button>
-                  {simulationId && <button onClick={discard}>Delete</button>}
+                  <UserNav email={email} />
+                  {simulationId && (
+                    <button onClick={() => discard(simulationId)}>
+                      Delete
+                    </button>
+                  )}
                 </>
               )}
             </div>
           </div>
           <p className="my-4 text-teal-900">
-            {demo ? "Synthetic demo ? Saving and AI disabled. " : ""}Educational
-            model only. These hypothetical points do not predict any bureau
-            score.
+            {demo
+              ? "Synthetic demo · Saves last until refresh. Live AI is off. "
+              : ""}
+            Educational model only. These hypothetical points do not predict any
+            bureau score.
           </p>
           {saveMessage && (
-            <Alert className="mb-4 bg-green-50 border-green-200">
+            <Alert className="mb-4 bg-white border-teal-200">
               <AlertDescription className="text-green-800">
                 {saveMessage}
               </AlertDescription>
             </Alert>
           )}
-          <div className="flex items-center gap-4">
-            <p className="text-gray-600">Starting points ? {start}</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="text-gray-600">Starting points · {start}</p>
             {editingScore ? (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <input
+                  aria-label="Starting points"
                   type="number"
                   min="300"
                   max="850"
@@ -261,6 +278,13 @@ export default function Dashboard({
           </div>
         </div>
 
+        <SimulationHistory
+          rows={history}
+          data={data}
+          active={simulationId}
+          load={loadSimulation}
+          discard={discard}
+        />
         {/* Dashboard Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           {/* Main Score Display */}
@@ -280,18 +304,18 @@ export default function Dashboard({
 
         {/* Main Content Tabs */}
         <Tabs defaultValue="scenarios" className="space-y-6">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-3 sm:grid-cols-5 h-auto">
+          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-2 sm:grid-cols-4 h-auto">
             <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
             <TabsTrigger value="analysis">Analysis</TabsTrigger>
             <TabsTrigger value="risks">Risks</TabsTrigger>
             <TabsTrigger value="plan">Action Plan</TabsTrigger>
-            <TabsTrigger value="coach">Coach</TabsTrigger>
           </TabsList>
           <TabsContent value="scenarios" className="space-y-6">
+            <ScenarioSelector data={data} commit={change} />
+            <ScenarioEditor data={data} commit={change} />
             <ScenarioBuilder
               key={simulationId || start}
               onAddScenario={addScenario}
-              currentScore={currentScore}
               start={start}
               demo={demo}
             />
@@ -319,20 +343,36 @@ export default function Dashboard({
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {scenarios.map((scenario) => (
-                    <ScenarioCard
-                      key={scenario.id}
-                      scenario={scenario}
-                      onRemove={removeScenario}
-                      onSelect={setSelectedScenario}
-                      isSelected={selectedScenario?.id === scenario.id}
-                    />
+                    <div className="min-w-0" key={scenario.id}>
+                      <ScenarioCard
+                        scenario={scenario}
+                        onRemove={removeScenario}
+                        onSelect={setSelectedScenario}
+                        isSelected={selectedScenario?.id === scenario.id}
+                      />
+                      <ScenarioEditor
+                        key={JSON.stringify(scenario)}
+                        original={scenario}
+                        data={data}
+                        commit={change}
+                      />
+                    </div>
                   ))}
                 </div>
               )}
             </div>
           </TabsContent>
           {tools.map(([tab, path]) => (
-            <TabsContent key={path} value={tab}>
+            <TabsContent key={path} value={tab} className="space-y-4">
+              <section className="p-5 bg-white rounded-xl break-words border">
+                {tab === "analysis" ? (
+                  <AIAnalysisPanel data={data} />
+                ) : tab === "risks" ? (
+                  <AIRiskAnalysis data={data} />
+                ) : (
+                  <AIActionPlan data={data} />
+                )}
+              </section>
               <Assistant
                 key={JSON.stringify([simulationId, data])}
                 path={path}
@@ -366,6 +406,7 @@ export default function Dashboard({
             </TabsContent>
           ))}{" "}
         </Tabs>
+        <AICreditCoach key={JSON.stringify(data)} data={data} demo={demo} />
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-﻿# FinCreds
+# FinCreds
 
 **A smarter path to better credit.**
 
@@ -13,7 +13,7 @@ Use Node 24 LTS or compatible newer Node with npm. Verification used Node 26.15.
 | NEXT_PUBLIC_APP_URL | Canonical app origin for callbacks and API checks |
 | NEXT_PUBLIC_SUPABASE_URL | Project URL |
 | NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Public key. NEXT_PUBLIC_SUPABASE_ANON_KEY is the fallback |
-| NEXT_PUBLIC_DEMO | Set true for /demo without credentials, saving or AI |
+| NEXT_PUBLIC_DEMO | Set true for /demo without credentials or AI. Demo saves expire on refresh |
 | OPENAI_API_KEY | Optional server key for AI |
 | AI_REQUESTS_PER_MINUTE | Per user, 1–30, default 5 |
 | SUPABASE_SERVICE_ROLE_KEY | Optional server maintenance only. Omit from app deployment |
@@ -34,6 +34,10 @@ Use synthetic examples only. Never enter real account identifiers, credentials o
 - `npm run build` then `npm start` serves production. Run typecheck separately from build because Next regenerates route types.
 
 Next.js App Router, React, strict TypeScript, Tailwind 4, Radix, Motion and Recharts provide the UI. Supabase SSR, PostgreSQL, Zod, Decimal.js, date-fns and the optional OpenAI SDK support the application. See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [baseline](docs/PHASE_01_AUDIT.md) and [roadmap](docs/ROADMAP.md).
+
+## Recovery branch
+
+See [the parity matrix](docs/PHASE_01_PARITY_MATRIX.md) and [recovery report](docs/PHASE_01_RECOVERY_REPORT.md). Run npm run test:e2e for all browser regressions. The demo supports temporary in-memory saves. Custom actions take your own fictional point and duration assumptions. AI only supplies commentary.
 
 ## Attribution
 

@@ -1,4 +1,4 @@
-﻿# Security and release checks
+# Security and release checks
 
 Proxy refreshes dashboard cookies and issues a CSP nonce. Protected operations independently verify the user. SSR requires browser-readable cookies. Keep untrusted output as text. The server-only maintenance module is unused by app routes. Never put privileged credentials in public variables.
 
@@ -9,3 +9,7 @@ Responses use data or error.message. Errors include 400, 401, 403, 408, 413, 415
 Explicit AI requests transmit synthetic examples to OpenAI. No automatic redaction of user-authored free text is guaranteed. Review retention, consent, deletion and incident procedures before real data use.
 
 Two metadata-only requests returned HTTP 401 with local public configuration. Verify project URL and key pairing, inspect live policies and tables with authorized access, and rehearse on staging. Legacy tables remain untouched. Exercise confirmation, recovery, refresh, logout, live RLS and provider availability with test accounts. No production migration or paid AI call was made. npm audit is point-in-time. ESLint 9 emitted an end-of-support warning. Plan a compatible tooling update.
+
+## Phase 01.1 follow-up
+
+Auth settings responded successfully with the configured public key. REST root metadata requires privileged access. The public API reported PGRST205 for the three FinCreds tables. Confirm project selection and schema exposure before migration. See PHASE_01_RECOVERY_REPORT.md. Scenario labels and descriptions are stripped before provider calls. Coach questions and recent conversation are sent after validation, so provide only synthetic examples.

@@ -22,45 +22,43 @@ import {
   Sparkles,
   Loader2,
 } from "lucide-react";
-import {
-  category,
-  suggestion,
-  type Scenario,
-} from "@/lib/validation/simulation";
+import { category, type Scenario } from "@/lib/validation/simulation";
+import { explanation } from "@/lib/validation/education";
 import { addMonths, parseISO, format } from "date-fns";
 
 interface ScenarioBuilderProps {
   onAddScenario: (scenario: Omit<Scenario, "id">) => void;
-  currentScore: number;
+
   start: string;
   demo: boolean;
 }
 
-const scenarioTemplates = {
+export const scenarioTemplates = {
   payment: [
     {
       action: "Pay off credit card balance",
       impact: 35,
       timeframe: 2,
-      description: "Illustrative assumption for this exercise only.",
+      description:
+        "Compare the drop in revolving balances with your available limits.",
     },
     {
       action: "Make on-time payments for 6 months",
       impact: 40,
       timeframe: 6,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Check the due date in each payment cycle.",
     },
     {
       action: "Miss a payment",
       impact: -80,
       timeframe: 1,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Review missed due dates and any overdue balance.",
     },
     {
       action: "Pay minimum only",
       impact: -5,
       timeframe: 3,
-      description: "Illustrative assumption for this exercise only.",
+      description: "A minimum payment can leave a balance outstanding.",
     },
   ],
   credit_card: [
@@ -68,25 +66,25 @@ const scenarioTemplates = {
       action: "Open a new credit card",
       impact: -15,
       timeframe: 2,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Compare the application with the added available credit.",
     },
     {
       action: "Close oldest credit card",
       impact: -25,
       timeframe: 1,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Consider how much available credit remains after closure.",
     },
     {
       action: "Become authorized user on old account",
       impact: 30,
       timeframe: 3,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Check whether the account is included in your records.",
     },
     {
       action: "Max out credit card",
       impact: -45,
       timeframe: 1,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Explore a balance close to the card limit.",
     },
   ],
   loan: [
@@ -94,25 +92,27 @@ const scenarioTemplates = {
       action: "Apply for auto loan",
       impact: -10,
       timeframe: 2,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Review the new application and future instalments.",
     },
     {
       action: "Pay off auto loan",
       impact: 20,
       timeframe: 3,
-      description: "Illustrative assumption for this exercise only.",
+      description:
+        "Compare the final instalment with the ongoing loan schedule.",
     },
     {
       action: "Apply for mortgage",
       impact: -15,
       timeframe: 3,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Review the application and long repayment commitment.",
     },
     {
       action: "Consolidate debt",
       impact: 25,
       timeframe: 4,
-      description: "Illustrative assumption for this exercise only.",
+      description:
+        "Compare the combined payment schedule with the original debts.",
     },
   ],
   inquiry: [
@@ -120,25 +120,25 @@ const scenarioTemplates = {
       action: "Apply for 1 new credit account",
       impact: -5,
       timeframe: 1,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Review the reason for the new enquiry.",
     },
     {
       action: "Apply for multiple accounts (rate shopping)",
       impact: -8,
       timeframe: 2,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Compare lender enquiries during the same window.",
     },
     {
       action: "Apply for 3+ unrelated accounts",
       impact: -30,
       timeframe: 3,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Inspect multiple unrelated applications together.",
     },
     {
       action: "Wait 12 months",
       impact: 10,
       timeframe: 12,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Compare an interval with no new applications.",
     },
   ],
   credit_limit: [
@@ -146,25 +146,26 @@ const scenarioTemplates = {
       action: "Request credit limit increase",
       impact: 25,
       timeframe: 2,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Check whether balances stay constant after a higher limit.",
     },
     {
       action: "Get automatic limit increase",
       impact: 20,
       timeframe: 1,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Compare available credit before and after the change.",
     },
     {
       action: "Reduce credit limit",
       impact: -20,
       timeframe: 1,
-      description: "Illustrative assumption for this exercise only.",
+      description:
+        "A smaller limit changes the share used at the same balance.",
     },
     {
       action: "Keep utilization under 30%",
       impact: 30,
       timeframe: 4,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Track how balance changes affect the share of credit used.",
     },
   ],
   account_age: [
@@ -172,25 +173,25 @@ const scenarioTemplates = {
       action: "Wait 12 months (age accounts)",
       impact: 15,
       timeframe: 12,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Explore the passage of time without adding accounts.",
     },
     {
       action: "Keep old accounts open",
       impact: 10,
       timeframe: 6,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Review costs and activity on older accounts.",
     },
     {
       action: "Close recent account",
       impact: 5,
       timeframe: 1,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Review the remaining limits and account history.",
     },
     {
       action: "Close multiple old accounts",
       impact: -35,
       timeframe: 2,
-      description: "Illustrative assumption for this exercise only.",
+      description: "Compare the combined effect on available limits.",
     },
   ],
 };
@@ -206,7 +207,7 @@ const scenarioIcons = {
 
 export function ScenarioBuilder({
   onAddScenario,
-  currentScore,
+
   start,
   demo,
 }: ScenarioBuilderProps) {
@@ -220,6 +221,8 @@ export function ScenarioBuilder({
   const monthYearOptions = Array.from({ length: 24 }, (_, i) =>
     format(addMonths(parseISO(start), i), "yyyy-MM"),
   );
+  const [points, setPoints] = useState("0"),
+    [months, setMonths] = useState("1");
   const [monthly, setMonthly] = useState(false);
   const handleAddScenario = () => {
     if (!selectedType || !selectedTemplate) return;
@@ -249,19 +252,6 @@ export function ScenarioBuilder({
     setError("");
 
     try {
-      const response = await fetch("/api/analyze-scenario", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          currentScore,
-          scenarioDescription: customScenario,
-        }),
-      });
-
-      if (!response.ok) throw new Error("Failed to analyze scenario");
-
-      const analysis = suggestion.parse((await response.json()).data);
-
       // Determine scenario type based on description (simple heuristic)
       let type: Scenario["type"] = "payment";
       const lowerDesc = customScenario.toLowerCase();
@@ -280,14 +270,21 @@ export function ScenarioBuilder({
       )
         type = "account_age";
 
+      const response = await fetch("/api/analyze-scenario", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type }),
+      });
+      if (!response.ok) throw Error();
+      const note = explanation.parse((await response.json()).data.text);
       onAddScenario({
         type,
         action:
           customScenario.substring(0, 50) +
           (customScenario.length > 50 ? "..." : ""),
-        impact: analysis.impactPoints,
-        timeframe: analysis.timeframeMonths,
-        description: analysis.explanation,
+        impact: Number(points),
+        timeframe: Number(months),
+        description: note.slice(0, 500),
         frequency: monthly ? "monthly" : "once",
         month: selectedMonth || start, // Include selected month
       });
@@ -334,7 +331,7 @@ export function ScenarioBuilder({
           </TabsList>
 
           <TabsContent value="quick" className="space-y-4 mt-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 [&>div]:min-w-0">
               {/* Scenario Type Selection */}
               <div className="space-y-2">
                 <Label>Scenario Category</Label>
@@ -345,7 +342,7 @@ export function ScenarioBuilder({
                     setSelectedTemplate("");
                   }}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Scenario category">
                     <SelectValue placeholder="Select category..." />
                   </SelectTrigger>
                   <SelectContent>
@@ -372,7 +369,7 @@ export function ScenarioBuilder({
                   onValueChange={setSelectedTemplate}
                   disabled={!selectedType}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Financial action">
                     <SelectValue placeholder="Select action..." />
                   </SelectTrigger>
                   <SelectContent>
@@ -400,7 +397,7 @@ export function ScenarioBuilder({
               <div className="space-y-2">
                 <Label>Target Month & Year</Label>
                 <Select value={selectedMonth} onValueChange={setSelectedMonth}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-label="Target month">
                     <SelectValue placeholder="Select month & year..." />
                   </SelectTrigger>
                   <SelectContent className="max-h-[300px]">
@@ -485,19 +482,36 @@ export function ScenarioBuilder({
               <Label>Describe Your Financial Scenario</Label>
               <Textarea
                 maxLength={800}
-                placeholder="Example: I want to apply for a new credit card with a INR 50,000 limit while keeping my utilization under 20%..."
+                placeholder="Example: I want to apply for a new credit card with a higher limit..."
                 value={customScenario}
                 onChange={(e) => setCustomScenario(e.target.value)}
                 rows={4}
                 disabled={analyzing}
               />
               <p className="text-xs text-gray-500">
-                Use synthetic examples only. This sends your description and
-                hypothetical score to OpenAI.
+                Use synthetic examples. Only the inferred category goes to
+                OpenAI. You supply the assumptions.
               </p>
             </div>
 
-            {/* Month & Year Selection for AI Custom */}
+            <label className="block">
+              Total points{" "}
+              <input
+                className="border"
+                type="number"
+                value={points}
+                onChange={(e) => setPoints(e.target.value)}
+              />
+            </label>
+            <label className="block">
+              Months{" "}
+              <input
+                className="border"
+                type="number"
+                value={months}
+                onChange={(e) => setMonths(e.target.value)}
+              />
+            </label>
             <div className="space-y-2">
               <Label>Target Month & Year (Optional)</Label>
               <Select
@@ -505,7 +519,7 @@ export function ScenarioBuilder({
                 onValueChange={setSelectedMonth}
                 disabled={analyzing}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Custom target month">
                   <SelectValue placeholder="Select month & year (optional)..." />
                 </SelectTrigger>
                 <SelectContent className="max-h-[300px]">
@@ -530,7 +544,16 @@ export function ScenarioBuilder({
 
             <Button
               onClick={handleAnalyzeCustomScenario}
-              disabled={!customScenario.trim() || analyzing}
+              disabled={
+                !customScenario.trim() ||
+                analyzing ||
+                !points ||
+                !Number.isInteger(Number(points)) ||
+                Math.abs(Number(points)) > 150 ||
+                !Number.isInteger(Number(months)) ||
+                Number(months) < 1 ||
+                Number(months) > 24
+              }
               className="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700"
             >
               {analyzing ? (

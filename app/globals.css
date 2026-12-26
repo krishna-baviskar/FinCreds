@@ -87,3 +87,20 @@
 button:not(:disabled) {
   cursor: pointer;
 }
+
+summary {
+  cursor: pointer;
+}
+input,
+select,
+[data-slot="select-trigger"] {
+  max-width: 100%;
+}
+[data-slot="select-value"] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[data-slot="tabs-content"] {
+  min-width: 0;
+}

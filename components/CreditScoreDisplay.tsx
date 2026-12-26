@@ -85,7 +85,9 @@ export function CreditScoreDisplay({
             {/* Center Content */}
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <div className={`${getScoreColor(score)} transition-colors`}>
-                <div className="text-5xl">{score}</div>
+                <div data-testid="end-score" className="text-5xl">
+                  {score}
+                </div>
               </div>
               <div className="text-sm text-gray-600 mt-1">
                 {getScoreRating(score)}
