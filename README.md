@@ -1,0 +1,40 @@
+﻿# FinCreds
+
+**A smarter path to better credit.**
+
+India-focused educational simulator with a 24-month timeline, scheduled scenarios, saved history and optional AI explanations. Supabase handles sign-in, signup, email confirmation and password recovery. The legacy 300–850 teaching scale is hypothetical. FinCreds has no affiliation or integration with Sure Financial, CIBIL or another financial institution.
+
+## Get started
+
+Use Node 24 LTS or compatible newer Node with npm. Verification used Node 26.15.1. Run `npm ci` for a locked install or `npm install` to update dependencies. Copy .env.example to .env.local if no local configuration exists. Run `npm run dev` and open http://localhost:3000/login. Restart after environment changes. Rebuild for production.
+
+| Variable | Purpose |
+| --- | --- |
+| NEXT_PUBLIC_APP_URL | Canonical app origin for callbacks and API checks |
+| NEXT_PUBLIC_SUPABASE_URL | Project URL |
+| NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Public key. NEXT_PUBLIC_SUPABASE_ANON_KEY is the fallback |
+| NEXT_PUBLIC_DEMO | Set true for /demo without credentials, saving or AI |
+| OPENAI_API_KEY | Optional server key for AI |
+| AI_REQUESTS_PER_MINUTE | Per user, 1–30, default 5 |
+| SUPABASE_SERVICE_ROLE_KEY | Optional server maintenance only. Omit from app deployment |
+
+Use synthetic examples only. Never enter real account identifiers, credentials or credit documents. Demo data stays in memory.
+
+## Supabase setup
+
+1. Review supabase/migrations/202612270001_foundation.sql and apply once in the SQL editor of a fresh isolated project. Inspect existing schemas and policies before adapting it to an existing project. No legacy migration is automatic.
+2. Enable email authentication and confirmation. Set the Site URL and allow the exact app URLs ending in /auth/callback and /auth/callback?mode=reset. Complete PKCE links in the original browser.
+3. supabase/seed.sql is local only and requires the indicated synthetic auth user. Verify isolation with two staging accounts. Compare generated database types to lib/supabase/database.types.ts.
+
+## Development
+
+- `npm run lint` and `npm run typecheck` verify code quality.
+- `npm run test` runs Vitest and isolated PostgreSQL via PGlite.
+- `npm run e2e` runs Playwright on port 3147 with external credentials disabled. Stop other dev servers first. It uses installed Windows Chrome or Chromium from `npx playwright install chromium`.
+- `npm run build` then `npm start` serves production. Run typecheck separately from build because Next regenerates route types.
+
+Next.js App Router, React, strict TypeScript, Tailwind 4, Radix, Motion and Recharts provide the UI. Supabase SSR, PostgreSQL, Zod, Decimal.js, date-fns and the optional OpenAI SDK support the application. See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [baseline](docs/PHASE_01_AUDIT.md) and [roadmap](docs/ROADMAP.md).
+
+## Attribution
+
+Adapted with requester-confirmed permission from AI Credit Sandbox by Abdulwakil Abdulkadir (project management and AI), Gavino Vargas (frontend), Jadyn Gray (backend) and Jiashu Hu (data and testing). No upstream license file was supplied. This attribution does not grant redistribution rights.
