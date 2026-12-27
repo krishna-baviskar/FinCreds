@@ -1,4 +1,5 @@
 "use client";
+import { CoachLink } from "./CoachLink";
 import { RecoveryPlan } from "./RecoveryPlan";
 import { useState } from "react";
 import type { CreditReport, FinancialProfile } from "@/lib/domain/credit";
@@ -264,6 +265,10 @@ export function RecordDetails({
       ) : (
         <>
           <h4 className="font-semibold">Repayment strategies</h4>
+          <CoachLink
+            label="Ask about strategies"
+            topic={{ message: "Compare repayment strategies" }}
+          />
           {analysis.decision.plans.map((p) => (
             <p key={p.strategy}>
               {p.strategy} · {p.status} · extra {money(p.additionalPaise)} ·

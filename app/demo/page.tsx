@@ -1,3 +1,4 @@
+import { FinancialCoach } from "@/components/FinancialCoach";
 import { ReportCenter } from "@/components/ReportCenter";
 import { Simulator } from "@/components/Simulator";
 import { DecisionPanel } from "@/components/DecisionPanel";
@@ -9,6 +10,7 @@ export default function Demo() {
   if (!config.features.demo) notFound();
   return (
     <>
+      <FinancialCoach />
       <Simulator />
       <FinancialPreview />
       <DecisionPanel />

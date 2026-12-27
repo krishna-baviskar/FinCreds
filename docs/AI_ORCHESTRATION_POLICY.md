@@ -1,0 +1,11 @@
+# Routing and execution policy
+
+intent.ts maps normalized text to education, summary, diagnosis, optimization, calculation, simulation, stress, loan readiness, plan, goals, progress, payments, shortfall, dispute, navigation, clarification or unsupported requests. It is a bounded rule-based router. Unknown wording can require restatement. The previous turn can supply a topic for short follow-ups, never a historical numeric answer.
+
+For “Which card should I prioritize and how will it affect utilization?” the sequence is account information, protected cash, optimization and utilization. The optimizer independently uses the same verified cash engine. For “What happens if I repay ₹10,000?” the engine runs a capacity check followed by a hypothetical settlement. A missing fee, limit or rate may prevent a usable result.
+
+Execution is sequential. Maximum six tool or proposal steps, up to two configured model candidates by default with a hard maximum of three, zero automatic SDK retries, an 8 s per-tool check and 30 s orchestration budget. Inputs are bounded by the request body utility and 500 characters per question. Tool results are capped at 24,000 serialized characters, 64 metrics, 32 notes and 20 missing-data prompts each. The provider input gate uses a conservative character allowance on an ASCII-only template. Provider completion budget defaults to 80 tokens. Existing quota is shared with other authenticated requests. Server counters default to 60 turns per rolling day and two concurrent turns per owner, with abandoned reservations expiring after 45 seconds.
+
+Abort signals propagate to the provider. The browser buffers financial responses until validated. Demo execution yields between tools for progress updates. Stop cannot preempt a synchronous calculation or undo a transaction already committed. Tool time checks run at boundaries. Database I/O and cleanup have separate deadlines. Budget exhaustion preserves available panels and invites a narrower question.
+
+Operational events include a random request ID, fixed event or tool label and timing. Conversation usage stores mode, call count, tool count, elapsed time and provider-reported tokens where available. No configured pricing or billing inference.

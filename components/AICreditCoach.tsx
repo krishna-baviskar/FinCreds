@@ -81,6 +81,13 @@ export function AICreditCoach({
             <button onClick={() => toggle(false)}>Close</button>
           </header>
           <div className="p-4 text-sm">
+            <a
+              className="block underline"
+              href={demo ? "#practice-coach" : "#report-coach"}
+              onClick={() => toggle(false)}
+            >
+              Financial coach · open a confirmed report for account questions
+            </a>
             Example · {data.scenarios.length} actions ·{" "}
             {simulate(data)[23].score} final points. Use general questions only.
             OpenAI receives your question, recent context and abstract scenario

@@ -1,0 +1,7 @@
+# Source selection and memory
+
+The selected confirmed report is authoritative for the workspace. Every signed-in question rereads the report and profile through fc_decision_input. The API obtains Guardian, active plan, parent, pending draft or earlier same-bureau report as required. The report aggregate includes its accounts and history. The provider receives only allowlisted topics and language if opted in. The UI shows report date and flags data older than 90 days. A selected historical report is not automatically switched to a newer one.
+
+The source version includes the report and profile input, selected report's plan revisions, Guardian revision, current or later same-bureau report IDs and Indian calendar day. Read before and after computation. A changed stamp aborts persistence and an old proposal cannot execute. If capacity falls from ₹10,000 to ₹6,000, the next answer uses the updated protected cash calculation even if a previous message still shows ₹10,000.
+
+Threads have independent IDs, titles, language and up to 30 turns. The interface shows three recent turns by default, with expandable history. Intent labels and the preceding question are lightweight topic memory. No generated summary overrides evidence. Preferences for the provider are session-local. Practice threads are discarded when the workspace closes. Signed-in threads use owner-scoped version checks. Deletion cascades to the thread's proposals while financial records survive.

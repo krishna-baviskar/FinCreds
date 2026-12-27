@@ -1,4 +1,5 @@
 "use client";
+import { CoachLink } from "./CoachLink";
 import { useState, type FormEvent } from "react";
 import type { CreditReport, FinancialProfile } from "@/lib/domain/credit";
 import { formatINR, rupeesToPaise } from "@/lib/domain/money";
@@ -265,6 +266,10 @@ export function Guardian({
           payments.
         </p>
       )}
+      <CoachLink
+        label="Ask about cash flow"
+        topic={{ message: "How can I address this shortfall?" }}
+      />
       {projected.missing.length > 0 && (
         <p>Conditional forecast · missing {projected.missing.join(", ")}</p>
       )}

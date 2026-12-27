@@ -24,6 +24,19 @@ export type Database = {
   public: {
     Tables: DecisionTables &
       FinancialTables & {
+        ai_conversations: Table<
+          {
+            user_id: string;
+            id: string;
+            report_id: string;
+            revision: number;
+            title: string;
+            language: string;
+            turns: unknown;
+            updated_at: string;
+          },
+          never
+        >;
         guardian_books: Table<
           {
             user_id: string;
@@ -79,6 +92,11 @@ export type Database = {
       };
     Views: Record<never, never>;
     Functions: DecisionFunctions & {
+      fc_ai_decide: {
+        Args: { thread: string; k: string; approve: boolean; expected: number };
+        Returns: unknown;
+      };
+      fc_ai_version: { Args: { r: string }; Returns: string };
       fc_commit_plan: {
         Args: {
           request_id: string;

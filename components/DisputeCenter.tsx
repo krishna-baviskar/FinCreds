@@ -1,4 +1,5 @@
 "use client";
+import { CoachLink } from "./CoachLink";
 import { useState } from "react";
 import {
   categories,
@@ -248,6 +249,10 @@ function Case({ x, r, send, demo, day }: Controls & { x: CreditDispute }) {
           <button onClick={() => edit(letter(x, template))}>
             Prepare communication
           </button>
+          <CoachLink
+            label="Review evidence with coach"
+            topic={{ message: "Show dispute evidence", dispute: x.id }}
+          />
           {draft && (
             <form
               onSubmit={(e) => {

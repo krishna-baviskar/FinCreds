@@ -1,4 +1,5 @@
 "use client";
+import { CoachLink } from "./CoachLink";
 import { useState } from "react";
 import { weekly } from "@/lib/engines/reviews/weekly-review";
 import { monthly } from "@/lib/engines/reviews/monthly-review";
@@ -92,6 +93,10 @@ export function Progress({
               Milestone · {b.milestones[g.id]} · {r.points.at(-1)?.source} ·{" "}
               {g.method}
             </p>
+            <CoachLink
+              label="Explain goal progress"
+              topic={{ message: "Explain goal progress", goal: g.id }}
+            />
             {g.estimate ? (
               <p>
                 Solver · {g.estimate.status} · monthly contribution{" "}

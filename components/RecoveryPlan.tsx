@@ -1,4 +1,6 @@
 "use client";
+import { FinancialCoach } from "./FinancialCoach";
+import { decisionRequest } from "@/lib/domain/decisions";
 import { reconcile } from "@/lib/guardian/reconcile";
 import type { State } from "@/lib/guardian/state";
 import { Guardian } from "./Guardian";
@@ -72,6 +74,45 @@ export function RecoveryPlan({
         : profile,
     };
   }
+  function localCoach() {
+    if (!demo) return;
+    const current = decisionRequest.safeParse({
+      ...source(),
+      budgetPaise: b?.plan.budget ?? 0,
+      terms:
+        b?.plan.config.terms ??
+        (allowed
+          ? Object.fromEntries(
+              report.accounts.map((x) => [
+                x.id,
+                { prepayment: "allowed", monthlyFeePaise: 0 },
+              ]),
+            )
+          : {}),
+      strategy: b?.plan.config.strategy ?? "hybrid",
+    });
+    if (!current.success) return;
+    return {
+      d: current.data,
+      uid: report.userId,
+      demo: true,
+      now,
+      version: [
+        report.id,
+        day,
+        key,
+        b?.revision,
+        ledger?.revision,
+        cut,
+        allowed,
+      ].join("|"),
+      plan: b?.plan.status === "active" ? b : undefined,
+      previous: old,
+      ledger,
+      old: older,
+    };
+  }
+  const context = localCoach();
   async function run(fn: () => Promise<void>) {
     wait(true);
     say("");
@@ -569,6 +610,21 @@ export function RecoveryPlan({
           </div>
         )}
       </fieldset>
+      {(!demo || context) && (
+        <FinancialCoach
+          report={report}
+          plan={b}
+          ledger={ledger}
+          local={context}
+          onChange={(next) => {
+            if (next.ledger) updateLedger(next.ledger);
+            if (next.pending) {
+              if (b) track({ ...parents, [next.pending.plan.id]: b.revision });
+              show(next.pending);
+            } else if (next.plan && next.plan.plan.id !== key) show(next.plan);
+          }}
+        />
+      )}
       <Guardian
         state={ledger}
         set={updateLedger}
