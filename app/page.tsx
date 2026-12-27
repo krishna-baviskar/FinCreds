@@ -1,3 +1,4 @@
+import { ReportCenter } from "@/components/ReportCenter";
 import { Simulator } from "@/components/Simulator";
 import { DecisionPanel } from "@/components/DecisionPanel";
 import { redirect } from "next/navigation";
@@ -37,6 +38,12 @@ export default async function Home() {
         <Simulator reports={reports} history={history ?? []} />
       ) : null}
       {reports?.length ? <DecisionPanel reports={reports} /> : null}
+      <ReportCenter
+        lab={
+          process.env.NODE_ENV !== "production" &&
+          process.env.FINCREDS_SYNTHETIC_LAB === "true"
+        }
+      />
       <Dashboard
         email={session.email}
         initial={rows}

@@ -1,0 +1,11 @@
+# PDF extraction model
+
+The worker uses pypdf 6.16.1 from workers/requirements.txt for page visits, text matrices and supported password decryption. PDFium is used offline to visually check generated samples. ReportLab builds original PDFs. Neither a browser PDF viewer nor the rendering library feeds financial values to the import service. No general PDF engine is bundled into the browser.
+
+For Windows use Python on PATH, for POSIX use python3. Install the pinned worker package in the interpreter used for tests. Python 3.11 or later is required for the safe path flag. The checked-in synthetic assets allow demo use without Python. Regenerating them uses ReportLab 4.4.10, Pillow and pypdfium2 5.12.1 with python -B tests/fixtures/reports/generate.py. Regeneration is for test development only. The optional --locked flag prompts locally and generates an ignored encrypted training file plus a digest for local registration. Never commit that local digest change or any credentials.
+
+The server checks the envelope, known fixture fingerprint, stream bounds, page count and object graph. The worker reads stdin and emits structured JSON with page, text, coordinates, method, warning list and empty pages. The parser sorts within pages, groups cells within two vertical points, orders by horizontal position, counts repeated headings and excludes the training layout's header/footer bands. Continuations reference a stable section letter. Unicode text is accepted where the font mapping allows it. Rotations, nonstandard font encodings and arbitrary multi-column layouts are unverified.
+
+Only simple uncompressed text streams are supported. Images are never rendered by the extractor. Image-only pages require manual input. The OCRProvider interface reports no available engine. Browser OCR would require model downloads and device memory controls. Local or isolated server OCR needs resource isolation, language tests and privacy review. No external OCR service is called.
+
+Password attempts require an explicit user value. Credentials travel only in the training request body and process pipe. No guessing, retries without user input, recovery or encryption bypass. Unsupported encryption or exhausted attempts require manual entry.

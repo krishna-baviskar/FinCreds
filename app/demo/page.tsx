@@ -1,3 +1,4 @@
+import { ReportCenter } from "@/components/ReportCenter";
 import { Simulator } from "@/components/Simulator";
 import { DecisionPanel } from "@/components/DecisionPanel";
 import { FinancialPreview } from "@/components/FinancialPreview";
@@ -11,6 +12,7 @@ export default function Demo() {
       <Simulator />
       <FinancialPreview />
       <DecisionPanel />
+      <ReportCenter demo />
       <Dashboard demo initial={[]} today={indiaMonth(new Date())} />
     </>
   );

@@ -15,7 +15,7 @@ import { evaluate } from "../engines/recommendations";
 import { z } from "zod";
 import { body } from "./request-body";
 const record = z.record(z.string(), z.unknown());
-const stored = z.strictObject({
+export const stored = z.strictObject({
   report: record,
   profile: record,
   accounts: z.array(record).max(100),
@@ -23,7 +23,7 @@ const stored = z.strictObject({
   enquiries: z.array(record).max(1000),
   score: record.nullable(),
 });
-function fields(
+export function fields(
   row: Record<string, unknown>,
   kind: "report" | "profile" | "child" = "child",
 ) {

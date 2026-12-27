@@ -42,6 +42,7 @@ export type Database = {
       };
     Views: Record<never, never>;
     Functions: DecisionFunctions & {
+      fc_confirm_report: { Args: { payload: unknown }; Returns: string };
       fc_record: {
         Args: {
           target: string;
