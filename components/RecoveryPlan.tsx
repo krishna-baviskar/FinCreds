@@ -1,4 +1,7 @@
 "use client";
+import { reconcile } from "@/lib/guardian/reconcile";
+import type { State } from "@/lib/guardian/state";
+import { Guardian } from "./Guardian";
 import { useState } from "react";
 import type { RecordView } from "./RecordDetails";
 import { Board, cash } from "./PlanningBoard";
@@ -30,12 +33,18 @@ async function api<T>(payload: unknown): Promise<T> {
   return data.data;
 }
 export function RecoveryPlan({
+  older,
   report,
   profile,
   demo,
   budget,
   allowed,
-}: RecordView & { demo: boolean; budget: string; allowed: boolean }) {
+}: RecordView & {
+  older?: RecordView["report"];
+  demo: boolean;
+  budget: string;
+  allowed: boolean;
+}) {
   const [books, set] = useState<Record<string, Book>>({}),
     [key, select] = useState(""),
     [headers, list] = useState<Header[]>([]),
@@ -45,6 +54,7 @@ export function RecoveryPlan({
     [cut, shock] = useState(false),
     [goals, update] = useState<Objective["type"][]>(["utilization"]),
     [parents, track] = useState<Record<string, number>>({});
+  const [ledger, updateLedger] = useState<State>();
   const b = books[key],
     p = b?.plan,
     old = p?.parent ? books[p.parent] : undefined,
@@ -87,8 +97,23 @@ export function RecoveryPlan({
     select(next.plan.id);
     approve(false);
   }
+  const displayed = b ? reconcile(b, ledger, day) : b;
   function send(c: Command, lower = false) {
     return run(async () => {
+      if (
+        c.kind === "action" &&
+        ledger?.obligations.some(
+          (o) => o.action === c.action && o.state !== "cancelled",
+        )
+      )
+        throw Error("Manage linked payments in Guardian.");
+      if (
+        c.kind === "action" &&
+        displayed.holds.length &&
+        p.actions.some((a) => a.id === c.action && a.bucket === "extra") &&
+        c.to === "completed"
+      )
+        throw Error("Review Guardian risks first.");
       const id = crypto.randomUUID(),
         stamp = new Date().toISOString();
       if (!demo) {
@@ -539,11 +564,21 @@ export function RecoveryPlan({
                 )}
               </>
             )}
-            <Progress b={b} day={day} send={send} />
-            <Board b={b} day={day} send={send} />
+            <Progress b={displayed} day={day} send={send} />
+            <Board b={displayed} day={day} send={send} />
           </div>
         )}
       </fieldset>
+      <Guardian
+        state={ledger}
+        set={updateLedger}
+        r={report}
+        profile={profile}
+        day={day}
+        demo={demo}
+        plan={b}
+        older={older}
+      />
     </section>
   );
 }

@@ -276,7 +276,11 @@ export function RecordDetails({
           </p>
         </>
       )}
+      <p>
+        Report ID · <span className="break-all">{r.id}</span>
+      </p>
       <RecoveryPlan
+        older={older}
         key={r.id}
         report={r}
         profile={profile}

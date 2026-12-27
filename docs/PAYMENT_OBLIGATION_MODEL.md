@@ -1,0 +1,9 @@
+# Obligation model
+
+FinancialObligation stores owner, account, title, lender, billing period, optional statement date, explicit due date, required amount, total, included arrears, recurrence, provenance, verification, state and timestamps. Use integer INR paise. Null means unknown. Account outstanding is shown separately from the statement. Confirm current values from a statement or schedule. The UI shows reported dues and profile commitments for reference. A balance alone creates no installment.
+
+A card combines the minimum and statement in one row. For a ₹20,000 statement and ₹1,000 minimum, recording ₹1,000 leaves ₹19,000 on the statement. Minimum satisfaction gives no assurance about interest. Arrears entered as included do not add another debit. Reconcile overlapping card or overdue entries for the same account and month. A custom item without an account cannot be matched automatically.
+
+An EMI is its own installment. A scheduled additional amount remains separate. Confirm variable installments by editing the relevant occurrence. Extra payments have no assumed effect on future EMIs. Dates follow the India calendar. Once, weekly, monthly, quarterly, annual and custom intervals expand up to 60 candidate periods with an optional inclusive end. Monthly anchors use the original day. Clamp maps 31 January 2024 to 29 February then 31 March. Skip omits February. Future generated values are projections. A user may pause, resume or cancel a series and adjust individual dates.
+
+Closed schedules are excluded. Unknown required amounts need confirmation. A satisfied known minimum with a nonzero or unknown card total remains minimum-satisfied. Otherwise a covered known installment is fully paid. An unpaid balance past its known date is overdue, including a partially paid one. Remaining states include partial, due today, upcoming and missing date. These labels describe the local ledger. No grace period or bureau delinquency is inferred.

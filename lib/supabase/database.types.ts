@@ -24,6 +24,15 @@ export type Database = {
   public: {
     Tables: DecisionTables &
       FinancialTables & {
+        guardian_books: Table<
+          {
+            user_id: string;
+            report_id: string;
+            revision: number;
+            state: unknown;
+          },
+          never
+        >;
         improvement_plan_versions: Table<
           {
             id: string;

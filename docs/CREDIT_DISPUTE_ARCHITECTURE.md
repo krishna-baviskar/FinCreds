@@ -1,0 +1,7 @@
+# Dispute workflow
+
+Select a confirmed source report, open Guardian and select Disputes. Review potential issues with the original source. The existing account checker and compatible report comparator support missing dates, conflicting closure information, possible duplicates, arrears and changed values. Enquiry recognition is a user judgment. No candidate creates a case automatically.
+
+Supported concerns include unfamiliar accounts and enquiries, balance, overdue amount, account status, ownership, limit, opening or closure date, payment history, duplicate-looking accounts, resurfacing status and other concerns. The selected account or enquiry must belong to the owner report. A user confirms the concern and supplies an explanation and proposed value. Eligibility checks information, source confirmation and supporting metadata. It is organizational guidance only.
+
+For comparison, copy the later confirmed report ID from report details. Return to the original case and compare. The comparator requires a strictly later date, same owner and bureau, and a unique lender, masked reference, product and opening date match. Missing or ambiguous records, unavailable values and unsupported fields remain manual review. A changed balance from ₹20,000 to ₹18,000 establishes a difference of ₹2,000 in the supplied figures. It cannot establish causation. Review diagnosis and plan commitments separately. The synthetic button simulates a later closed status using a cloned report with no invented score.
