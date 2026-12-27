@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## FinCreds frontend development
+
+Read docs/UI_TOOLKIT.md before visual work. Keep Phase 09 redesign work gated on explicit approval.
+
+- Use $motionsites-web-builder to specify premium landing-page composition, art direction and motion. Use $react-bits for carefully selected animated components. Audit and refine the result with $unslop. Use local synthetic examples for visual review.
+- Use Motion from motion/react for component transitions. Use GSAP for complex cinematic timelines when required. Avoid duplicate animation engines for the same effect. Preserve native scrolling.
+- Design mobile-first with responsive layouts, semantic HTML, keyboard access, visible focus, accessible charts and contrast. Respect prefers-reduced-motion with an equivalent static experience. Keep controls usable during transitions.
+- Reuse components/ui and consistent typography, spacing and color tokens. Avoid excessive gradients, glowing cards, unnecessary animations and generic AI-generated dashboards. Give hierarchy to decisions, amounts, dates and evidence.
+- Never fabricate financial information or substitute placeholders for working financial components. Preserve the 53 tools, engine results, permissions, authentication, APIs, approvals, migrations and tests. Keep private data out of external visual services and screenshots.
+- Inspect registry files, licenses and dependencies before adding components. Never overwrite shared primitives automatically. Check mobile and desktop, reduced motion, lint, types, tests and production build.

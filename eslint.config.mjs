@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
+    ".agents/skills/**", // Vendored Codex tooling outside the app.
     ".next/**",
     "out/**",
     "build/**",
