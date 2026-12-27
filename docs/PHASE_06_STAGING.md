@@ -1,0 +1,11 @@
+# Phase 06 staging checklist
+
+Hosted verification remains blocked by PGRST205 and unavailable management credentials. No remote migration or repeated probe was performed. Keep real PDF processing disabled. Use an approved staging environment and synthetic accounts only.
+
+1. After explicit approval, back up staging and inspect applied migrations. Apply missing files from supabase/migrations in order, 202612270001_foundation.sql, 202612270002_finance.sql, 202612270003_decisions.sql, 202612270004_projections.sql, 202612270005_imports.sql, 202612270006_planning.sql.
+2. Verify public schema exposure and tables fc_simulations, fc_insights, fc_limits, credit_reports, credit_accounts, credit_enquiries, credit_payment_history, financial_profiles, credit_score_history, decision_runs, credit_findings, repayment_allocations, financial_recommendations, financial_scenarios, credit_report_imports, improvement_plan_versions and plan_events. Check migration grants, auth.uid(), owner keys and one_primary_plan.
+3. With management access verify RLS and policies, schema usage, authenticated owner SELECT and EXECUTE on fc_decision_input, fc_hit and fc_commit_plan. Deny anonymous plan access and direct authenticated writes. Keep RLS enabled. Verify PostgREST sees the tables and RPC signatures. If needed request a schema cache reload after migration and inspect logs before retrying.
+4. Sign in as two synthetic users, refresh sessions and verify signed-out requests get 401. Confirm a manual report and profile as A. Generate, reload, activate, record a partial amount, retry the same request ID and check a single receipt. Reopen, observe, pause, resume, revise, approve and reload history. Verify the original definition and old events remain unchanged.
+5. Race two activations from separate connections. Verify one winner, a conflict for the loser, one primary row and no partial supersession. Repeat with stale source and parent revision. Check B cannot fetch or mutate A’s plan, account, events or reports via API, tables or RPC. Test rollback in a disposable copy before release.
+
+Until verified, authenticated source retrieval, persisted plan generation, execution, history, reviews and revision approval have no hosted sign-off. Local PGlite cannot establish PostgREST behavior or independent-connection race safety.

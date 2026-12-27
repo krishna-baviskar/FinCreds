@@ -1,0 +1,7 @@
+# Plan versioning
+
+Each generated UUID has an immutable definition and a mutable execution snapshot. Version numbers count parent depth and can repeat across sibling drafts. Approval activates a draft or resumes a pause. Only one active or paused version can exist per owner. A completed or cancelled plan can be archived. A superseded plan remains historical. To reuse settings, open the earlier version and generate a child after checking current source, budget and terms. If there is a live plan, use it as parent for replacement.
+
+Migration 006 stores definitions and execution snapshots in improvement_plan_versions and append-only request receipts in plan_events. Composite owner keys protect source relationships. Source deletion cascades to dependent records. Historical retention applies while sources remain. A per-owner transaction lock, source comparison, revision checks, parent check and partial unique index serialize changes. On activation the previous live parent becomes superseded atomically. Records have a 500-revision and 36-observation application limit. Database payload limits are 8 MiB per book and 32 KiB per event batch.
+
+Authenticated users have owner-scoped SELECT and function execution. Direct table writes are revoked. The commit RPC accepts owner-supplied JSON and does not independently reproduce all TypeScript calculations. Treat stored data as owner assertions. Restrict execution to a trusted server path or add equivalent database validation before relying on it for external decisions.

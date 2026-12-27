@@ -1,4 +1,5 @@
 "use client";
+import { RecoveryPlan } from "./RecoveryPlan";
 import { useState } from "react";
 import type { CreditReport, FinancialProfile } from "@/lib/domain/credit";
 import { formatINR, rupeesToPaise } from "@/lib/domain/money";
@@ -275,6 +276,14 @@ export function RecordDetails({
           </p>
         </>
       )}
+      <RecoveryPlan
+        key={r.id}
+        report={r}
+        profile={profile}
+        demo={demo}
+        budget={budget}
+        allowed={allowed}
+      />
     </div>
   );
 }
