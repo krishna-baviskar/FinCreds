@@ -1,12 +1,13 @@
 import { z } from "zod";
-import Decimal from "decimal.js";
+import { sources } from "./domain/credit";
+export { formatINR } from "./domain/money";
 export const config = {
   name: "FinCreds",
   description: "A smarter path to better credit.",
   locales: ["en-IN"],
   zone: "Asia/Kolkata",
   currency: "INR",
-  reportSources: [],
+  reportSources: sources,
   features: { reports: false, demo: process.env.NEXT_PUBLIC_DEMO === "true" },
   maxBytes: 32768,
   timeout: 20000,
@@ -40,15 +41,6 @@ export const publicEnv = z
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   });
-export function formatINR(paise: number) {
-  const amount = new Decimal(
-    z.int().min(-1000000000000000).max(1000000000000000).parse(paise),
-  ).div(100);
-  return new Intl.NumberFormat(config.locales[0], {
-    style: "currency",
-    currency: config.currency,
-  }).format(amount.toNumber());
-}
 export const indiaDate = (date: Date) =>
   new Intl.DateTimeFormat(config.locales[0], {
     timeZone: config.zone,

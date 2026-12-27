@@ -1,3 +1,4 @@
+import type { FinancialTables } from "./financial.types";
 import type { Simulation } from "../validation/simulation";
 type Row = {
   id: string;
@@ -20,7 +21,7 @@ type Table<R, I, Relations extends unknown[] = []> = {
 type Limit = { owner_id: string; bucket: number; hits: number };
 export type Database = {
   public: {
-    Tables: {
+    Tables: FinancialTables & {
       fc_simulations: Table<Row, Partial<Row> & { snapshot: Simulation }>;
       fc_insights: Table<
         Insight,
