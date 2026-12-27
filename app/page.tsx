@@ -1,3 +1,4 @@
+import { Simulator } from "@/components/Simulator";
 import { DecisionPanel } from "@/components/DecisionPanel";
 import { redirect } from "next/navigation";
 import { verified } from "@/lib/security/auth";
@@ -22,8 +23,19 @@ export default async function Home() {
     .eq("user_id", session.uid)
     .order("report_date", { ascending: false })
     .limit(20);
+  const { data: history } = reports?.length
+    ? await session.db
+        .from("financial_scenarios")
+        .select("id,report_id,revision,created_at")
+        .eq("user_id", session.uid)
+        .order("created_at", { ascending: false })
+        .limit(50)
+    : { data: null };
   return (
     <>
+      {reports?.length ? (
+        <Simulator reports={reports} history={history ?? []} />
+      ) : null}
       {reports?.length ? <DecisionPanel reports={reports} /> : null}
       <Dashboard
         email={session.email}

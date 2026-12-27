@@ -12,6 +12,18 @@ type Detail = Audit & {
   payload: unknown;
 };
 export type DecisionTables = {
+  financial_scenarios: ReadOnlyTable<
+    Audit & {
+      id: string;
+      parent_id: string | null;
+      revision: number;
+      engine_version: string;
+      source_snapshot: unknown;
+      inputs: unknown;
+      outcome: unknown;
+      updated_at: string;
+    }
+  >;
   decision_runs: ReadOnlyTable<
     Audit & {
       id: string;
@@ -38,6 +50,16 @@ export type DecisionTables = {
   >;
 };
 export type DecisionFunctions = {
+  fc_save_projection: {
+    Args: {
+      target: string;
+      expected: unknown;
+      parent: string | null;
+      params: unknown;
+      result_data: unknown;
+    };
+    Returns: string;
+  };
   fc_decision_input: { Args: { target: string }; Returns: unknown };
   fc_save_decision: {
     Args: {

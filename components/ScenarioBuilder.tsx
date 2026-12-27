@@ -313,6 +313,21 @@ export function ScenarioBuilder({
           <h2>Add Financial Scenario</h2>
         </div>
 
+        <a
+          href="/demo#financial-workspace"
+          className="text-sm text-teal-800 underline"
+          onClick={(e) => {
+            const toggle = document.getElementById("open-financial-workspace");
+            if (!toggle) return;
+            e.preventDefault();
+            if (toggle.getAttribute("aria-expanded") === "false")
+              toggle.click();
+            toggle.focus();
+            document.getElementById("financial-workspace")?.scrollIntoView();
+          }}
+        >
+          Build account-level financial actions
+        </a>
         <label className="flex gap-2">
           <input
             type="checkbox"

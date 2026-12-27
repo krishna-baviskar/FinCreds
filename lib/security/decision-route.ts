@@ -1,3 +1,5 @@
+import { workspaceRequest, analyze } from "../engines/simulation/analysis";
+import { twin } from "../engines/simulation/financial-simulator";
 import { verified } from "./auth";
 import { allowed } from "./rate-limit";
 import { reply } from "./errors";
@@ -38,7 +40,7 @@ function fields(
       ]),
   );
 }
-export function decisionRoute(operation: Operation) {
+export function decisionRoute(operation: Operation | "simulate") {
   return async function POST(req: Request) {
     try {
       if (
@@ -69,7 +71,9 @@ export function decisionRoute(operation: Operation) {
       } finally {
         clearTimeout(timer);
       }
-      const parsed = apiRequest.safeParse(input);
+      const parsed = (
+        operation === "simulate" ? workspaceRequest : apiRequest
+      ).safeParse(input);
       if (
         !parsed.success ||
         (operation === "readiness" && !parsed.data.settings.proposed)
@@ -112,6 +116,50 @@ export function decisionRoute(operation: Operation) {
         },
       });
       if (!request.success) return reply(422, "Check source records");
+
+      if (operation === "simulate") {
+        const job = workspaceRequest.parse(input);
+        if (job.load) {
+          const saved = await session.db
+            .from("financial_scenarios")
+            .select("id,inputs,outcome,engine_version,revision,created_at")
+            .eq("user_id", session.uid)
+            .eq("report_id", reportId)
+            .eq("id", job.load)
+            .maybeSingle();
+          return saved.data
+            ? reply(200, saved.data)
+            : reply(403, "Access denied");
+        }
+        const own = (id: string) => accounts.some((a) => a.id === id);
+        if (
+          job.plans.some((p) =>
+            p.actions.some(
+              (e) =>
+                ("account" in e && e.account && !own(e.account)) ||
+                ("accounts" in e && e.accounts.some((id) => !own(id))),
+            ),
+          ) ||
+          (job.goal?.account && !own(job.goal.account))
+        )
+          return reply(403, "Access denied");
+        const actual = twin(request.data, "ACTUAL");
+        const projection = analyze(actual, job.plans, job.goal);
+        let id = null;
+        if (persist) {
+          const saved = await session.db.rpc("fc_save_projection", {
+            target: reportId,
+            expected: source.data,
+            parent: job.parent,
+            params: job,
+            result_data: projection,
+          });
+          if (saved.error || !saved.data)
+            return reply(409, "Could not save projection");
+          id = saved.data;
+        }
+        return reply(200, { id, actual, projection });
+      }
       const result = evaluate(request.data, operation);
       if (result.plans.some((p) => p.status === "invalid"))
         return reply(422, "Unsupported calculation");

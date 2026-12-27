@@ -1,3 +1,4 @@
+import { Simulator } from "@/components/Simulator";
 import { DecisionPanel } from "@/components/DecisionPanel";
 import { FinancialPreview } from "@/components/FinancialPreview";
 import { notFound } from "next/navigation";
@@ -7,6 +8,7 @@ export default function Demo() {
   if (!config.features.demo) notFound();
   return (
     <>
+      <Simulator />
       <FinancialPreview />
       <DecisionPanel />
       <Dashboard demo initial={[]} today={indiaMonth(new Date())} />
