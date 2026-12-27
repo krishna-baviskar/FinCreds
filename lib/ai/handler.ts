@@ -1,3 +1,4 @@
+import { body } from "../security/request-body";
 import OpenAI from "openai";
 import { z } from "zod";
 import { verified } from "../security/auth";
@@ -23,24 +24,6 @@ const context = z.strictObject({
   simulation,
   simulationId: z.uuid().optional(),
 });
-async function body(req: Request) {
-  const reader = req.body?.getReader();
-  if (!reader) return null;
-  let size = 0,
-    raw = "";
-  const decoder = new TextDecoder();
-  while (true) {
-    const part = await reader.read();
-    if (part.done) break;
-    size += part.value.byteLength;
-    if (size > config.maxBytes) {
-      void reader.cancel();
-      throw new RangeError();
-    }
-    raw += decoder.decode(part.value, { stream: true });
-  }
-  return JSON.parse(raw + decoder.decode());
-}
 export function route(task: Task) {
   return async function POST(req: Request) {
     try {

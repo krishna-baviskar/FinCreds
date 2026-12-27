@@ -1,3 +1,4 @@
+import type { DecisionTables, DecisionFunctions } from "./decision.types";
 import type { FinancialTables } from "./financial.types";
 import type { Simulation } from "../validation/simulation";
 type Row = {
@@ -21,25 +22,26 @@ type Table<R, I, Relations extends unknown[] = []> = {
 type Limit = { owner_id: string; bucket: number; hits: number };
 export type Database = {
   public: {
-    Tables: FinancialTables & {
-      fc_simulations: Table<Row, Partial<Row> & { snapshot: Simulation }>;
-      fc_insights: Table<
-        Insight,
-        Omit<Insight, "owner_id"> & { owner_id?: string },
-        [
-          {
-            foreignKeyName: "fc_insights_owner_id_simulation_id_fkey";
-            columns: ["owner_id", "simulation_id"];
-            isOneToOne: false;
-            referencedRelation: "fc_simulations";
-            referencedColumns: ["owner_id", "id"];
-          },
-        ]
-      >;
-      fc_limits: Table<Limit, Limit>;
-    };
+    Tables: DecisionTables &
+      FinancialTables & {
+        fc_simulations: Table<Row, Partial<Row> & { snapshot: Simulation }>;
+        fc_insights: Table<
+          Insight,
+          Omit<Insight, "owner_id"> & { owner_id?: string },
+          [
+            {
+              foreignKeyName: "fc_insights_owner_id_simulation_id_fkey";
+              columns: ["owner_id", "simulation_id"];
+              isOneToOne: false;
+              referencedRelation: "fc_simulations";
+              referencedColumns: ["owner_id", "id"];
+            },
+          ]
+        >;
+        fc_limits: Table<Limit, Limit>;
+      };
     Views: Record<never, never>;
-    Functions: {
+    Functions: DecisionFunctions & {
       fc_record: {
         Args: {
           target: string;

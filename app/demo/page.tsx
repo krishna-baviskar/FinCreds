@@ -1,3 +1,4 @@
+import { DecisionPanel } from "@/components/DecisionPanel";
 import { FinancialPreview } from "@/components/FinancialPreview";
 import { notFound } from "next/navigation";
 import Dashboard from "@/components/Dashboard";
@@ -7,6 +8,7 @@ export default function Demo() {
   return (
     <>
       <FinancialPreview />
+      <DecisionPanel />
       <Dashboard demo initial={[]} today={indiaMonth(new Date())} />
     </>
   );

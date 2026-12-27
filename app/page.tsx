@@ -1,3 +1,4 @@
+import { DecisionPanel } from "@/components/DecisionPanel";
 import { redirect } from "next/navigation";
 import { verified } from "@/lib/security/auth";
 import { indiaMonth } from "@/lib/config";
@@ -15,12 +16,21 @@ export default async function Home() {
   const rows = (data || []).filter(
     (row) => simulation.safeParse(row.snapshot).success,
   );
+  const { data: reports } = await session.db
+    .from("credit_reports")
+    .select("id,bureau,report_date")
+    .eq("user_id", session.uid)
+    .order("report_date", { ascending: false })
+    .limit(20);
   return (
-    <Dashboard
-      email={session.email}
-      initial={rows}
-      today={indiaMonth(new Date())}
-      unavailable={!!error || rows.length !== data?.length}
-    />
+    <>
+      {reports?.length ? <DecisionPanel reports={reports} /> : null}
+      <Dashboard
+        email={session.email}
+        initial={rows}
+        today={indiaMonth(new Date())}
+        unavailable={!!error || rows.length !== data?.length}
+      />
+    </>
   );
 }
