@@ -23,6 +23,7 @@ import {
 } from "./companion-model";
 import type { Overview } from "./overview";
 import { formatINR, paiseToRupees, rupeesToPaise } from "../lib/domain/money";
+import { calendar } from "../lib/guardian/payments";
 import { reduce } from "../lib/guardian/state";
 import { apply } from "../lib/engines/planning/state-machine";
 import { dayPlus } from "../lib/engines/planning/model";
@@ -177,7 +178,9 @@ export function Companion({
     [raw, input] = useState(""),
     [saved, save] = useState(""),
     [planned, plan] = useState<{ id: string; amount: number }>();
-  const [record, setRecord] = useState<{
+  const [entry, setRecord] = useState<{
+    payment?: string;
+    obligation?: string;
     day: string;
     ref: string;
     balance?: number;
@@ -185,6 +188,15 @@ export function Companion({
     observed?: boolean;
     reviewed?: boolean;
   }>();
+  const payment = ctx?.ledger?.payments.find((x) => x.id === entry?.payment);
+  const invalid =
+    !!entry?.payment &&
+    (!payment ||
+      !!payment.reversal ||
+      !payment.allocations.some(
+        (x) => x.id === entry.obligation && x.amount === planned?.amount,
+      ));
+  const record = invalid ? undefined : entry;
   const [week, setWeek] = useState(false),
     [month, setMonth] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -271,15 +283,25 @@ export function Companion({
                 : recommended
                   ? "Try a " + money(recommended) + " payment"
                   : "Check account details";
+  const openDues = ctx?.ledger
+    ? calendar(ctx.ledger, ctx.d.asOf)
+        .filter((x) => x.state === "open" && x.remaining && x.due)
+        .map((x) => [
+          x.title + " · " + money(x.remaining) + " due " + x.due,
+          "calendar",
+        ])
+    : undefined;
   const notices = [
     ...(over ? [["Overdue · " + money(debt), "credit"]] : []),
     ...(short ? [["Monthly shortfall · " + money(-net), "money"]] : []),
-    ...(v?.accounts
-      .filter((x) => x.due && x.status === "active" && x.required)
-      .map((x) => [
-        x.name + " · " + money(x.required) + " due " + x.due,
-        "calendar",
-      ]) ?? []),
+    ...(openDues ??
+      v?.accounts
+        .filter((x) => x.due && x.status === "active" && x.required)
+        .map((x) => [
+          x.name + " · " + money(x.required) + " due " + x.due,
+          "calendar",
+        ]) ??
+      []),
     ...(!muted && !week ? [["Review this week’s finances", "journey"]] : []),
   ];
   const cta = (title: string, id: string) => (
@@ -518,6 +540,14 @@ export function Companion({
   const tracker = (
     <article>
       <h2>Payment verification</h2>
+      {invalid && (
+        <p role="alert">
+          {payment?.reversal
+            ? "Payment reversed in Guardian."
+            : "Allocation changed in Guardian."}{" "}
+          Check the ledger before making another entry.
+        </p>
+      )}
       <p>
         Records stay in this tab until you reload or switch profiles. This does
         not move money or verify payment.
@@ -535,12 +565,16 @@ export function Companion({
               onSubmit={(e) => {
                 e.preventDefault();
                 const f = new FormData(e.currentTarget);
+                let paymentId: string | undefined,
+                  obligation: string | undefined;
                 if (ctx?.ledger) {
                   const o = ctx.ledger.obligations.find(
                     (x) => x.account === planned.id && x.type === "card",
                   );
                   if (o)
                     try {
+                      paymentId = crypto.randomUUID();
+                      obligation = o.id;
                       const ledger = reduce(
                         ctx.ledger,
                         {
@@ -549,7 +583,7 @@ export function Companion({
                           day: String(f.get("day")),
                           allocations: [{ id: o.id, amount: planned.amount }],
                         },
-                        crypto.randomUUID(),
+                        paymentId,
                         ctx.now,
                         ctx.d.report,
                         undefined,
@@ -565,6 +599,8 @@ export function Companion({
                     }
                 }
                 setRecord({
+                  payment: paymentId,
+                  obligation,
                   day: String(f.get("day")),
                   ref: String(f.get("reference")),
                 });

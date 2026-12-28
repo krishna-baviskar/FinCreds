@@ -28,6 +28,13 @@ test("guided sample stays separate from a later observation", async ({
   await c.getByLabel("Ask the financial coach").fill("Show my credit score");
   await click("Ask coach");
   await expect(c.getByRole("article").last()).toContainText("652");
+  await page.goto("/demo#calendar");
+  await click("Record payment");
+  await c.locator("summary").filter({ hasText: "user-reported" }).click();
+  await click("Reverse record");
+  await page.goto("/demo#track");
+  await expect(c.getByText(/Payment reversed in Guardian/)).toBeVisible();
+  await expect(c.getByText("Load later synthetic report")).toHaveCount(0);
   await c.getByLabel("Active sample profile").selectOption("3");
   await page.goto("/demo#credit");
   await expect(c).toContainText("Add your credit score");
