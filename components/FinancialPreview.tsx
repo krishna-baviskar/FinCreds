@@ -13,13 +13,15 @@ const ratio = (value: number | null) =>
     ? "Unavailable"
     : value.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "%";
 export function FinancialPreview({
+  edit,
   selected,
   set,
 }: {
+  edit?: import("./companion-model").BudgetEdit;
   selected: number;
   set: (i: number) => void;
 }) {
-  const { report, profile } = sample(selected).d;
+  const { report, profile } = sample(selected, edit).d;
   const { metrics, completeness, missing, warnings } = financialHealth(
     report,
     profile,

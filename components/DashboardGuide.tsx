@@ -212,16 +212,17 @@ export function DashboardGuide({
   const metrics = data?.metrics.slice() ?? [];
   if (goal && data) metrics.unshift(...metrics.splice(goal.metric, 1));
   return (
-    <section
+    <details
       inert={stored === null}
       className="guide"
       aria-label="Your financial overview"
     >
+      <summary>Budget check and advanced shortcuts</summary>
       {picking && (
         <div className="focusPicker">
           <div className="focusArt">
             <h2 ref={heading} tabIndex={-1}>
-              What do you want to work on?
+              Choose a shortcut
             </h2>
             <p>Pick a goal to see where to start. You can change it anytime.</p>
           </div>
@@ -258,10 +259,12 @@ export function DashboardGuide({
       <div className="guideHero">
         <motion.div
           key={choice}
-          initial={reduced ? false : { opacity: 0.6, y: 6 }}
+          initial={stored === null || reduced ? false : { opacity: 0.6, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <span className="guideLabel">{goal?.title ?? "Your next step"}</span>
+          <span className="guideLabel">
+            {goal?.title ?? "Report checklist"}
+          </span>
           <h2 tabIndex={-1} ref={picking ? undefined : heading}>
             {ready ? goal.step : action[0]}
           </h2>
@@ -307,7 +310,7 @@ export function DashboardGuide({
               Monthly figures include entered expenses, reserve contributions
               and required payments.{" "}
               {demo
-                ? "Other practice tools use separate examples."
+                ? "Advanced labs use separate examples."
                 : "Figures reflect saved inputs, not live balances."}
             </p>
           </div>
@@ -326,7 +329,7 @@ export function DashboardGuide({
           </ol>
         )}
       </div>
-      <h2 className="guideTitle">Quick actions</h2>
+      <h2 className="guideTitle">Advanced shortcuts</h2>
       <div className="guidePaths">
         {paths.map(({ title, icon: Icon, hint, go }, i) => {
           const locked = !demo && !data && (i === 1 || i === 2);
@@ -349,6 +352,6 @@ export function DashboardGuide({
         </p>
       )}
       {data && <BudgetCheck data={data} key={profile ?? data.date} />}{" "}
-    </section>
+    </details>
   );
 }

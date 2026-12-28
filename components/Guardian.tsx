@@ -60,6 +60,7 @@ export type Controls = {
   send: (c: Command, later?: CreditReport) => void;
 };
 export function Guardian({
+  initialClock,
   initialTab = "Calendar",
   state,
   set,
@@ -70,6 +71,7 @@ export function Guardian({
   plan,
   older,
 }: {
+  initialClock?: string;
   initialTab?: string;
   r: CreditReport;
   profile: FinancialProfile;
@@ -82,7 +84,7 @@ export function Guardian({
 }) {
   const [error, say] = useState(""),
     [busy, wait] = useState(false),
-    [at, stamp] = useState(""),
+    [at, stamp] = useState(day + "T06:00:00.000Z"),
     [tab, open] = useState(initialTab),
     [start, move] = useState(day),
     [days, range] = useState(30),
@@ -95,7 +97,8 @@ export function Guardian({
     wait(true);
     say("");
     try {
-      const now = new Date().toISOString(),
+      const now =
+          demo && initialClock ? initialClock : new Date().toISOString(),
         key = crypto.randomUUID();
       if (demo)
         set(

@@ -1,7 +1,7 @@
 "use client";
 import { DashboardGuide } from "./DashboardGuide";
 import { Companion, Dock, destinations } from "./Companion";
-import { sample, profiles } from "./companion-model";
+import { sample, profiles, type BudgetEdit } from "./companion-model";
 import { type Overview } from "./overview";
 import { FinancialPreview } from "./FinancialPreview";
 import { useMemo } from "react";
@@ -238,11 +238,18 @@ export function GlassDashboard({
   hasReports: boolean;
   warning: string;
 }) {
-  const [selected, setProfile] = useState(6);
+  const [selected, switchProfile] = useState(6);
+  const [edit, setEdit] = useState<BudgetEdit>();
+  function setProfile(index: number) {
+    if (index !== selected) {
+      setEdit(undefined);
+      switchProfile(index);
+    }
+  }
   const snapshot = useMemo(() => {
     if (!demo) return overview;
-    return sample(selected).view;
-  }, [demo, overview, selected]);
+    return sample(selected, edit).view;
+  }, [demo, overview, selected, edit]);
   const [compact, setCompact] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const [preview, setPreview] = useState(false);
@@ -360,28 +367,26 @@ export function GlassDashboard({
   }[] = [
     {
       title: "Your finances",
-      links: destinations
-        .slice(0, 9)
-        .map(([labelId, label], i) => ({
-          label,
-          section: labelId,
-          icon: (
-            [
-              "dashboard",
-              "clients",
-              "revenue",
-              "sales",
-              "bot",
-              "support",
-              "product",
-              "settings",
-              "integrations",
-            ] as const
-          )[i],
-        })),
+      links: destinations.slice(0, 9).map(([labelId, label], i) => ({
+        label,
+        section: labelId,
+        icon: (
+          [
+            "dashboard",
+            "clients",
+            "revenue",
+            "sales",
+            "bot",
+            "support",
+            "product",
+            "settings",
+            "integrations",
+          ] as const
+        )[i],
+      })),
     },
     {
-      title: "Education",
+      title: "More tools",
       links: [
         { label: "Point trends", section: "trends", icon: "revenue" },
         { label: "Credit reports", section: "reports", icon: "clients" },
@@ -389,7 +394,7 @@ export function GlassDashboard({
       ],
     },
     {
-      title: "Advanced",
+      title: "Independent labs",
       links: [
         ...(hasReports
           ? [
@@ -493,7 +498,10 @@ export function GlassDashboard({
           .slice(9)
           .map(([section, label]) => ({ label, section })),
         ...(snapshot && snapshot !== "unavailable"
-          ? snapshot.accounts.map((a) => ({ label: a.name, section: "credit" }))
+          ? snapshot.accounts.map((a, i) => ({
+              label: String(i + 1) + ". " + a.name,
+              section: "credit",
+            }))
           : []),
       ],
     },
@@ -782,7 +790,7 @@ export function GlassDashboard({
                 if (e.key === "Enter" && query.trim()) filtered[0]?.action();
               }}
               aria-controls="search-results"
-              placeholder="Search tools and reports…"
+              placeholder="Search…"
               className="w-full min-w-0 rounded-sm placeholder:text-black/30 focus-visible:outline-violet-500 group-data-[theme=dark]/app:placeholder:text-slate-300"
             />
             {searchOpen && query.trim() && (
@@ -791,11 +799,11 @@ export function GlassDashboard({
                 className="absolute inset-x-0 top-full mt-2 max-h-64 overflow-y-auto rounded-2xl bg-white p-2 text-sm text-black shadow-lg"
               >
                 {filtered.length ? (
-                  filtered.map((result) => (
+                  filtered.map((result, i) => (
                     <button
                       type="button"
                       className="flex min-h-11 w-full cursor-pointer flex-wrap items-center justify-between gap-1 rounded-xl px-3 text-left hover:bg-violet-100"
-                      key={result.title}
+                      key={result.title + i}
                       onClick={() => {
                         setSearchOpen(false);
                         result.action();
@@ -894,7 +902,10 @@ export function GlassDashboard({
             </h1>
             {screen !== "dashboard" && <p>{instructions[screen]}</p>}
           </header>
+          {warning && <p role="status">{warning}</p>}
           <Companion
+            edit={edit}
+            onBudget={setEdit}
             key={demo ? selected : accountId}
             screen={screen}
             go={(s) => navigate("", s)}
@@ -1305,7 +1316,11 @@ export function GlassDashboard({
           <div className="flowWork">
             {demo && (
               <div id="profiles">
-                <FinancialPreview selected={selected} set={setProfile} />
+                <FinancialPreview
+                  edit={edit}
+                  selected={selected}
+                  set={setProfile}
+                />
                 <button
                   className="guideBack"
                   onClick={() => navigate("Dashboard", "dashboard")}

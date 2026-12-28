@@ -47,7 +47,16 @@ export function priority(view: View) {
     list[0]
   );
 }
-export function sample(index: number) {
+export type BudgetEdit = Partial<
+  Record<
+    | "monthlyNetIncomePaise"
+    | "essentialExpensesPaise"
+    | "discretionaryExpensesPaise"
+    | "emergencyReserveContributionPaise",
+    number | null
+  >
+>;
+export function sample(index: number, edit?: BudgetEdit) {
   const d = decisionExample(index === 6 ? 0 : index);
   if (index === 6) {
     Object.assign(d.report.accounts[0], {
@@ -63,13 +72,14 @@ export function sample(index: number) {
       rangeMax: 900,
     });
   }
+  if (edit) Object.assign(d.profile, edit);
   const view = summarize(d.report, d.profile, asOf);
   d.budgetPaise =
     view.attention === "check" ? 0 : Math.max(0, view.budget?.net ?? 0);
   return { view, d };
 }
-export function syntheticContext(index: number): Context {
-  const { d } = sample(index),
+export function syntheticContext(index: number, edit?: BudgetEdit): Context {
+  const { d } = sample(index, edit),
     now = asOf + "T06:00:00.000Z";
   let ledger = guardian(d.report, now);
   for (const a of d.report.accounts.filter(
