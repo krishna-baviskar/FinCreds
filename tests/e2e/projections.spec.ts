@@ -11,6 +11,8 @@ test("financial workspace compares, edits and restores synthetic versions locall
   const ui = page.locator("#financial-workspace");
   const click = (name: string) =>
     ui.getByRole("button", { name, exact: true }).click();
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Payment simulator", exact: true })

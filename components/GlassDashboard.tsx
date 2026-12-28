@@ -1,7 +1,8 @@
 "use client";
 import { DashboardGuide } from "./DashboardGuide";
-import { summarize, type Overview } from "./overview";
-import { example, asOf, fixtureNames } from "@/lib/domain/synthetic";
+import { Companion, Dock, destinations } from "./Companion";
+import { sample, profiles } from "./companion-model";
+import { type Overview } from "./overview";
 import { FinancialPreview } from "./FinancialPreview";
 import { useMemo } from "react";
 import { estimate } from "./demo-loan";
@@ -237,11 +238,10 @@ export function GlassDashboard({
   hasReports: boolean;
   warning: string;
 }) {
-  const [selected, setProfile] = useState(2);
+  const [selected, setProfile] = useState(6);
   const snapshot = useMemo(() => {
     if (!demo) return overview;
-    const { report, profile } = example(selected);
-    return summarize(report, profile, asOf);
+    return sample(selected).view;
   }, [demo, overview, selected]);
   const [compact, setCompact] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -249,6 +249,36 @@ export function GlassDashboard({
   const [compactArmed, setCompactArmed] = useState(true);
   const [screen, setScreen] = useState("dashboard");
   const [dark, setDark] = useState(false);
+  function theme(value: boolean) {
+    setDark(value);
+    try {
+      localStorage.setItem("fc-theme", value ? "dark" : "light");
+    } catch {}
+  }
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      try {
+        setDark(
+          (localStorage.getItem("fc-theme") ??
+            (matchMedia("(prefers-color-scheme:dark)").matches
+              ? "dark"
+              : "light")) === "dark",
+        );
+      } catch {}
+    });
+    function shortcut(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.querySelector<HTMLInputElement>(".flowBar input")?.focus();
+      }
+      if (e.key === "Escape") setMobileExpanded(false);
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("keydown", shortcut);
+    };
+  }, []);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [draft, setDraft] = useState("");
@@ -329,16 +359,37 @@ export function GlassDashboard({
     links: { label: string; section: string; icon: Art }[];
   }[] = [
     {
-      title: "Overview",
+      title: "Your finances",
+      links: destinations
+        .slice(0, 9)
+        .map(([labelId, label], i) => ({
+          label,
+          section: labelId,
+          icon: (
+            [
+              "dashboard",
+              "clients",
+              "revenue",
+              "sales",
+              "bot",
+              "support",
+              "product",
+              "settings",
+              "integrations",
+            ] as const
+          )[i],
+        })),
+    },
+    {
+      title: "Education",
       links: [
-        { label: "Dashboard", section: "dashboard", icon: "dashboard" },
         { label: "Point trends", section: "trends", icon: "revenue" },
         { label: "Credit reports", section: "reports", icon: "clients" },
         { label: "Points exercise", section: "model", icon: "product" },
       ],
     },
     {
-      title: "Tools",
+      title: "Advanced",
       links: [
         ...(hasReports
           ? [
@@ -374,11 +425,19 @@ export function GlassDashboard({
   ];
   const available = groups.flatMap((g) => g.links);
   const active =
-    available.find((link) => link.section === screen)?.label ?? "Dashboard";
+    available.find((link) => link.section === screen)?.label ??
+    destinations.find(([s]) => s === screen)?.[1] ??
+    "Home";
   useEffect(() => {
     function restore() {
       const key = location.hash.slice(1);
-      const standard = ["reports", "model", "trends", "insights"];
+      const standard = [
+        ...destinations.map(([s]) => s),
+        "reports",
+        "model",
+        "trends",
+        "insights",
+      ];
       if (demo) standard.push("profiles", "practice-coach");
       if (hasReports) standard.push("repayment", "financial-workspace");
       setScreen(standard.includes(key) ? key : "dashboard");
@@ -425,7 +484,20 @@ export function GlassDashboard({
     setScreen(id);
     document.getElementById("dashboard")?.scrollTo({ top: 0 });
   }
-  const filtered = groups
+  const filtered = [
+    ...groups,
+    {
+      title: "More",
+      links: [
+        ...destinations
+          .slice(9)
+          .map(([section, label]) => ({ label, section })),
+        ...(snapshot && snapshot !== "unavailable"
+          ? snapshot.accounts.map((a) => ({ label: a.name, section: "credit" }))
+          : []),
+      ],
+    },
+  ]
     .flatMap((g) =>
       g.links.map((l) => ({
         title: l.label,
@@ -439,8 +511,7 @@ export function GlassDashboard({
     else dialog.current?.close();
   }, [detail]);
   function openHub() {
-    navigate("Insights", "insights");
-    input.current?.focus({ preventScroll: true });
+    navigate("Coach", "coach");
   }
   function sendChat() {
     if (!draft.trim()) return;
@@ -548,6 +619,7 @@ export function GlassDashboard({
       />
       <aside
         data-compact={slim}
+        data-expanded={mobileExpanded}
         onMouseEnter={() => {
           if (
             compact &&
@@ -683,6 +755,17 @@ export function GlassDashboard({
             }}
             onKeyDown={(e) => {
               if (e.key === "Escape") setSearchOpen(false);
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                const els = Array.from(
+                  e.currentTarget.querySelectorAll<HTMLElement>("input,button"),
+                );
+                els[
+                  (els.indexOf(document.activeElement as HTMLElement) +
+                    (e.key === "ArrowDown" ? 1 : els.length - 1)) %
+                    els.length
+                ]?.focus();
+              }
             }}
           >
             <ArtImage name="search" className="w-[.9375rem] shrink-0" />
@@ -746,7 +829,7 @@ export function GlassDashboard({
                   key={icon}
                   aria-label={value ? "Dark mode" : "Light mode"}
                   aria-pressed={dark === value}
-                  onClick={() => setDark(value)}
+                  onClick={() => theme(value)}
                   className={`grid size-[2.125rem] cursor-pointer place-items-center rounded-full hover:bg-white/80 ${dark === value ? "bg-white" : "opacity-55"}`}
                 >
                   <ArtImage
@@ -759,19 +842,7 @@ export function GlassDashboard({
             <button
               type="button"
               aria-label="Notifications"
-              onClick={() =>
-                setDetail({
-                  title: "Notifications",
-                  body: (
-                    <p>
-                      {warning ||
-                        (demo
-                          ? "Practice session. Saves reset on refresh."
-                          : "No new workspace notices.")}
-                    </p>
-                  ),
-                })
-              }
+              onClick={() => navigate("", "alerts")}
               className={`grid size-[2.625rem] cursor-pointer place-items-center rounded-full backdrop-blur-md hover:bg-white/80 ${glass} ${transition}`}
             >
               <ArtImage name="bell" className="w-[1.125rem]" />
@@ -817,16 +888,26 @@ export function GlassDashboard({
             <h1 id="screenTitle" tabIndex={-1}>
               {screen === "dashboard"
                 ? demo
-                  ? "Practice dashboard"
-                  : "Your financial overview"
+                  ? "Welcome to FinCreds"
+                  : "Welcome back"
                 : active}
             </h1>
             {screen !== "dashboard" && <p>{instructions[screen]}</p>}
           </header>
+          <Companion
+            key={demo ? selected : accountId}
+            screen={screen}
+            go={(s) => navigate("", s)}
+            index={demo ? selected : undefined}
+            select={setProfile}
+            view={snapshot}
+            dark={dark}
+            theme={theme}
+          />
           <DashboardGuide
             accountId={accountId}
             overview={snapshot}
-            profile={demo ? fixtureNames[selected] : undefined}
+            profile={demo ? profiles[selected] : undefined}
             navigate={navigate}
           />
           <div className="guideLab">
@@ -1237,6 +1318,7 @@ export function GlassDashboard({
           </div>
         </div>
       </main>
+      <Dock screen={screen} go={(s) => navigate("", s)} />
       <dialog
         ref={dialog}
         onClose={() => setDetail(null)}

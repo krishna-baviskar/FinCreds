@@ -13,6 +13,8 @@ test("local journey from confirmed fields through revised recovery plan", async 
   await page.goto("/demo");
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click({ timeout: 5000 });
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Credit reports", exact: true })

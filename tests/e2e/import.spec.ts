@@ -10,6 +10,8 @@ test("synthetic PDF review, corrections, confirmation and analysis stay local", 
   await page.goto("/demo");
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Credit reports", exact: true })
@@ -47,6 +49,8 @@ test("cancel and unsupported layouts offer safe recovery", async ({ page }) => {
   await page.goto("/demo");
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Credit reports", exact: true })

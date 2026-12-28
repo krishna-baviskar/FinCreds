@@ -1,0 +1,499 @@
+.fcGlass {
+  --canvas: #f5f5fc;
+  --panel: #fff;
+  --ink: #17152c;
+  --sub: #55546d;
+  --accent: #6035cb;
+  --soft: #efeafe;
+  --border: #dedfeb;
+  --risk: #a53631;
+  --ok: #046848;
+  --gap: clamp(14px, 1.5vw, 24px);
+  --rad: 22px;
+  --elevation: 0 5px 22px #21144006;
+  --speed: 160ms;
+  font-family: "Inter Variable", sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.fcGlass[data-theme="dark"] {
+  --canvas: #101121;
+  --panel: #1c1e34;
+  --ink: #faf9ff;
+  --sub: #c3c1d9;
+  --accent: #c4acff;
+  --soft: #322753;
+  --border: #393c54;
+  --risk: #ffaca6;
+  --ok: #69d9b3;
+  color-scheme: dark;
+}
+.fcGlass > div[aria-hidden="true"]:first-child {
+  display: none;
+}
+.fcGlass > aside[data-compact] {
+  background: var(--panel);
+  box-shadow: var(--elevation);
+  border: 1px solid var(--border);
+}
+.fcGlass aside nav button {
+  min-height: 39px;
+  font-size: 14px;
+}
+.fcGlass aside nav button[aria-current] {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+.fcGlass :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.fcGlass :is(.flowScreens, .flowBar) {
+  max-width: 1260px;
+  margin-inline: auto;
+}
+.fcGlass .flowBar {
+  background: var(--canvas);
+  padding-block: 6px;
+}
+.fcGlass .flowBar [role="search"] {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.fcGlass .flowBar input::placeholder {
+  color: var(--sub);
+}
+.fcGlass .screenHeader h1,
+.cp h2,
+.cp h3 {
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  line-height: 1.12;
+}
+.fcGlass .screenHeader h1 {
+  font-size: clamp(26px, 2.2vw, 36px);
+  color: var(--ink);
+}
+.fcGlass .screenHeader {
+  margin-bottom: 10px;
+}
+.cp {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.cpStack,
+.cpGrid {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+.cpGrid {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.16fr);
+}
+.cp article,
+.cpMetrics {
+  border-radius: var(--rad);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  box-shadow: var(--elevation);
+  padding: clamp(18px, 2vw, 32px);
+  min-width: 0;
+}
+.cp h2 {
+  font-size: clamp(22px, 1.8vw, 29px);
+  margin-bottom: 12px;
+}
+.cp h3 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+.cp p {
+  color: var(--sub);
+  margin: 9px 0;
+  max-width: 65ch;
+}
+.cp label {
+  display: block;
+  margin: 10px 0;
+  font-weight: 550;
+}
+.cp :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 8px 12px;
+  font-size: 16px;
+}
+.cp input[type="range"],
+.cp progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.cp button,
+.cp a {
+  border-radius: 12px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 14px;
+  color: var(--accent);
+  background: var(--soft);
+  margin: 4px 6px 4px 0;
+  transition: filter var(--speed);
+}
+.cp button:hover {
+  filter: brightness(0.94);
+}
+.cp button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.cp button.cpAction,
+.cp button[aria-pressed="true"] {
+  background: #6035cb;
+  color: white;
+}
+.cp .cpRow,
+.cpLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cp .cpSource {
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 14px;
+  justify-content: start;
+  gap: 15px;
+}
+.cp .cpSource label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.cp .cpSource select {
+  font-size: 14px;
+}
+.cp .cpSource button {
+  margin-left: auto;
+  background: none;
+}
+.cp .cpScore {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  background:
+    radial-gradient(ellipse at 90% -40%, #885def, transparent 75%), #301961;
+  border: 0;
+  gap: 12px;
+}
+.cpScore .cpRow {
+  font-size: 14px;
+  color: #eeeaff;
+}
+.cpScore p {
+  color: white;
+}
+.cpScore button {
+  background: #ffffff18;
+  color: white;
+  border: 1px solid #ffffff50;
+  margin: 0;
+}
+.cpScore button:hover {
+  background: #ffffff30;
+}
+.cpDial {
+  position: relative;
+  text-align: center;
+  width: min(100%, 252px);
+  margin: auto;
+}
+.cpDial path {
+  stroke: #ffffff36;
+  stroke-width: 13;
+  fill: none;
+  stroke-linecap: round;
+}
+.cpDial path + path {
+  stroke: #bbf8da;
+}
+.cpDial svg + b {
+  display: block;
+  margin-top: -80px;
+}
+.cpDial b {
+  font-size: 60px;
+  letter-spacing: -0.055em;
+  line-height: 80px;
+}
+.cpMove {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.cpMove h2 {
+  font-size: clamp(28px, 2.5vw, 42px);
+  margin: 16px 0 0;
+}
+.cpKicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.cpMove .cpEvidence {
+  font-size: 14px;
+  font-weight: 550;
+}
+.cpMove button {
+  margin-top: 14px;
+}
+.cpMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 12px;
+}
+.cpMetrics button {
+  display: grid;
+  text-align: left;
+  justify-content: start;
+  background: none;
+  color: var(--sub);
+  font-size: 14px;
+  margin: 0;
+  border-radius: 14px;
+  gap: 4px;
+}
+.cpMetrics button:hover {
+  background: var(--soft);
+}
+.cpMetrics strong {
+  font-size: clamp(18px, 1.7vw, 28px);
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.cp details,
+.cp .cpLine {
+  border-top: 1px solid var(--border);
+  padding-block: 12px;
+}
+.cp .cpLine {
+  width: 100%;
+  justify-content: start;
+  background: none;
+  border-radius: 0;
+  text-align: left;
+  color: var(--ink);
+  margin: 0;
+  padding-inline: 0;
+  flex-wrap: nowrap;
+}
+.cpLine small,
+.cpLine strong {
+  margin-left: auto;
+  color: var(--accent);
+}
+.cp summary {
+  padding: 6px 0;
+  font-weight: 550;
+}
+.cp [role="alert"] {
+  color: var(--risk);
+}
+.cpDock {
+  display: none;
+}
+.fcGlass .guide {
+  margin-top: 24px;
+}
+.fcGlass .guide .focusArt {
+  background: none;
+  color: var(--ink);
+  padding: 0;
+}
+.fcGlass .guide .focusArt h2 {
+  font-size: 23px;
+  color: inherit;
+  max-width: none;
+}
+.fcGlass .guide .focusArt p {
+  display: none;
+}
+.fcGlass .guide .focusPicker {
+  display: block;
+  padding: 18px;
+  background: var(--panel);
+  border-radius: var(--rad);
+  border: 1px solid var(--border);
+}
+.fcGlass .guide .focusOptions {
+  display: flex;
+  flex-wrap: wrap;
+}
+.fcGlass .guide .focusOptions button {
+  background: var(--soft);
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--ink);
+}
+.fcGlass .guide .focusOptions svg {
+  display: none;
+}
+.fcGlass .guide .guideHero {
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+.fcGlass .guideHero h2 {
+  font-size: 24px;
+}
+@media (max-width: 1050px) {
+  .cpMetrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 939px) {
+  .fcGlass {
+    padding: 0;
+    gap: 0;
+  }
+  .fcGlass main#dashboard {
+    padding: 0 14px calc(85px + env(safe-area-inset-bottom));
+    margin: 0;
+  }
+  .fcGlass aside[data-compact][data-expanded="false"] {
+    position: absolute;
+    left: 10px;
+    top: 5px;
+    width: 46px;
+    height: 48px;
+    padding: 0;
+    z-index: 37;
+    border-radius: 13px;
+  }
+  .fcGlass aside[data-expanded="false"] > button:first-child:after {
+    display: none;
+  }
+  .fcGlass aside[data-expanded="false"] nav,
+  .fcGlass aside[data-expanded="false"] > button:last-child {
+    display: none;
+  }
+  .fcGlass aside[data-expanded="true"] {
+    left: 8px;
+  }
+  .fcGlass .flowBar {
+    padding-left: 50px;
+    min-height: 60px;
+    margin-bottom: 0;
+  }
+  .fcGlass .flowBar > div:last-child {
+    gap: 4px;
+  }
+  .cpDock {
+    display: flex;
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 35;
+    justify-content: space-around;
+    padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .cpDock button {
+    font-size: 11px;
+    color: var(--sub);
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    flex: 1;
+    gap: 3px;
+  }
+  .cpDock button[aria-current] {
+    color: var(--accent);
+    font-weight: 650;
+  }
+}
+@media (max-width: 700px) {
+  .cpGrid {
+    grid-template-columns: 1fr;
+  }
+  .cp {
+    font-size: 14px;
+  }
+  .cp .cpSource {
+    gap: 6px;
+  }
+  .cp .cpSource label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cp .cpSource button {
+    padding: 5px;
+    margin: 0 0 0 auto;
+  }
+  .cpMetrics {
+    padding: 6px;
+  }
+  .cpMetrics button {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .cpDial {
+    max-width: 203px;
+  }
+  .cpDial svg + b {
+    margin-top: -66px;
+  }
+  .cpDial b {
+    font-size: 51px;
+    line-height: 66px;
+  }
+  .fcGlass .flowBar [role="search"] {
+    min-width: 104px;
+    flex-basis: 110px;
+  }
+  .fcGlass .flowBar button[aria-label="Open Ask the coach"] {
+    display: none;
+  }
+  .fcGlass .flowBar [aria-label="Color scheme"] button[aria-pressed="true"] {
+    display: none;
+  }
+  .fcGlass .flowBar [aria-label="Color scheme"] button {
+    opacity: 1;
+  }
+  .fcGlass .flowBar #search-results {
+    position: fixed;
+    top: 58px;
+    left: 10px;
+    width: calc(100vw - 24px);
+    max-height: 60dvh;
+    overflow: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fcGlass * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

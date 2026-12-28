@@ -1,6 +1,7 @@
 "use client";
 
-import { example, asOf, fixtureNames } from "@/lib/domain/synthetic";
+import { sample, profiles as fixtureNames } from "./companion-model";
+import { asOf } from "@/lib/domain/synthetic";
 import { financialHealth } from "@/lib/engines/financial-health";
 import { affordability } from "@/lib/engines/affordability";
 import { estimate } from "./demo-loan";
@@ -18,7 +19,7 @@ export function FinancialPreview({
   selected: number;
   set: (i: number) => void;
 }) {
-  const { report, profile } = example(selected);
+  const { report, profile } = sample(selected).d;
   const { metrics, completeness, missing, warnings } = financialHealth(
     report,
     profile,
@@ -42,7 +43,8 @@ export function FinancialPreview({
         <div>
           <h2>Monthly finances</h2>
           <p className="text-sm">
-            Fictional accounts as of 31 December 2026. No reported score.
+            Fictional accounts as of 31 December 2026.{" "}
+            {report.scoreRecord?.reportedScore ?? "No reported score."}
             Independent of the points exercise below.
           </p>
         </div>

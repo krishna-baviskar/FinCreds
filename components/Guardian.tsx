@@ -60,6 +60,7 @@ export type Controls = {
   send: (c: Command, later?: CreditReport) => void;
 };
 export function Guardian({
+  initialTab = "Calendar",
   state,
   set,
   r,
@@ -69,6 +70,7 @@ export function Guardian({
   plan,
   older,
 }: {
+  initialTab?: string;
   r: CreditReport;
   profile: FinancialProfile;
   day: string;
@@ -81,7 +83,7 @@ export function Guardian({
   const [error, say] = useState(""),
     [busy, wait] = useState(false),
     [at, stamp] = useState(""),
-    [tab, open] = useState("Calendar"),
+    [tab, open] = useState(initialTab),
     [start, move] = useState(day),
     [days, range] = useState(30),
     [filter, choose] = useState(""),

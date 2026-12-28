@@ -10,6 +10,8 @@ test("recovery walkthrough stays local and allows switching strategies, stress a
   await page.goto("/demo");
   const click = async (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Repayment plans", exact: true })

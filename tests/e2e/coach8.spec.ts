@@ -14,6 +14,8 @@ test("financial coach uses only synthetic tools, shows evidence and requires con
       .getByRole("button", { name, exact: true })
       .first()
       .click({ timeout: 8000 });
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Practice coach", exact: true })

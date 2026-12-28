@@ -8,6 +8,8 @@ test("synthetic finances stay separate from the simulator and AI", async ({
   });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/demo");
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Monthly finances", exact: true })

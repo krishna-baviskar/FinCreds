@@ -17,6 +17,7 @@ import type { Book } from "@/lib/engines/planning/state-machine";
 import type { State } from "@/lib/guardian/state";
 import { FinancialCards } from "./FinancialCards";
 type Sources = {
+  companion?: boolean;
   report?: CreditReport;
   plan?: Book;
   ledger?: State;
@@ -38,11 +39,15 @@ const suggestions = [
 ];
 type Header = Pick<Thread, "id" | "title" | "revision">;
 export function FinancialCoach(props: Sources) {
-  const [visible, show] = useState(false),
+  const [visible, show] = useState(!!props.companion),
     [topic, setTopic] = useState<import("./CoachLink").Topic>();
   useEffect(() => {
     const el = document.getElementById(
-      props.report ? "report-coach" : "practice-coach",
+      props.companion
+        ? "companion-coach"
+        : props.report
+          ? "report-coach"
+          : "practice-coach",
     );
     function listen(e: Event) {
       const v = (e as CustomEvent).detail;
@@ -52,10 +57,16 @@ export function FinancialCoach(props: Sources) {
     }
     el?.addEventListener("coach-topic", listen);
     return () => el?.removeEventListener("coach-topic", listen);
-  }, [props.report]);
+  }, [props.report, props.companion]);
   return (
     <section
-      id={props.report ? "report-coach" : "practice-coach"}
+      id={
+        props.companion
+          ? "companion-coach"
+          : props.report
+            ? "report-coach"
+            : "practice-coach"
+      }
       className="mx-auto my-5 w-full max-w-5xl min-w-0 rounded-2xl border border-teal-800 bg-white p-4 text-left text-sm leading-relaxed text-slate-900 [overflow-wrap:anywhere] [&_button]:min-h-11 [&_button]:rounded-lg [&_button]:border [&_button]:px-3 [&_button]:py-2 [&_button:disabled]:opacity-50 [&_input]:min-h-10 [&_input]:max-w-full [&_input]:rounded-md [&_input]:border [&_input]:p-2 [&_select]:min-h-11 [&_select]:max-w-full [&_select]:border [&_summary]:cursor-pointer [&_summary]:py-2 [&_summary]:font-semibold"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

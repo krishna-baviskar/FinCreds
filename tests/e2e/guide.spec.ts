@@ -5,6 +5,7 @@ test("guided demo shows sources and takes users to the right tool", async ({
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto("/demo");
   const guide = page.locator(".guide");
+  await page.getByLabel("Active sample profile").selectOption("2");
   await expect(guide).toContainText("Monthly shortfall");
   await guide.getByText("See the breakdown").click();
   await expect(
@@ -34,6 +35,7 @@ test("one task at a time, with reversible budget checks", async ({ page }) => {
   const active = page.locator(".flowWork > :visible");
   await expect(active).toHaveCount(0);
   await expect(page.locator("#trends")).toBeHidden();
+  await page.getByLabel("Active sample profile").selectOption("2");
   const cash = page.locator(".cashResult");
   await expect(cash).toContainText("24,000.00");
   await expect(page.locator(".guide:not([inert])")).toBeVisible();

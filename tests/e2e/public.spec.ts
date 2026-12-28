@@ -30,6 +30,8 @@ test("protected dashboard redirects and demo works without keys", async ({
   await page.goto("/");
   await expect(page).toHaveURL(/login/);
   await page.goto("/demo");
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Points exercise", exact: true })

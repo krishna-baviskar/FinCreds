@@ -2,7 +2,9 @@ import { test, expect } from "@playwright/test";
 test("access forms, carousel and validation", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/login?expired=1");
-  await expect(page.locator("main").getByRole("alert")).toContainText("expired");
+  await expect(page.locator("main").getByRole("alert")).toContainText(
+    "expired",
+  );
   await page.getByLabel("Next feature").click();
   await expect(
     page.getByRole("heading", { name: "Plan your monthly budget" }),
@@ -19,7 +21,9 @@ test("access forms, carousel and validation", async ({ page }) => {
   await expect(page.locator("#password")).toHaveAttribute("type", "text");
   await page.fill("#confirmPassword", "different");
   await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page.locator("main").getByRole("alert")).toContainText("Passwords do not match");
+  await expect(page.locator("main").getByRole("alert")).toContainText(
+    "Passwords do not match",
+  );
   await page.getByRole("link", { name: "Sign in" }).click();
   await page.getByRole("link", { name: "Forgot password?" }).click();
   await expect(page).toHaveURL(/\/reset$/);

@@ -8,6 +8,8 @@ for (const width of [360, 390, 768, 1024, 1440])
     });
     await page.setViewportSize({ width, height: 860 });
     await page.goto("/demo");
+    if ((page.viewportSize()?.width ?? 1280) < 940)
+      await page.getByLabel("Toggle sidebar").click();
     await page
       .getByRole("navigation", { name: "Dashboard navigation" })
       .getByRole("button", { name: "Points exercise", exact: true })
@@ -81,6 +83,8 @@ test("toggle, change schedule, update and delete a saved exercise", async ({
   page,
 }) => {
   await page.goto("/demo");
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Points exercise", exact: true })

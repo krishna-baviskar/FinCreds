@@ -12,6 +12,8 @@ for (const width of [390, 1440])
     await page.getByLabel("Light mode", { exact: true }).click();
     await page.getByLabel("Toggle sidebar").click();
     await page.getByLabel("Toggle sidebar").click();
+    if ((page.viewportSize()?.width ?? 1280) < 940)
+      await page.getByLabel("Toggle sidebar").click();
     await page
       .getByRole("navigation", { name: "Dashboard navigation" })
       .getByRole("button", { name: "Point trends", exact: true })
@@ -24,6 +26,8 @@ for (const width of [390, 1440])
       "max",
       "11",
     );
+    if ((page.viewportSize()?.width ?? 1280) < 940)
+      await page.getByLabel("Toggle sidebar").click();
     await page
       .getByRole("navigation", { name: "Dashboard navigation" })
       .getByRole("button", { name: "Coach questions", exact: true })

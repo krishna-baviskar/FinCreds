@@ -10,6 +10,8 @@ test("Guardian and dispute journeys stay synthetic", async ({ page }) => {
     page.getByRole("button", { name, exact: true }).click({ timeout: 8000 });
   const text = (s: string) =>
     page.getByText(s, { exact: true }).click({ timeout: 6000 });
+  if ((page.viewportSize()?.width ?? 1280) < 940)
+    await page.getByLabel("Toggle sidebar").click();
   await page
     .getByRole("navigation", { name: "Dashboard navigation" })
     .getByRole("button", { name: "Credit reports", exact: true })
