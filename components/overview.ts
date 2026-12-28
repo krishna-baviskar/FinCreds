@@ -52,6 +52,38 @@ export function summarize(
     }
   }
   return {
+    reportKey: report.id,
+    asOf,
+    score: report.scoreRecord?.reportedScore ?? null,
+    low: report.scoreRecord?.rangeMin ?? null,
+    high: report.scoreRecord?.rangeMax ?? null,
+    previous:
+      prior?.userId === report.userId &&
+      prior.bureau === report.bureau &&
+      prior.reportDate &&
+      report.reportDate &&
+      prior.reportDate < report.reportDate &&
+      prior.scoreRecord?.reportedScore != null
+        ? { date: prior.reportDate, score: prior.scoreRecord.reportedScore }
+        : null,
+    accounts: report.accounts.map((a) => ({
+      id: a.id,
+      name: a.lenderName ?? "Account",
+      balance: a.outstandingBalancePaise,
+      limit: a.creditLimitPaise,
+      overdue: a.overdueAmountPaise,
+      due: a.nextDueDate,
+      required: a.minimumDuePaise ?? a.emiAmountPaise,
+      status: a.accountStatus,
+    })),
+    enquiries: report.enquiries.length,
+    historyCount: report.paymentHistory.length,
+    source: report.source,
+    verification: report.verificationStatus,
+    coverage: report.coverage,
+    reserve: cash.reservePaise,
+    essential: cash.essentialPaise,
+    discretionary: cash.discretionaryPaise,
     budget:
       flow === null || cash.incomePaise === null || cash.mandatoryPaise === null
         ? null
