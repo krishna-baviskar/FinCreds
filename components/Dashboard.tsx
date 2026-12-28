@@ -19,7 +19,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Assistant } from "./Assistant";
 import { Brand } from "./Brand";
 import { browser } from "@/lib/supabase/browser";
-import { UserNav } from "./UserNav";
+import { GlassDashboard } from "./GlassDashboard";
 import { ScenarioSelector } from "./ScenarioSelector";
 import { ScenarioEditor } from "./ScenarioEditor";
 import { SimulationHistory, type Entry } from "./SimulationHistory";
@@ -43,12 +43,20 @@ const tools = [
   ["plan", "generate-action-plan"],
 ];
 export default function Dashboard({
+  children,
+  hasReports,
+  overview = null,
+  accountId,
   email = "",
   today,
   initial,
   demo = false,
   unavailable = false,
 }: {
+  children?: React.ReactNode;
+  hasReports?: boolean;
+  overview?: import("./overview").Overview;
+  accountId?: string;
   email?: string;
   today: string;
   initial: Entry[];
@@ -159,255 +167,279 @@ export default function Dashboard({
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-emerald-50">
-      <div
-        inert={saving}
-        className="container mx-auto px-4 pt-8 pb-24 max-w-7xl"
-      >
-        <div>
-          <div className="flex flex-wrap justify-between gap-4 mb-6">
-            <Brand />
-            <div className="flex flex-wrap items-center gap-3">
-              {!demo && (
-                <select
-                  aria-label="History"
-                  className="max-w-44"
-                  value={simulationId || ""}
-                  onChange={(e) => loadSimulation(e.target.value)}
-                >
-                  <option value="">History</option>
-                  {history.map((row) => (
-                    <option key={row.id} value={row.id}>
-                      {indiaDate(new Date(row.updated_at))}
-                    </option>
-                  ))}
-                </select>
-              )}
-              {(simulationId || scenarios.length > 0) && (
-                <Button
-                  onClick={startNewSimulation}
-                  variant="outline"
-                  disabled={saving}
-                >
-                  <RefreshCw className="mr-2 h-4 w-4" />
-                  New
-                </Button>
-              )}
-              <Button
-                onClick={saveSimulation}
-                disabled={saving || (!simulationId && scenarios.length === 0)}
-                className="bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700"
-              >
-                {saving ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <Save className="mr-2 h-4 w-4" />
-                    {simulationId ? "Update" : "Save"}
-                  </>
-                )}
-              </Button>
-              {!demo && (
-                <>
-                  <UserNav email={email} />
-                  {simulationId && (
-                    <button onClick={() => discard(simulationId)}>
-                      Delete
-                    </button>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-          <p className="my-4 text-teal-900">
-            {demo
-              ? "Synthetic demo · Saves last until refresh. Live AI is off. "
-              : ""}
-            Educational model only. These hypothetical points do not predict any
-            bureau score.
-          </p>
-          {saveMessage && (
-            <Alert className="mb-4 bg-white border-teal-200">
-              <AlertDescription className="text-green-800">
-                {saveMessage}
-              </AlertDescription>
-            </Alert>
-          )}
-          <div className="flex flex-wrap items-center gap-4">
-            <p className="text-gray-600">Starting points · {start}</p>
-            {editingScore ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <input
-                  aria-label="Starting points"
-                  type="number"
-                  min="300"
-                  max="850"
-                  value={tempScore}
-                  onChange={(e) => setTempScore(e.target.value)}
-                  className="w-20 px-2 py-1 border border-gray-300 rounded text-sm"
-                  onKeyDown={(e) => e.key === "Enter" && handleScoreUpdate()}
-                />
-                <Button size="sm" onClick={handleScoreUpdate}>
-                  Save
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => {
-                    setEditingScore(false);
-                    setTempScore(baseScore.toString());
-                  }}
-                >
-                  Cancel
-                </Button>
-              </div>
-            ) : (
-              <button
-                onClick={() => {
-                  setEditingScore(true);
-                  setTempScore(baseScore.toString());
-                }}
-                className="font-semibold text-teal-600 hover:text-teal-700 underline"
-              >
-                {baseScore}
-              </button>
-            )}
-          </div>
-        </div>
-
-        <SimulationHistory
-          rows={history}
-          data={data}
-          active={simulationId}
-          load={loadSimulation}
-          discard={discard}
-        />
-        {/* Dashboard Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          {/* Main Score Display */}
-          <div className="lg:col-span-1">
-            <CreditScoreDisplay
-              score={currentScore}
-              baseScore={baseScore}
-              totalImpact={totalImpact}
-            />
-          </div>
-
-          {/* Timeline Chart */}
-          <div className="lg:col-span-2 min-w-0">
-            <ScoreTimeline timeline={timeline} baseScore={baseScore} />
-          </div>
-        </div>
-
-        {/* Main Content Tabs */}
-        <Tabs defaultValue="scenarios" className="space-y-6">
-          <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-2 sm:grid-cols-4 h-auto">
-            <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
-            <TabsTrigger value="analysis">Analysis</TabsTrigger>
-            <TabsTrigger value="risks">Risks</TabsTrigger>
-            <TabsTrigger value="plan">Action Plan</TabsTrigger>
-          </TabsList>
-          <TabsContent value="scenarios" className="space-y-6">
-            <ScenarioSelector data={data} commit={change} />
-            <ScenarioEditor data={data} commit={change} />
-            <ScenarioBuilder
-              key={simulationId || start}
-              onAddScenario={addScenario}
-              start={start}
-              demo={demo}
-            />
-
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h2>Active Scenarios ({scenarios.length})</h2>
-                {scenarios.length > 0 && (
-                  <button
-                    onClick={clearAllScenarios}
-                    className="text-sm text-red-600 hover:text-red-700"
+    <GlassDashboard
+      overview={overview}
+      base={baseScore}
+      timeline={timeline}
+      demo={demo}
+      accountId={accountId}
+      email={email}
+      count={scenarios.length}
+      saved={history.length}
+      hasReports={!!hasReports}
+      warning={saveMessage}
+    >
+      {children}
+      <div id="model">
+        <div
+          inert={saving}
+          className="container mx-auto px-4 pt-8 pb-24 max-w-7xl"
+        >
+          <div>
+            <div className="flex flex-wrap justify-between gap-4 mb-6">
+              <Brand />
+              <div className="flex flex-wrap items-center gap-3">
+                {!demo && (
+                  <select
+                    aria-label="History"
+                    className="max-w-44"
+                    value={simulationId || ""}
+                    onChange={(e) => loadSimulation(e.target.value)}
                   >
-                    Clear All
-                  </button>
+                    <option value="">History</option>
+                    {history.map((row) => (
+                      <option key={row.id} value={row.id}>
+                        {indiaDate(new Date(row.updated_at))}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                {(simulationId || scenarios.length > 0) && (
+                  <Button
+                    onClick={startNewSimulation}
+                    variant="outline"
+                    disabled={saving}
+                  >
+                    <RefreshCw className="mr-2 h-4 w-4" />
+                    New
+                  </Button>
+                )}
+                <Button
+                  onClick={saveSimulation}
+                  disabled={saving || (!simulationId && scenarios.length === 0)}
+                  className="bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700"
+                >
+                  {saving ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Saving...
+                    </>
+                  ) : (
+                    <>
+                      <Save className="mr-2 h-4 w-4" />
+                      {simulationId ? "Update" : "Save"}
+                    </>
+                  )}
+                </Button>
+                {!demo && (
+                  <>
+                    {simulationId && (
+                      <button onClick={() => discard(simulationId)}>
+                        Delete
+                      </button>
+                    )}
+                  </>
                 )}
               </div>
-
-              {scenarios.length === 0 ? (
-                <div className="bg-white rounded-lg border border-gray-200 p-12 text-center">
-                  <p className="text-gray-500">
-                    No scenarios yet. Add your first financial action above to
-                    see how it could impact this example.
-                  </p>
+            </div>
+            <p className="my-4 text-teal-900">
+              {demo
+                ? "Synthetic demo · Saves last until refresh. Live AI is off. "
+                : ""}
+              Educational model only. These hypothetical points do not predict
+              any bureau score.
+            </p>
+            {saveMessage && (
+              <Alert className="mb-4 bg-white border-teal-200">
+                <AlertDescription className="text-green-800">
+                  {saveMessage}
+                </AlertDescription>
+              </Alert>
+            )}
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="text-gray-600">Starting points · {start}</p>
+              {editingScore ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    aria-label="Starting points"
+                    type="number"
+                    min="300"
+                    max="850"
+                    value={tempScore}
+                    onChange={(e) => setTempScore(e.target.value)}
+                    className="w-20 px-2 py-1 border border-gray-300 rounded text-sm"
+                    onKeyDown={(e) => e.key === "Enter" && handleScoreUpdate()}
+                  />
+                  <Button size="sm" onClick={handleScoreUpdate}>
+                    Save
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      setEditingScore(false);
+                      setTempScore(baseScore.toString());
+                    }}
+                  >
+                    Cancel
+                  </Button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {scenarios.map((scenario) => (
-                    <div className="min-w-0" key={scenario.id}>
-                      <ScenarioCard
-                        scenario={scenario}
-                        onRemove={removeScenario}
-                        onSelect={setSelectedScenario}
-                        isSelected={selectedScenario?.id === scenario.id}
-                      />
-                      <ScenarioEditor
-                        key={JSON.stringify(scenario)}
-                        original={scenario}
-                        data={data}
-                        commit={change}
-                      />
-                    </div>
-                  ))}
-                </div>
+                <button
+                  onClick={() => {
+                    setEditingScore(true);
+                    setTempScore(baseScore.toString());
+                  }}
+                  className="font-semibold text-teal-600 hover:text-teal-700 underline"
+                >
+                  {baseScore}
+                </button>
               )}
             </div>
-          </TabsContent>
-          {tools.map(([tab, path]) => (
-            <TabsContent key={path} value={tab} className="space-y-4">
-              <section className="p-5 bg-white rounded-xl break-words border">
-                {tab === "analysis" ? (
-                  <AIAnalysisPanel data={data} />
-                ) : tab === "risks" ? (
-                  <AIRiskAnalysis data={data} />
-                ) : (
-                  <AIActionPlan data={data} />
-                )}
-              </section>
-              <Assistant
-                key={JSON.stringify([simulationId, data])}
-                path={path}
-                data={data}
-                id={synced ? simulationId : undefined}
-                cached={
-                  synced
-                    ? current?.fc_insights?.find((i) => i.kind === path)
-                        ?.content
-                    : undefined
-                }
-                onSaved={(content) =>
-                  setHistory((prev) =>
-                    prev.map((r) =>
-                      r.id !== simulationId
-                        ? r
-                        : {
-                            ...r,
-                            fc_insights: [
-                              ...(r.fc_insights || []).filter(
-                                (i) => i.kind !== path,
-                              ),
-                              { kind: path, content },
-                            ],
-                          },
-                    ),
-                  )
-                }
+          </div>
+
+          <SimulationHistory
+            rows={history}
+            data={data}
+            active={simulationId}
+            load={loadSimulation}
+            discard={discard}
+          />
+          <button
+            className="guideStart mb-4"
+            onClick={() =>
+              document
+                .getElementById("point-actions")
+                ?.scrollIntoView({ block: "start" })
+            }
+          >
+            Go to actions
+          </button>
+          {/* Dashboard Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            {/* Main Score Display */}
+            <div className="lg:col-span-1">
+              <CreditScoreDisplay
+                score={currentScore}
+                baseScore={baseScore}
+                totalImpact={totalImpact}
+              />
+            </div>
+
+            {/* Timeline Chart */}
+            <div className="lg:col-span-2 min-w-0">
+              <ScoreTimeline timeline={timeline} baseScore={baseScore} />
+            </div>
+          </div>
+
+          {/* Main Content Tabs */}
+          <div id="point-actions" />
+          <Tabs defaultValue="scenarios" className="space-y-6">
+            <TabsList className="grid w-full max-w-2xl mx-auto grid-cols-2 sm:grid-cols-4 h-auto">
+              <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
+              <TabsTrigger value="analysis">Analysis</TabsTrigger>
+              <TabsTrigger value="risks">Risks</TabsTrigger>
+              <TabsTrigger value="plan">Action Plan</TabsTrigger>
+            </TabsList>
+            <TabsContent value="scenarios" className="space-y-6">
+              <ScenarioSelector data={data} commit={change} />
+              <ScenarioEditor data={data} commit={change} />
+              <ScenarioBuilder
+                key={simulationId || start}
+                onAddScenario={addScenario}
+                start={start}
                 demo={demo}
               />
+
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2>Active Scenarios ({scenarios.length})</h2>
+                  {scenarios.length > 0 && (
+                    <button
+                      onClick={clearAllScenarios}
+                      className="text-sm text-red-600 hover:text-red-700"
+                    >
+                      Clear All
+                    </button>
+                  )}
+                </div>
+
+                {scenarios.length === 0 ? (
+                  <div className="bg-white rounded-lg border border-gray-200 p-12 text-center">
+                    <p className="text-gray-500">
+                      No scenarios yet. Add your first financial action above to
+                      see how it could impact this example.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {scenarios.map((scenario) => (
+                      <div className="min-w-0" key={scenario.id}>
+                        <ScenarioCard
+                          scenario={scenario}
+                          onRemove={removeScenario}
+                          onSelect={setSelectedScenario}
+                          isSelected={selectedScenario?.id === scenario.id}
+                        />
+                        <ScenarioEditor
+                          key={JSON.stringify(scenario)}
+                          original={scenario}
+                          data={data}
+                          commit={change}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </TabsContent>
-          ))}{" "}
-        </Tabs>
-        <AICreditCoach key={JSON.stringify(data)} data={data} demo={demo} />
+            {tools.map(([tab, path]) => (
+              <TabsContent key={path} value={tab} className="space-y-4">
+                <section className="p-5 bg-white rounded-xl break-words border">
+                  {tab === "analysis" ? (
+                    <AIAnalysisPanel data={data} />
+                  ) : tab === "risks" ? (
+                    <AIRiskAnalysis data={data} />
+                  ) : (
+                    <AIActionPlan data={data} />
+                  )}
+                </section>
+                <Assistant
+                  key={JSON.stringify([simulationId, data])}
+                  path={path}
+                  data={data}
+                  id={synced ? simulationId : undefined}
+                  cached={
+                    synced
+                      ? current?.fc_insights?.find((i) => i.kind === path)
+                          ?.content
+                      : undefined
+                  }
+                  onSaved={(content) =>
+                    setHistory((prev) =>
+                      prev.map((r) =>
+                        r.id !== simulationId
+                          ? r
+                          : {
+                              ...r,
+                              fc_insights: [
+                                ...(r.fc_insights || []).filter(
+                                  (i) => i.kind !== path,
+                                ),
+                                { kind: path, content },
+                              ],
+                            },
+                      ),
+                    )
+                  }
+                  demo={demo}
+                />
+              </TabsContent>
+            ))}{" "}
+          </Tabs>
+          <AICreditCoach key={JSON.stringify(data)} data={data} demo={demo} />
+        </div>
       </div>
-    </div>
+    </GlassDashboard>
   );
 }

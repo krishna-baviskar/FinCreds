@@ -33,9 +33,11 @@ const local = "00000000-0000-4000-8000-000000000001";
 export function ReportCenter({
   demo = false,
   lab = false,
+  latestId,
 }: {
   demo?: boolean;
   lab?: boolean;
+  latestId?: string;
 }) {
   const [open, toggle] = useState(false);
   return (
@@ -51,11 +53,19 @@ export function ReportCenter({
             ? "Explore a synthetic credit report"
             : "Credit reports · Review, enter and compare"}
       </button>
-      {open && <Center demo={demo} lab={lab} />}
+      {open && <Center demo={demo} lab={lab} latestId={latestId} />}
     </section>
   );
 }
-function Center({ demo, lab }: { demo: boolean; lab: boolean }) {
+function Center({
+  demo,
+  lab,
+  latestId,
+}: {
+  demo: boolean;
+  lab: boolean;
+  latestId?: string;
+}) {
   const router = useRouter();
   const [status, set] = useState<Status>("pending"),
     [draft, update] = useState<Row[]>([]),
@@ -322,6 +332,14 @@ function Center({ demo, lab }: { demo: boolean; lab: boolean }) {
       </h2>
       {!demo && !draft.length && (
         <>
+          {latestId && current?.report.id !== latestId && (
+            <button
+              className="bg-teal-900 text-white mr-2"
+              onClick={() => load(latestId)}
+            >
+              Open latest report
+            </button>
+          )}
           <button onClick={history}>Show history</button>
           {heads.map((h) => (
             <div key={h.id} className="flex flex-wrap items-center gap-2">
@@ -347,7 +365,10 @@ function Center({ demo, lab }: { demo: boolean; lab: boolean }) {
             demo={demo}
             current={current}
             older={other?.report}
-            refresh={() => load(current.report.id)}
+            refresh={async () => {
+              await load(current.report.id);
+              if (!demo) router.refresh();
+            }}
           />
           {!demo && (
             <>

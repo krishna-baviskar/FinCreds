@@ -1,0 +1,234 @@
+.fcAccess {
+  font-family: "Inter Variable", Arial, sans-serif;
+  color-scheme: light;
+}
+.fcAccess .accessBrand h1 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #1c4532;
+}
+.fcAccess :is(button, a, input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.fcAccess input:focus {
+  border-color: #1c4532;
+  box-shadow: 0 0 0 4px #1c453212;
+}
+.fcAccess button:disabled {
+  opacity: 0.62;
+  cursor: wait;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fcAccess :is(button, a, input) {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.2s,
+      transform 0.2s;
+  }
+  .fcAccess button:active {
+    transform: scale(0.98);
+  }
+  .fcAccess section,
+  .fcAccess dialog[open] {
+    animation: accessEnter 0.42s ease-out;
+  }
+  .fcAccess aside > div:last-child > div:nth-child(2) > div:last-child {
+    animation: accessEnter 0.65s ease-out;
+  }
+  @keyframes accessEnter {
+    from {
+      opacity: 0.25;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.fcAccess + footer {
+  display: none;
+}
+.fcAccess aside button[aria-label]:hover {
+  background: #ffffff18;
+  border-radius: 30px;
+}
+.fcAccess section input[type="password"],
+.fcAccess section input[type="text"] {
+  padding-right: 64px;
+}
+
+.fcAccess section {
+  --space: clamp(10px, calc(9dvh - 55px), 38px);
+  --control: clamp(44px, 6dvh, 56px);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top), var(--space))
+    clamp(16px, 6vw, 56px) max(12px, env(safe-area-inset-bottom), var(--space));
+}
+.fcAccess section > div {
+  width: 100%;
+  max-width: 528px;
+  margin: 0 auto;
+}
+.fcAccess section > div + div {
+  margin-top: var(--space);
+}
+.fcAccess section h2 {
+  font-size: clamp(26px, 4dvh, 34px);
+  line-height: 1.08;
+}
+.fcAccess section h2 + div,
+.fcAccess section form,
+.fcAccess section form + div,
+.fcAccess section form + div + div,
+.fcAccess section form + div + div + div,
+.fcAccess section a[href="/demo"] {
+  margin-top: var(--space);
+}
+.fcAccess section form > div {
+  width: 100%;
+}
+.fcAccess section form > div + div,
+.fcAccess section label[for="password"],
+.fcAccess section button[type="submit"] {
+  margin-top: var(--space);
+}
+.fcAccess section input:not([type="checkbox"]),
+.fcAccess section form label + div {
+  margin-top: clamp(6px, 1dvh, 12px);
+}
+.fcAccess section input:not([type="checkbox"]),
+.fcAccess section button[type="submit"],
+.fcAccess section form + div + div button {
+  height: var(--control);
+}
+.fcAccess section form + div + div {
+  gap: clamp(10px, 2dvh, 24px);
+}
+.fcAccess section input {
+  scroll-margin-block: 20px;
+}
+.fcAccess dialog {
+  max-height: 90dvh;
+  overflow: auto;
+}
+@media (min-width: 60rem) {
+  .fcAccess aside {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 14px;
+  }
+  .fcAccess .featureContent {
+    margin: 0;
+    zoom: min(1, calc(47vw / 525px), max(0.72, calc(100dvh / 860px)));
+  }
+  .fcAccess .featureContent > div:first-child {
+    padding-top: 0;
+  }
+  .fcAccess .featureContent > div:nth-child(2) {
+    margin-top: clamp(24px, calc(30dvh - 215px), 146px);
+  }
+  .fcAccess aside [aria-live] {
+    margin-top: clamp(24px, 5dvh, 70px);
+    min-height: 175px;
+  }
+  .fcAccess aside [aria-live] p {
+    margin-top: clamp(16px, 3dvh, 40px);
+  }
+}
+@media (max-height: 760px) {
+  .fcAccess section {
+    --space: 9px;
+  }
+  .fcAccess .accessBrand h1 {
+    font-size: 24px;
+  }
+  .fcAccess .accessBrand img {
+    width: 34px;
+    height: 34px;
+  }
+  .fcAccess section form + div + div {
+    gap: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .fcAccess section form > div.flex {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+
+.fcAccess :is(h1, h2) {
+  font-family: "Bricolage Grotesque Variable", Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.fcAccess section {
+  letter-spacing: -0.02em;
+  font-size: 14px;
+}
+.fcAccess section :is(label, p, a, input:not([type="checkbox"])) {
+  font-size: 14px;
+}
+.fcAccess section form p {
+  font-size: 13px;
+}
+.fcAccess aside [aria-live] h2 {
+  font-size: 34px;
+}
+.fcAccess aside [aria-live] p,
+.fcAccess aside button:not([aria-label]) {
+  font-size: 16px;
+}
+.fcAccess section button[type="submit"],
+.fcAccess .accessGoogle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  font:
+    600 15px/1.25 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.025em;
+  border-radius: 999px;
+  border: 1px solid #0e392e;
+  background:
+    linear-gradient(175deg, #ffffff30, transparent 50%),
+    linear-gradient(#255842ed, #103c2df5);
+  box-shadow:
+    inset 0 2px 5px #ffffff66,
+    inset 0 -3px 6px #041c1961,
+    0 4px 10px #16382c24;
+  backdrop-filter: blur(14px);
+}
+.fcAccess .accessGoogle {
+  font-weight: 550;
+  color: #233a35;
+  border-color: #cbd9dd;
+  background: linear-gradient(175deg, #ffffffed, #eef5f6a8);
+  box-shadow:
+    inset 0 2px 4px white,
+    inset 0 -2px 4px #bacdd638,
+    0 4px 10px #16382c14;
+}
+.fcAccess section :is(button[type="submit"], .accessGoogle):focus-visible {
+  outline-color: #13513c;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fcAccess section :is(button[type="submit"], .accessGoogle):enabled:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.045);
+  }
+}
+@media (max-width: 48rem) {
+  .fcAccess section input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+}

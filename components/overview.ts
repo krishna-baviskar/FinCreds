@@ -1,0 +1,98 @@
+import { compareReports } from "../lib/engines/report-comparison";
+import { financialHealth } from "../lib/engines/financial-health";
+import { affordability } from "../lib/engines/affordability";
+import type { CreditReport, FinancialProfile } from "../lib/domain/credit";
+import { formatINR } from "../lib/domain/money";
+
+export function summarize(
+  report: CreditReport,
+  profile: FinancialProfile,
+  asOf: string,
+  prior?: CreditReport,
+) {
+  const health = financialHealth(report, profile, asOf);
+  const { metrics: m, warnings } = health;
+  const cash = affordability(profile, report.accounts);
+  const flow = m.capacity.value == null ? null : cash.cashFlowPaise;
+  const money = (value: number | null) =>
+    value === null ? "Unavailable" : formatINR(value);
+  const attention = warnings.length
+    ? "check"
+    : (m.overdue.value ?? 0) > 0
+      ? "overdue"
+      : flow === null
+        ? "incomplete"
+        : flow < 0
+          ? "shortfall"
+          : "compare";
+  let progress: string | null = null;
+  if (
+    prior?.reportDate &&
+    report.reportDate &&
+    prior.reportDate < report.reportDate &&
+    prior.userId === report.userId &&
+    prior.bureau === report.bureau &&
+    prior.coverage === "complete" &&
+    report.coverage === "complete" &&
+    !warnings.length
+  ) {
+    const change = compareReports(prior, report);
+    if (change.utilization !== null && !change.warnings.length) {
+      const difference = Number(change.utilization.toFixed(2));
+      progress =
+        difference === 0
+          ? "Credit use is unchanged since " + prior.reportDate + "."
+          : "Credit use is " +
+            Math.abs(difference) +
+            " percentage points " +
+            (difference > 0 ? "higher" : "lower") +
+            " than on " +
+            prior.reportDate +
+            ".";
+    }
+  }
+  return {
+    budget:
+      flow === null || cash.incomePaise === null || cash.mandatoryPaise === null
+        ? null
+        : {
+            income: cash.incomePaise,
+            required: cash.mandatoryPaise,
+            costs: cash.incomePaise - cash.mandatoryPaise - flow,
+            net: flow,
+          },
+    progress,
+    attention,
+    date: report.reportDate,
+    bureau: report.bureau,
+    metrics: [
+      {
+        name: "Outstanding debt",
+        value: money(m.outstanding.value),
+        status: m.outstanding.completeness,
+      },
+      {
+        name: "Overdue",
+        value: money(m.overdue.value),
+        status: m.overdue.completeness,
+      },
+      {
+        name: "Credit used",
+        value:
+          m.utilization.value === null
+            ? "Unavailable"
+            : m.utilization.value.toLocaleString("en-IN", {
+                maximumFractionDigits: 1,
+              }) + "%",
+        status: m.utilization.completeness,
+      },
+      {
+        name:
+          flow !== null && flow < 0 ? "Monthly shortfall" : "Monthly remainder",
+        value: flow === null ? "Unavailable" : money(Math.abs(flow)),
+        status: m.capacity.completeness,
+      },
+    ],
+  };
+}
+export type Overview = ReturnType<typeof summarize> | "unavailable" | null;

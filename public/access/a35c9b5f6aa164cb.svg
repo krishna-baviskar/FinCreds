@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="300.914" height="162.03" viewBox="0 0 300.914 162.03" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-42" y="-42" width="384.914" height="246.03"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(21px);clip-path:url(#bgblur_0_0_188_clip_path);height:100%;width:100%"></div></foreignObject><g id="Rectangle 6" data-figma-bg-blur-radius="42">
+<rect x="1" y="1" width="298.914" height="160.03" rx="20" fill="url(#paint0_linear_0_188)"/>
+<rect x="0.5" y="0.5" width="299.914" height="161.03" rx="20.5" stroke="url(#paint1_radial_0_188)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_188_clip_path" transform="translate(42 42)"><rect x="0.5" y="0.5" width="299.914" height="161.03" rx="20.5"/>
+</clipPath><linearGradient id="paint0_linear_0_188" x1="1" y1="1" x2="269.461" y2="206.904" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.4"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="paint1_radial_0_188" cx="0" cy="0" r="1" gradientTransform="matrix(278.986 186.251 -347.892 377.771 1 1)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

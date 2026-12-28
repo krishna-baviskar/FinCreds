@@ -14,7 +14,10 @@ test("financial coach uses only synthetic tools, shows evidence and requires con
       .getByRole("button", { name, exact: true })
       .first()
       .click({ timeout: 8000 });
-  await click("Explore financial coach");
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Practice coach", exact: true })
+    .click();
   async function ask(q: string) {
     await root.getByLabel("Ask the financial coach").fill(q);
     await click("Ask coach");

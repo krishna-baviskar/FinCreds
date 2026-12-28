@@ -8,7 +8,10 @@ test("synthetic finances stay separate from the simulator and AI", async ({
   });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/demo");
-  await page.getByText("Explore synthetic financial profiles").click();
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Monthly finances", exact: true })
+    .click();
   await page.getByRole("button", { name: "Mixed portfolio" }).click();
   await expect(page.getByText("37.5%", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Financial stress" }).click();

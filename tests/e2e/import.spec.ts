@@ -10,7 +10,10 @@ test("synthetic PDF review, corrections, confirmation and analysis stay local", 
   await page.goto("/demo");
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
-  await click("Explore a synthetic credit report");
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Credit reports", exact: true })
+    .click();
   await expect(page.locator('input[type="file"]')).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Extract sample fields" }),
@@ -44,7 +47,10 @@ test("cancel and unsupported layouts offer safe recovery", async ({ page }) => {
   await page.goto("/demo");
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
-  await click("Explore a synthetic credit report");
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Credit reports", exact: true })
+    .click();
   await page.getByLabel(/I consent to processing/).check();
   await click("Extract sample fields");
   await click("Cancel review");

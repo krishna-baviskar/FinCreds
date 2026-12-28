@@ -1,0 +1,1185 @@
+.homeOne {
+  --ink: #1d1d1d;
+  --blue: #406ae4;
+  --display: "Bricolage Grotesque Variable", Arial, sans-serif;
+  font:
+    16px/1.55 "Inter Variable",
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  overflow: clip;
+  &:is(.homeOne) :is(h1, h2, h3) {
+    font-family: var(--display);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -1.4px;
+    text-wrap: balance;
+  }
+  & h2 {
+    font-size: 56px;
+  }
+  & h3 {
+    font-size: 29px;
+    letter-spacing: -0.9px;
+  }
+  & p {
+    color: #4d585f;
+    max-width: 580px;
+    font:
+      400 18px/1.55 "Inter Variable",
+      sans-serif;
+    margin: 20px auto 30px;
+    letter-spacing: -0.03em;
+  }
+  & :is(a, button) {
+    transition:
+      background 0.22s,
+      color 0.22s,
+      transform 0.28s,
+      box-shadow 0.28s;
+  }
+  & :is(a, button):active {
+    transform: scale(0.97);
+  }
+  & svg {
+    flex: none;
+  }
+  & header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    z-index: 8;
+    top: 20px;
+    left: 50%;
+    translate: -50% 0;
+    width: min(800px, 94%);
+    border-radius: 14px;
+    background: #fff;
+    padding: 10px 15px;
+    box-shadow:
+      0 4px 32px #17295314,
+      0 0 0 1px #ebeff4;
+    font-size: 14px;
+    gap: 16px;
+    color: var(--ink);
+  }
+  & header .wordmark {
+    font: 700 25px var(--display);
+    letter-spacing: -1.3px;
+    margin: 0 auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  & header .wordmark:before {
+    content: "";
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, #559cff, #1d43c4);
+    clip-path: polygon(
+      0 100%,
+      0 25%,
+      100% 0,
+      100% 28%,
+      28% 47%,
+      28% 58%,
+      80% 45%,
+      80% 72%,
+      28% 85%,
+      28% 100%
+    );
+  }
+  & nav {
+    display: flex;
+    gap: 24px;
+    margin: 0 auto;
+  }
+  & header .pill {
+    background: #1d1d1d;
+    color: white;
+    font-size: 14px;
+    min-height: 40px;
+    padding: 0 22px;
+  }
+  & nav button:hover,
+  & header a:not(.pill):hover {
+    color: #3157cb;
+  }
+  .fxHero {
+    position: relative;
+    isolation: isolate;
+    padding: 194px 24px 95px;
+    text-align: center;
+    background: linear-gradient(#fff 0%, #edf7ff 25%, #b3d8f9 60%, #fff 99%);
+    overflow: clip;
+  }
+  .fxClouds,
+  .fxHills,
+  .fxHero:after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .fxClouds {
+    background:
+      url(/home-one/cloud-01.webp) -130px -40px / auto 350px no-repeat,
+      url(/home-one/cloud-02.webp) 52% 50px / auto 240px no-repeat,
+      url(/home-one/cloud-03.webp) right -60px top 80px / auto 350px no-repeat;
+    z-index: -1;
+    animation: fxDrift 4s ease-out both;
+  }
+  .fxHills {
+    top: auto;
+    bottom: 0;
+    height: 100%;
+    background: url(/home-one/decoration-image-04.webp) center bottom/100% auto
+      no-repeat;
+    z-index: 2;
+  }
+  .fxHero:after {
+    content: "";
+    background: linear-gradient(transparent, #fff);
+    height: 14%;
+    top: auto;
+    z-index: 3;
+  }
+  .fxLead {
+    position: relative;
+    z-index: 3;
+  }
+  & h1 {
+    font-size: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    animation: fxArrive 0.8s both;
+  }
+  & h1 span {
+    width: 1em;
+    height: 1em;
+    background: url(/home-one/badge.webp) center/cover;
+    transition: transform 0.55s;
+  }
+  & h1:hover span {
+    transform: rotate(-9deg) scale(1.07);
+  }
+  .fxLead p {
+    max-width: 570px;
+    margin: 20px auto 40px;
+    font-size: 20px;
+    animation: fxArrive 0.75s 0.1s both;
+  }
+  .fxActions,
+  .fxTrust,
+  .fxPills,
+  .fxIcons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+  .fxPrimary,
+  .fxSecondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 550;
+    gap: 12px;
+    padding: 17px 39px;
+    border-radius: 90px;
+    background: #fff;
+    box-shadow:
+      0 3px 8px #12244917,
+      inset 0 0 0 1px #17295314;
+    white-space: nowrap;
+  }
+  .fxPrimary {
+    color: white;
+    background: linear-gradient(110deg, #3275ea, #3155ce);
+    box-shadow:
+      0 0 0 6px #386fed1a,
+      0 4px 12px #265aba33;
+  }
+  .fxPrimary:hover,
+  .fxSecondary:hover,
+  .fxIcons button:hover,
+  .fxTiles a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px #14294425;
+  }
+  .fxTrust {
+    margin-top: 40px;
+    font-size: 14px;
+  }
+  .fxTrust span,
+  .fxSecurity span,
+  .fxPlans span,
+  .fxLogos a,
+  .fxBoard a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .fxTrust span + span {
+    border-left: 1px solid #8196ab;
+    padding-left: 18px;
+  }
+  .fxTrust svg,
+  .fxSecurity svg,
+  .fxPlans span svg {
+    width: 18px;
+    color: #244bb7;
+  }
+  .fxPreview {
+    max-width: 1060px;
+    margin: 120px auto 0;
+    position: relative;
+    z-index: 1;
+  }
+  .fxBoard {
+    width: 100%;
+    display: flex;
+    background: #f6f8fb;
+    border: 1px solid #bac5cf;
+    border-radius: 20px;
+    box-shadow: 0 20px 80px #25467d1c;
+    overflow: hidden;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  .fxBoard aside {
+    background: #141519;
+    color: white;
+    padding: 30px 20px;
+    min-width: 21%;
+  }
+  .fxBoard aside b {
+    font: 700 24px var(--display);
+    display: block;
+    margin: 0 12px 32px;
+  }
+  .fxBoard a {
+    padding: 14px;
+    border-radius: 10px;
+  }
+  .fxBoard a:hover {
+    background: #4366da;
+    color: white;
+  }
+  .fxBoard > div {
+    padding: 4%;
+    flex: 1;
+    min-width: 0;
+  }
+  .fxBoard strong {
+    font: 600 27px var(--display);
+  }
+  .fxLine,
+  .fxLogos > div,
+  .fxStories {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .fxMetrics,
+  .fxPlot,
+  .fxPair,
+  .fxTiles,
+  .fxStats > div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .fxMetrics {
+    margin: 26px 0 16px;
+  }
+  .fxMetrics div,
+  .fxPlot > div {
+    padding: 22px 14px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #e6ebf1;
+  }
+  .fxMetrics b {
+    display: block;
+    font: 600 clamp(18px, 2vw, 30px) var(--display);
+    margin-top: 14px;
+  }
+  .fxPlot {
+    grid-template-columns: 1.6fr 1fr;
+    margin-bottom: 16px;
+  }
+  .fxPlot p {
+    margin: 6px 0 18px;
+    font-size: 13px;
+  }
+  .fxPlot button {
+    display: grid;
+    grid-template-columns: 65px 1fr 42px;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    padding: 14px 6px;
+    gap: 6px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .fxPlot button:is(:hover, [aria-pressed="true"]) {
+    background: #edf2ff;
+  }
+  .fxPlot i {
+    height: 12px;
+    background: #456deb;
+    border-radius: 5px;
+  }
+  .fxPlot > div + div {
+    text-align: center;
+  }
+  .fxDonut {
+    margin: 20px auto;
+    display: grid;
+    place-items: center;
+    width: 122px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .fxDonut b {
+    background: white;
+    border-radius: 50%;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    width: 72%;
+    height: 72%;
+    font-size: 22px;
+  }
+  .fxLogos,
+  .fxSection {
+    width: min(1200px, 92%);
+    margin: clamp(100px, 12vw, 200px) auto;
+    text-align: center;
+  }
+  .fxLogos {
+    margin-top: 36px;
+    border-bottom: 1px solid #dde5ed;
+    padding-bottom: 36px;
+  }
+  .fxLogos > div {
+    flex-wrap: wrap;
+    font: 600 21px var(--display);
+    color: #52606f;
+    justify-content: space-evenly;
+  }
+  .fxLogos a:hover {
+    color: #244bb7;
+  }
+  .fxCompare {
+    max-width: 700px;
+  }
+  .fxPills {
+    margin: 42px 0 24px;
+    gap: 4px;
+  }
+  .fxPills button,
+  .fxIcons button,
+  .fxStories button {
+    padding: 14px 22px;
+    background: #edf1f4;
+    border-radius: 35px;
+  }
+  & button[aria-pressed="true"]:not(.fxPlot button) {
+    background: #1d1d1d;
+    color: white;
+  }
+  .fxRows {
+    background: #f5f8fc;
+    padding: 12px 28px;
+    border-radius: 22px;
+  }
+  .fxRows > div {
+    padding: 18px 0;
+  }
+  .fxRows > div + div,
+  .fxStep {
+    border-top: 1px solid #dce3ea;
+  }
+  .fxPair,
+  .fxTiles {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    text-align: left;
+    align-items: center;
+  }
+  .fxTiles {
+    gap: 18px;
+    margin-top: 46px;
+  }
+  .fxTiles a {
+    padding: 36px;
+    border-radius: 24px;
+    background: #edf3fd;
+    min-height: 255px;
+    position: relative;
+  }
+  .fxTiles a:nth-child(2),
+  .fxTiles a:nth-child(3) {
+    background:
+      linear-gradient(90deg, #091d39dc, #06183877),
+      url(/home-one/bg-image-04.webp) center/cover;
+    color: white;
+  }
+  .fxTiles a:nth-child(3) {
+    background-image:
+      linear-gradient(90deg, #071935ed, #07213355),
+      url(/home-one/bg-image-05.webp);
+  }
+  .fxTiles svg:first-child {
+    margin-bottom: 26px;
+  }
+  .fxTiles svg:last-child {
+    position: absolute;
+    right: 30px;
+    top: 30px;
+  }
+  .fxTiles p {
+    color: inherit;
+    font-size: 16px;
+    margin: 14px 0;
+  }
+  .fxOverview,
+  .fxLinks,
+  .fxStories {
+    background:
+      linear-gradient(#fff 5%, #ffffff25),
+      url(/home-one/bg-image-03.webp) center bottom/cover;
+    border-radius: 26px;
+    padding: 6%;
+  }
+  .fxOverview .fxBoard {
+    margin-top: 48px;
+  }
+  .fxBoard.light aside {
+    background: white;
+    color: var(--ink);
+  }
+  .fxStep {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 24px 0;
+    width: 100%;
+    text-align: left;
+  }
+  .fxStep strong {
+    font: 600 23px var(--display);
+    grid-column: 2;
+  }
+  .fxStep span:last-child {
+    grid-column: 2;
+    color: #485563;
+  }
+  .fxStep[aria-expanded="true"] svg {
+    transform: rotate(45deg);
+  }
+  .fxStep:hover {
+    color: #2450bd;
+  }
+  .fxShield {
+    height: 420px;
+    background: #edf4ff url(/home-one/vector-05.webp) center/54% auto no-repeat;
+    border-radius: 28px;
+  }
+  .fxSecurity span,
+  .fxPlans span {
+    margin: 16px 0;
+  }
+  .fxCases {
+    width: 100%;
+  }
+  .fxCases > div {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 30px 5vw;
+  }
+  .fxCases a {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    text-align: left;
+    padding: 30px;
+    background-size: cover;
+    background-position: center;
+    flex: 0 0 min(320px, 80vw);
+    height: 400px;
+    scroll-snap-align: center;
+    color: white;
+    border-radius: 20px;
+  }
+  .fxCases a:hover {
+    transform: scale(1.03);
+  }
+  .fxCases h3 {
+    margin: 12px 0;
+  }
+  .fxLinks {
+    background-image:
+      linear-gradient(white, #ffffff80), url(/home-one/decoration-image-02.webp);
+  }
+  .fxIcons {
+    margin: 40px auto;
+    flex-wrap: wrap;
+  }
+  .fxIcons button,
+  .fxStories button {
+    padding: 18px;
+    background: white;
+    box-shadow: 0 3px 18px #13375922;
+  }
+  .fxStats > div {
+    margin-top: 50px;
+  }
+  .fxStats > div > div {
+    padding: 36px 12px;
+    background: #f0f5fa;
+    border-radius: 20px;
+  }
+  .fxStats svg {
+    margin: auto;
+    color: #325ed0;
+  }
+  .fxStats strong {
+    display: block;
+    font: 600 clamp(32px, 4vw, 58px) var(--display);
+    margin-block: 18px;
+  }
+  .fxStories {
+    background-image:
+      linear-gradient(#ffffff55, #ffffff0a), url(/home-one/bg-image-02.webp);
+    text-align: left;
+  }
+  .fxStories > div,
+  .fxStories article {
+    width: 48%;
+  }
+  .fxStories article,
+  .fxPlans article {
+    background: white;
+    padding: 42px;
+    box-shadow: 0 8px 42px #0e184417;
+    border-radius: 24px;
+    animation: fxArrive 0.4s;
+  }
+  .fxStories h3,
+  .fxPlans h3 {
+    margin: 24px 0;
+  }
+  .fxStories .fxLine {
+    width: 210px;
+    margin-top: 36px;
+  }
+  .fxPlans {
+    max-width: 860px;
+  }
+  .fxPlans .fxPair {
+    gap: 20px;
+    margin-top: 42px;
+  }
+  .fxPlans .fxPrimary {
+    margin-top: 30px;
+  }
+  .fxTour {
+    margin: 0 auto 100px;
+    width: max-content;
+    display: flex;
+  }
+  @media (max-width: 1199px) {
+    & h1 {
+      font-size: 60px;
+      gap: 20px;
+    }
+    & h2 {
+      font-size: 44px;
+    }
+    .fxHero {
+      padding-top: 158px;
+    }
+    .fxPreview {
+      margin-top: 40px;
+    }
+    .fxHills {
+      display: none;
+    }
+    .fxBoard aside {
+      display: none;
+    }
+    .fxPair {
+      gap: 30px;
+    }
+  }
+  @media (max-width: 809px) {
+    & .burger {
+      display: block;
+    }
+    & header .wordmark {
+      font-size: 20px;
+    }
+    & header {
+      gap: 10px;
+      padding: 10px;
+    }
+    & header .pill {
+      padding-inline: 14px;
+    }
+    & nav {
+      display: none;
+    }
+    & nav.expanded {
+      display: flex;
+      flex-direction: column;
+      background: white;
+      position: absolute;
+      top: 105%;
+      width: 100%;
+      padding: 18px;
+      left: 0;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px #22335533;
+    }
+    & .burger {
+      display: block;
+    }
+    .fxClouds {
+      display: none;
+    }
+    .fxHero {
+      padding: 128px 14px 64px;
+    }
+    & h1 {
+      font-size: clamp(30px, 9vw, 52px);
+      gap: 9px;
+    }
+    & h2 {
+      font-size: 36px;
+    }
+    & h3 {
+      font-size: 25px;
+    }
+    .fxLead p,
+    & p {
+      font-size: 16px;
+    }
+    .fxActions,
+    .fxTrust {
+      gap: 10px;
+    }
+    .fxTrust {
+      flex-wrap: wrap;
+      font-size: 12px;
+      margin-top: 28px;
+    }
+    .fxTrust span + span {
+      padding-left: 0;
+      border: 0;
+    }
+    .fxTrust span {
+      gap: 4px;
+    }
+    .fxPrimary,
+    .fxSecondary,
+    .fxPills button {
+      padding: 14px 16px;
+      font-size: 14px;
+      gap: 6px;
+    }
+    .fxPreview {
+      margin-top: 30px;
+    }
+    .fxPlot,
+    .fxPair,
+    .fxTiles {
+      grid-template-columns: 1fr;
+    }
+    .fxMetrics,
+    .fxStats > div {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .fxMetrics div {
+      padding: 12px;
+      font-size: 12px;
+    }
+    .fxMetrics b {
+      margin-top: 3px;
+    }
+    .fxBoard strong {
+      font-size: 20px;
+    }
+    .fxPlot > div {
+      padding: 15px 9px;
+    }
+    .fxPlot > div + div {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      gap: 8px;
+    }
+    .fxDonut {
+      margin: 0;
+      width: 72px;
+      flex: none;
+    }
+    .fxDonut b {
+      font-size: 14px;
+    }
+    .fxLogos > div {
+      font-size: 17px;
+    }
+    .fxLogos,
+    .fxSection {
+      margin-bottom: 76px;
+    }
+    .fxSection {
+      margin-top: 76px;
+    }
+    .fxOverview {
+      padding: 14px;
+    }
+    .fxShield {
+      height: 280px;
+    }
+    .fxStories {
+      display: block;
+    }
+    .fxStories > div,
+    .fxStories article {
+      width: 100%;
+    }
+    .fxStories article,
+    .fxPlans article {
+      margin-top: 20px;
+      padding: 24px;
+    }
+    .fxStep strong {
+      font-size: 20px;
+    }
+    .fxIcons {
+      gap: 10px;
+    }
+    .fxIcons button {
+      padding: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & * {
+      animation: none !important;
+      transition: none !important;
+    }
+    .fxHills {
+      display: none;
+    }
+  }
+}
+@keyframes fxArrive {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+@keyframes fxDrift {
+  to {
+    translate: 3% 1%;
+  }
+}
+
+.homeOne {
+  --unit: clamp(0.74px, 0.05277vw, 1px);
+  & header {
+    width: min(1000px, 94%);
+    top: 13px;
+    padding: 9px 12px;
+    border-radius: 13px;
+    box-shadow: 0 0 0 5px #ffffff73;
+    min-height: 73px;
+  }
+  & header .wordmark {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: -0.6px;
+  }
+  & header .wordmark:before {
+    clip-path: none;
+    background: url(/icon.svg) center/contain no-repeat;
+    width: 40px;
+    height: 40px;
+  }
+  & header .pill {
+    gap: 12px;
+    padding: 0 10px 0 30px;
+    min-height: 47px;
+    font-size: 17px;
+    letter-spacing: -0.03em;
+    border: 1px solid black;
+    box-shadow:
+      inset 3px 0 15px #ffffff80,
+      0 4px 22px #0007;
+  }
+  & header .pill svg,
+  .fxActions .fxPrimary svg {
+    background: white;
+    color: #191919;
+    padding: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    stroke-width: 1.5;
+  }
+  & header .pill:hover svg,
+  .fxActions .fxPrimary:hover svg {
+    transform: translateX(3px);
+  }
+  & header nav {
+    margin: auto;
+    gap: clamp(24px, 2.64vw, 50px);
+    color: #4d585f;
+    font-weight: 600;
+    font-size: clamp(16px, 1.06vw, 20px);
+    letter-spacing: -0.035em;
+  }
+  .fxHero {
+    background: linear-gradient(
+      #8ab8e6 0,
+      #a0c7ec calc(320 * var(--unit)),
+      #cfdfef calc(740 * var(--unit)),
+      white 94%
+    );
+    padding-top: calc(231 * var(--unit));
+  }
+  .fxClouds {
+    background-position:
+      left -9vw top -2.65vw,
+      center top 3vw,
+      right -4vw top 7.5vw;
+    background-size:
+      40vw auto,
+      34vw auto,
+      39vw auto;
+    animation: none;
+  }
+  .fxHills {
+    display: block;
+    top: calc(-126 * var(--unit) + clamp(0px, 310px - 20vw, 64px));
+    mask-image: linear-gradient(black 60%, transparent 99%);
+    bottom: auto;
+    height: 39.14vw;
+    transform-origin: 50% 0;
+  }
+  .fxLead h1 {
+    font-size: calc(125 * var(--unit));
+    font-optical-sizing: none;
+    gap: 0.3em;
+    line-height: 1;
+    letter-spacing: -0.014em;
+  }
+  .fxLead h1 span {
+    transform: rotate(-16deg);
+    filter: drop-shadow(0 5px 7px #10234266);
+  }
+  .fxLead h1:hover span {
+    transform: rotate(-5deg) scale(1.06);
+  }
+  .fxLead p {
+    font-size: calc(25 * var(--unit));
+    max-width: 25em;
+    font-weight: 500;
+    line-height: 1.33;
+    margin: 1em auto 2em;
+    text-wrap: balance;
+  }
+  .fxActions {
+    gap: calc(33 * var(--unit));
+  }
+  .fxActions a {
+    font-size: calc(22 * var(--unit));
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    height: calc(74 * var(--unit));
+    width: calc(224 * var(--unit));
+    padding: 0;
+    box-shadow: none;
+  }
+  .fxActions .fxPrimary {
+    width: calc(269 * var(--unit));
+    height: calc(59 * var(--unit));
+    background: linear-gradient(100deg, #3984fa, #4466e8);
+    padding-left: calc(28 * var(--unit));
+    gap: calc(19 * var(--unit));
+    box-shadow:
+      inset 0 0 12px #fffa,
+      0 0 0 7px #ffffff29,
+      0 0 0 8px #fff9,
+      0 10px 20px #2f6adb73;
+  }
+  .fxActions .fxPrimary svg {
+    width: calc(39 * var(--unit));
+    height: calc(39 * var(--unit));
+    padding: calc(10 * var(--unit));
+  }
+  .fxTrust {
+    font-size: calc(20 * var(--unit));
+    font-weight: 500;
+    color: #4d585f;
+    gap: 1.25em;
+    margin-top: 2.5em;
+    line-height: 1.4;
+  }
+  .fxTrust span + span {
+    border-color: #abb8c6;
+    padding-left: 1.25em;
+  }
+  .fxTrust svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  .fxTrust span:first-child svg {
+    color: #ffbc00;
+    fill: currentColor;
+  }
+  .fxTrust span:nth-child(2) svg {
+    fill: #00bf75;
+    color: #163d34;
+  }
+  .fxTrust span:nth-child(2) svg path:last-child {
+    stroke: white;
+  }
+  .fxTrust span:last-child svg {
+    color: #ff4936;
+    fill: currentColor;
+  }
+  .fxPreview {
+    margin-top: calc(50 * var(--unit));
+    max-width: 1325px;
+    transform-origin: center top;
+  }
+  .fxPreview .fxBoard {
+    padding: 22px;
+    background: #fff;
+    gap: 12px;
+  }
+  .fxPreview aside {
+    border-radius: 16px;
+    background: black;
+    min-width: 17%;
+  }
+  .fxPreview .fxBoard > div {
+    padding: 0 14px 20px;
+  }
+  .fxPreview .fxLine {
+    background: #edf1f4;
+    border-radius: 9px;
+    padding: 14px 18px;
+  }
+  .fxPreview strong {
+    font-size: 18px;
+  }
+  .fxPreview .fxBoard > div:before {
+    content: none;
+  }
+  .fxBoardTitle {
+    margin-top: 30px;
+    font: 600 28px var(--display);
+  }
+  @media (max-width: 1199px) {
+    .fxPreview {
+      margin: 56px auto 0;
+      width: 85%;
+    }
+    .fxHills {
+      top: 12px;
+    }
+    .fxHero {
+      padding-top: 168px;
+    }
+    .fxLead h1 {
+      font-size: 8vw;
+    }
+    .fxLead p {
+      font-size: 19px;
+    }
+    & header .wordmark {
+      font-size: 22px;
+    }
+    & header .pill {
+      padding-left: 18px;
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 809px) {
+    & header {
+      min-height: 0;
+      top: 10px;
+      padding: 7px;
+      gap: 6px;
+    }
+    & header .wordmark {
+      font-size: 20px;
+      gap: 5px;
+      margin-right: auto;
+    }
+    & header .wordmark:before {
+      width: 29px;
+      height: 29px;
+    }
+    & header .pill {
+      font-size: 13px;
+      min-height: 38px;
+      padding: 0 6px 0 12px;
+      gap: 6px;
+    }
+    & header .pill svg {
+      width: 23px;
+      height: 23px;
+      padding: 4px;
+    }
+    .fxHero {
+      padding: 128px 12px 60px;
+    }
+    .fxClouds {
+      display: block;
+      background-size:
+        74vw auto,
+        46vw auto,
+        72vw auto;
+      background-position:
+        left -20vw top 55px,
+        center top 20px,
+        right -26vw top 100px;
+    }
+    .fxLead h1 {
+      font-size: 9vw;
+      gap: 0.22em;
+    }
+    .fxLead p {
+      font-size: clamp(16px, 3vw, 19px);
+      margin: 22px auto 30px;
+      max-width: 25em;
+    }
+    .fxActions {
+      gap: 18px;
+    }
+    .fxActions a {
+      font-size: 14px;
+      width: 114px;
+      height: 48px;
+    }
+    .fxActions .fxPrimary {
+      width: 155px;
+      gap: 8px;
+      padding-left: 10px;
+      height: 43px;
+    }
+    .fxActions .fxPrimary svg {
+      width: 26px;
+      height: 26px;
+      padding: 5px;
+    }
+    .fxTrust {
+      font-size: clamp(11px, 2.5vw, 14px);
+      gap: 0.65em;
+    }
+    .fxTrust span + span {
+      padding-left: 0.65em;
+    }
+    .fxHills {
+      top: 14px;
+      transform-origin: 50% 0;
+    }
+    .fxPreview {
+      width: 100%;
+      margin-top: calc(14px + 34vw);
+    }
+    .fxPreview .fxBoard {
+      padding: 10px;
+    }
+    .fxPreview .fxBoard > div {
+      padding: 0;
+    }
+    .fxBoardTitle {
+      font-size: 22px;
+      margin-top: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fxHills {
+      z-index: 0;
+    }
+    .fxPreview {
+      max-width: 1000px;
+    }
+  }
+}
+
+.homeOne {
+  .fxLandscape {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    translate: -50% 0;
+    height: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .fxLead h1 b {
+    font-weight: inherit;
+    transform: scaleX(1.065);
+  }
+  .fxLead h1 {
+    gap: 0.36em;
+    letter-spacing: 0.018em;
+  }
+  .fxLead p {
+    max-width: 25.5em;
+    letter-spacing: -0.018em;
+  }
+  .fxLead h1 span {
+    margin-inline: 0.02em;
+  }
+  @media (min-width: 1200px) {
+    .fxTrust {
+      margin-top: 2.42em;
+    }
+    .fxHero {
+      padding-top: calc(230 * var(--unit));
+    }
+  }
+  @media (max-width: 1199px) {
+    .fxPreview {
+      margin-top: calc(14px + 34vw);
+    }
+    .fxHills {
+      mask-image: linear-gradient(black 48%, transparent 90%);
+    }
+  }
+  @media (max-width: 809px) {
+    .fxLead h1 {
+      gap: 0.36em;
+      font-size: 9.2vw;
+    }
+    .fxLead h1 b {
+      transform: scaleX(1.07);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fxLandscape {
+      z-index: 0;
+    }
+  }
+}

@@ -13,7 +13,10 @@ test("local journey from confirmed fields through revised recovery plan", async 
   await page.goto("/demo");
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click({ timeout: 5000 });
-  await click("Explore a synthetic credit report");
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Credit reports", exact: true })
+    .click();
   await page.getByLabel(/I consent to processing/).check();
   await click("Extract sample fields");
   await page.getByLabel(/All my credit/).check();

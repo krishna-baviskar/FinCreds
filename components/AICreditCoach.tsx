@@ -20,6 +20,18 @@ export function AICreditCoach({
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [open, turns, pending, error]);
+  useEffect(() => {
+    const el = document.getElementById("score-coach");
+    function draft(e: Event) {
+      const text = (e as CustomEvent).detail?.message;
+      if (typeof text === "string") {
+        ask(text);
+        toggle(true);
+      }
+    }
+    el?.addEventListener("coach-topic", draft);
+    return () => el?.removeEventListener("coach-topic", draft);
+  }, []);
   async function send() {
     const q = question.safeParse(input);
     if (!q.success) {
@@ -61,7 +73,7 @@ export function AICreditCoach({
     }
   }
   return (
-    <div className="fixed bottom-3 right-3 z-40">
+    <div id="score-coach" className="fixed bottom-3 right-3 z-40">
       {!open ? (
         <Button
           className="bg-teal-900 rounded-full shadow-lg"

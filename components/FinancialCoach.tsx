@@ -41,8 +41,9 @@ export function FinancialCoach(props: Sources) {
   const [visible, show] = useState(false),
     [topic, setTopic] = useState<import("./CoachLink").Topic>();
   useEffect(() => {
-    if (!props.report) return;
-    const el = document.getElementById("report-coach");
+    const el = document.getElementById(
+      props.report ? "report-coach" : "practice-coach",
+    );
     function listen(e: Event) {
       const v = (e as CustomEvent).detail;
       if (typeof v?.message !== "string") return;

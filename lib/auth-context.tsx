@@ -18,7 +18,7 @@ async function authenticate(email: string, password: string, signup: boolean) {
         })
       : await auth.signInWithPassword({ email, password });
     if (!error) {
-      if (data.session) location.replace("/");
+      if (data.session) location.replace("/dashboard");
       return { error: null };
     }
   } catch {

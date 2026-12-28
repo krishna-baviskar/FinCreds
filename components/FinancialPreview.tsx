@@ -1,24 +1,23 @@
 "use client";
-import { useState } from "react";
+
 import { example, asOf, fixtureNames } from "@/lib/domain/synthetic";
 import { financialHealth } from "@/lib/engines/financial-health";
 import { affordability } from "@/lib/engines/affordability";
-import { amortize } from "@/lib/engines/amortization";
+import { estimate } from "./demo-loan";
 import { formatINR } from "@/lib/domain/money";
-const estimate = amortize({
-  principalPaise: 50000000,
-  nominalAnnualPercent: 12,
-  months: 36,
-  firstPaymentDate: "2027-01-31",
-});
 const money = (value: number | null) =>
   value === null ? "Unavailable" : formatINR(value);
 const ratio = (value: number | null) =>
   value === null
     ? "Unavailable"
     : value.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + "%";
-export function FinancialPreview() {
-  const [selected, set] = useState(0);
+export function FinancialPreview({
+  selected,
+  set,
+}: {
+  selected: number;
+  set: (i: number) => void;
+}) {
   const { report, profile } = example(selected);
   const { metrics, completeness, missing, warnings } = financialHealth(
     report,

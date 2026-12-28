@@ -10,7 +10,10 @@ test("Guardian and dispute journeys stay synthetic", async ({ page }) => {
     page.getByRole("button", { name, exact: true }).click({ timeout: 8000 });
   const text = (s: string) =>
     page.getByText(s, { exact: true }).click({ timeout: 6000 });
-  await click("Explore a synthetic credit report");
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Credit reports", exact: true })
+    .click();
   await page.getByLabel(/I consent to processing/).check();
   await click("Extract sample fields");
   await page.getByLabel(/All my credit/).check();

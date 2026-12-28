@@ -13,7 +13,7 @@ export async function GET(request: Request) {
         await server()
       ).auth.exchangeCodeForSession(code);
       if (!error)
-        path = query.get("mode") === "reset" ? "/reset?update=1" : "/";
+        path = query.get("mode") === "reset" ? "/reset?update=1" : "/dashboard";
     }
   } catch {}
   return NextResponse.redirect(new URL(path, appUrl.data), 303);

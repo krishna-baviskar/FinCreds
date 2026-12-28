@@ -23,7 +23,10 @@ export async function proxy(request: NextRequest) {
     return res;
   }
   let response = next();
-  if (publicEnv.success && request.nextUrl.pathname === "/") {
+  if (
+    publicEnv.success &&
+    ["/", "/dashboard"].includes(request.nextUrl.pathname)
+  ) {
     const client = createServerClient(publicEnv.data.url, publicEnv.data.key, {
       global: {
         fetch: (url, opts) =>
@@ -44,5 +47,13 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 export const config = {
-  matcher: ["/", "/login", "/signup", "/reset", "/demo", "/auth/:path*"],
+  matcher: [
+    "/",
+    "/dashboard",
+    "/login/:path*",
+    "/signup",
+    "/reset",
+    "/demo",
+    "/auth/:path*",
+  ],
 };

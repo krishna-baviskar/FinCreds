@@ -1,0 +1,1587 @@
+.homeOne.homeOne {
+  --paper: #edf1f4;
+  --shadow: 0 10px 35px #19263514;
+  --spaceY: clamp(96px, 13.2vw, 200px);
+  & header {
+    position: fixed;
+    width: min(800px, 94%);
+    min-height: 58px;
+    padding: 8px 10px;
+    top: 11px;
+    border-radius: 10px;
+    box-shadow:
+      0 0 0 4px #ddd8,
+      0 10px 35px #183c5710;
+  }
+  & header .wordmark {
+    font-size: 22px;
+  }
+  & header .wordmark:before {
+    width: 31px;
+    height: 31px;
+  }
+  & header nav {
+    font-size: 16px;
+    gap: 40px;
+  }
+  & header .pill {
+    min-height: 38px;
+    padding: 0 8px 0 22px;
+    font-size: 14px;
+  }
+  & header .pill svg {
+    width: 23px;
+    height: 23px;
+    padding: 4px;
+  }
+  & .fxHero {
+    background:
+      linear-gradient(#8ab8e6, #cfdfef 52%, transparent 85%),
+      url(/home-one/bg-image-08.webp) bottom/100% auto no-repeat;
+    padding-bottom: 140px;
+  }
+  .fxHero:after {
+    height: 9%;
+  }
+  .xArt {
+    display: block;
+    background: center/contain no-repeat;
+  }
+  .xOpening {
+    width: 100%;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.45s;
+  }
+  .fxPreview:is(:hover, :focus-within) .xOpening {
+    opacity: 0;
+  }
+  .fxPreview {
+    aspect-ratio: 1600/927;
+  }
+  .fxPreview .fxBoard {
+    height: 100%;
+  }
+  .fxSection,
+  .xClients,
+  .xClosing {
+    scroll-margin-top: 94px;
+  }
+  .fxSection {
+    margin: var(--spaceY) auto;
+    width: min(1200px, 92%);
+    text-align: center;
+  }
+  .fxSection h2,
+  .xClosing h2 {
+    font: 600 clamp(38px, 3.2vw, 50px)/1.15 var(--display);
+    letter-spacing: -0.035em;
+    max-width: 620px;
+    margin: auto;
+  }
+  .fxSection h3 {
+    font: 600 25px/1.24 var(--display);
+    letter-spacing: -0.03em;
+  }
+  .fxSection p,
+  .xClosing p {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 14px auto 24px;
+    max-width: 490px;
+  }
+  .xKicker {
+    background: var(--paper);
+    display: inline-block;
+    padding: 7px 17px;
+    border-radius: 48px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 15px;
+  }
+  .xClients {
+    max-width: 1200px;
+    margin: auto;
+    padding: 32px 0;
+    border-bottom: 1px solid #e4e7ea;
+    text-align: center;
+    overflow: hidden;
+  }
+  .xClients .xKicker {
+    margin-bottom: 30px;
+  }
+  .xTicker {
+    mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+  }
+  .xTicker > div,
+  .xTicker > div > div {
+    display: flex;
+    width: max-content;
+  }
+  .xTicker > div {
+    animation: xTicker 34s linear infinite;
+  }
+  .xTicker:hover > div {
+    animation-play-state: paused;
+  }
+  .xTicker .xArt {
+    width: 108px;
+    height: 33px;
+    margin: 0 27px;
+  }
+  .xActions,
+  .xDial,
+  .xBlack,
+  .fxSection .fxPrimary,
+  .xClosing .fxPrimary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+  }
+  .xBlack,
+  .fxSection .fxPrimary,
+  .xClosing .fxPrimary {
+    background: #191919;
+    box-shadow:
+      inset 0 0 12px #fffa,
+      0 6px 15px #17283a40,
+      0 0 0 5px #aaa3;
+    color: white;
+    border-radius: 50px;
+    width: max-content;
+    padding: 8px 10px 8px 26px;
+    font-size: 16px;
+    font-weight: 600;
+    gap: 14px;
+  }
+  .xBlack svg,
+  .fxSection .fxPrimary svg,
+  .xClosing .fxPrimary svg {
+    background: white;
+    color: #171717;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    padding: 7px;
+  }
+  .fxSection .fxPrimary,
+  .xClosing .fxPrimary {
+    background: #356ae5;
+  }
+  .xBlack:hover,
+  .fxSection .fxPrimary:hover,
+  .fxSection button:hover,
+  .xGrid a:hover,
+  .xStats a:hover {
+    transform: translateY(-4px);
+  }
+  .xCompare h2 {
+    max-width: 535px;
+  }
+  .xDial {
+    position: relative;
+    z-index: 2;
+    margin: 42px auto -44px;
+    gap: 8px;
+  }
+  .xDial button:not(.knob) {
+    width: 155px;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 14px 0;
+    color: #657177;
+  }
+  .xDial button[aria-pressed="true"] {
+    background: none !important;
+    color: #111 !important;
+  }
+  .knob .xArt {
+    width: 134px;
+    height: 160px;
+    filter: drop-shadow(0 10px 12px #0004);
+  }
+  .knob:hover {
+    transform: rotate(10deg) !important;
+  }
+  .xRows {
+    padding: 80px 30px 44px;
+    background: var(--paper);
+    max-width: 700px;
+    margin: auto;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: center;
+    gap: 30px;
+    border-radius: 28px;
+    box-shadow:
+      0 0 0 4px #fff,
+      0 0 0 6px #edf1f4;
+    transition: background 0.4s;
+  }
+  .xRows > div {
+    padding: 0;
+    border: none;
+  }
+  .xRows p,
+  .xSecurity p {
+    display: flex;
+    gap: 8px;
+    font-size: 16px;
+    margin: 14px 0 0;
+  }
+  .xRows svg,
+  .xSecurity svg {
+    width: 17px;
+    color: #ed4141;
+  }
+  .xRows h3 {
+    font-size: 34px;
+  }
+  .xRows > div + div > div {
+    background: #f944440c;
+    border: 1px solid #ec464630;
+    padding: 20px;
+    border-radius: 18px;
+    font-size: 14px;
+    margin: 15px 0;
+  }
+  .xRows strong {
+    display: block;
+    font: 600 30px var(--display);
+  }
+  .xRows.after {
+    background:
+      linear-gradient(#000 30%, #000e),
+      url(/home-one/bg-image-01.webp) center/cover;
+    color: white;
+  }
+  .xRows.after p {
+    color: #eee;
+  }
+  .xRows.after svg,
+  .xSecurity p svg {
+    color: #16ad83;
+  }
+  .xRows.after > div + div > div {
+    background: #35c38119;
+    border-color: #17b59735;
+  }
+  .xSplit,
+  .xPair {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    gap: 60px;
+  }
+  .xSplit h2,
+  .xPair h2 {
+    margin: 0;
+    max-width: 540px;
+  }
+  .xSplit > div + div {
+    text-align: right;
+  }
+  .xSplit p {
+    max-width: 400px;
+  }
+  .xSplit .xBlack {
+    margin-left: auto;
+  }
+  .xGrid {
+    display: grid;
+    gap: 26px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 390px 135px 260px;
+    margin-top: 50px;
+  }
+  .xGrid a {
+    border-radius: 22px;
+    background: var(--paper);
+    padding: 36px 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .xGrid .xArt {
+    width: 85%;
+    height: 80%;
+    margin: auto;
+    transition: transform 0.5s;
+  }
+  .xGrid a:hover .xArt {
+    transform: scale(1.08);
+  }
+  .xGrid a:first-child .xArt {
+    width: 50%;
+  }
+  .xGrid small {
+    background: white;
+    border-radius: 30px;
+    padding: 8px;
+    font-size: 12px;
+    margin: 2px;
+  }
+  .xGrid a:nth-child(2) {
+    background:
+      linear-gradient(#fff6, transparent),
+      url(/home-one/bg-image-04.webp) center/cover;
+  }
+  .xGrid a:nth-child(2) .xArt {
+    margin-top: 26px;
+  }
+  .xGrid a:nth-child(3) {
+    grid-row: span 2;
+    background: #050505;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .xGrid strong {
+    font: 700 clamp(56px, 6vw, 102px) var(--display);
+    color: #26d980;
+    -webkit-box-reflect: below -26px linear-gradient(transparent 52%, #0006);
+  }
+  .xGrid a:nth-child(3) p {
+    color: white;
+    font-size: 16px;
+    width: 76%;
+  }
+  .xGrid a:nth-child(4) {
+    grid-column: span 2;
+    grid-row: span 2;
+    background: url(/home-one/bg-image-05.webp) center/cover;
+  }
+  .xGrid a:nth-child(4) p {
+    color: #18394f;
+  }
+  .xGrid a:nth-child(4) > div {
+    display: flex;
+    justify-content: center;
+    gap: 34px;
+  }
+  .xGrid a:nth-child(4) .xArt {
+    margin: 0;
+    width: 34%;
+    aspect-ratio: 1;
+    transform: rotate(-7deg);
+  }
+  .xGrid a:nth-child(4) .xArt + .xArt {
+    transform: rotate(9deg);
+  }
+  .xGrid a:nth-child(5) > div {
+    margin: 45px auto;
+    background: white;
+    max-width: 295px;
+    padding: 24px 4px;
+    box-shadow:
+      0 15px 0 -6px #fffd,
+      0 30px 0 -12px #fffa;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+  }
+  .xGrid a:nth-child(5) .xArt {
+    position: absolute;
+    right: 8%;
+    height: 60px;
+    width: 60px;
+    top: 25%;
+  }
+  .xOverview,
+  .xReview,
+  .xClosing {
+    width: 100%;
+    background:
+      linear-gradient(white, transparent 18% 83%, white),
+      url(/home-one/bg-image-03.webp) center/cover;
+    padding: 200px 0;
+    margin: 90px auto;
+  }
+  .xOverview > div,
+  .xReview > .xSplit {
+    width: min(1200px, 92%);
+    margin: auto;
+  }
+  .xOverview h2 {
+    max-width: 560px;
+  }
+  .xDashboard {
+    margin: 48px auto 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    background: #fffd;
+    border-radius: 50px;
+    font-size: 14px;
+  }
+  .xExample {
+    position: relative;
+    border: 1px solid #fff8;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .xExample .xArt {
+    aspect-ratio: 1600/927;
+    background-size: cover;
+  }
+  .xExample small {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: #111d;
+    color: white;
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .xOpening {
+    position: absolute;
+  }
+  .xOpening .xArt {
+    height: 100%;
+    width: 100%;
+  }
+  .xNotes {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .xNotes a {
+    flex: 1;
+    display: flex;
+    gap: 14px;
+    background: white;
+    padding: 26px;
+    border-radius: 20px;
+    text-align: left;
+  }
+  .xNotes a:hover {
+    transform: translateY(-5px);
+  }
+  .xNotes .xArt {
+    width: 38px;
+    flex: none;
+    height: 38px;
+    background-color: #111;
+    background-size: 50%;
+    border-radius: 10px;
+  }
+  .xNotes p {
+    margin: 4px 0;
+    font-size: 16px;
+  }
+  .xPair > div {
+    flex: 1;
+  }
+  .xPair > div:first-child {
+    flex: 0.82;
+  }
+  .xPair p {
+    margin-left: 0;
+  }
+  .xFacts {
+    display: flex;
+    gap: 32px;
+    margin-top: 76px;
+  }
+  .xFacts span {
+    font-size: 14px;
+    color: #485762;
+  }
+  .xFacts b {
+    display: block;
+    font: 600 30px var(--display);
+    color: black;
+  }
+  .xSteps {
+    text-align: center;
+  }
+  .xSteps button {
+    border-radius: 40px;
+    background: var(--paper);
+    margin: 0 5px 14px;
+    padding: 9px 17px;
+  }
+  .xSteps > div + div,
+  .xSecurity > div:first-child {
+    padding: 38px;
+    border-radius: 28px;
+    background: var(--paper);
+    text-align: center;
+    animation: fxArrive 0.4s;
+  }
+  .xSteps p {
+    margin: 12px auto;
+    max-width: 390px;
+    font-size: 16px;
+  }
+  .xSteps .xArt {
+    height: 230px;
+    margin-bottom: 22px;
+  }
+  .xSecurity .xArt {
+    height: 335px;
+  }
+  .xSecurity small {
+    display: block;
+    margin-top: 12px;
+    color: #45596a;
+  }
+  .xSecurity .xBlack {
+    margin: 28px 0 40px;
+  }
+  .xCases {
+    width: 100%;
+  }
+  .xCases h2 {
+    max-width: 95%;
+  }
+  .xRail {
+    display: flex;
+    gap: 16px;
+    margin: 48px 0 22px;
+    scroll-snap-type: x mandatory;
+    overflow: auto;
+    scrollbar-width: none;
+    scroll-padding-left: 3%;
+    padding: 0 3%;
+  }
+  .xRail a {
+    display: flex;
+    gap: 16px;
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .xRail a > div,
+  .xRail .xArt {
+    width: min(380px, 36vw);
+    height: 420px;
+    background-size: cover;
+    border-radius: 32px;
+    overflow: hidden;
+  }
+  .xRail a > div > div {
+    backdrop-filter: blur(24px);
+    background: #fff7;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    padding: 34px;
+  }
+  .xRail b {
+    margin-top: auto;
+    font-size: 22px;
+  }
+  .xRail span:last-child {
+    margin-top: 14px;
+  }
+  .xActions button {
+    background: white;
+    border: 1px solid #dfe3eb;
+    padding: 12px;
+    border-radius: 100px;
+  }
+  .xWorkspace {
+    background: var(--paper);
+    border-radius: 36px;
+    padding: 96px 12px 0;
+    overflow: hidden;
+  }
+  .xWorkspace .fxPrimary {
+    margin: 35px auto 0;
+  }
+  .xOrbit {
+    position: relative;
+    height: 655px;
+    padding: 160px 0 0;
+  }
+  .xOrbit:after {
+    content: "";
+    background: url(/home-one/decoration-image-02.webp) bottom/100% auto
+      no-repeat;
+    position: absolute;
+    inset: auto -15px 0;
+    height: 45%;
+    pointer-events: none;
+  }
+  .xOrbit button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 76px;
+    height: 76px;
+    background: white;
+    color: #3450ca;
+    top: 30%;
+    left: 15%;
+    z-index: 1;
+  }
+  .xOrbit button:nth-child(2) {
+    left: 29%;
+    top: 14%;
+    color: #7250cd;
+  }
+  .xOrbit button:nth-child(3) {
+    left: 42%;
+    top: 5%;
+    color: #337cb1;
+  }
+  .xOrbit button:nth-child(4) {
+    left: 56%;
+    top: 5%;
+    color: #b1390a;
+  }
+  .xOrbit button:nth-child(5) {
+    left: 69%;
+    top: 14%;
+    color: #a94783;
+  }
+  .xOrbit button:nth-child(6) {
+    left: 81%;
+    color: #047a48;
+  }
+  .xOrbit .xArt {
+    height: 92px;
+    filter: drop-shadow(0 8px 10px #0005);
+    margin-bottom: 16px;
+  }
+  .xOrbit p {
+    font-size: 15px;
+    max-width: 350px;
+  }
+  .xStats {
+    height: 805px;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .xStats > a {
+    width: 23%;
+    height: 265px;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border-radius: 28px;
+    padding: 28px;
+    text-align: left;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .xStats > a:nth-of-type(2) {
+    left: auto;
+    right: 0;
+  }
+  .xStats > a:nth-of-type(n + 3) {
+    top: auto;
+    bottom: 0;
+  }
+  .xStats > a:nth-of-type(4) {
+    left: 38.5%;
+    background: #426de6;
+    color: white;
+    bottom: -55px;
+  }
+  .xStats > a:nth-of-type(5) {
+    left: auto;
+    right: 0;
+  }
+  .xStats > a:nth-of-type(2),
+  .xStats > a:nth-of-type(3) {
+    color: white;
+    background: linear-gradient(145deg, #303030, black);
+  }
+  .xStats a span {
+    display: flex;
+    justify-content: space-between;
+  }
+  .xStats > a b {
+    margin-top: auto;
+    font: 600 clamp(28px, 3vw, 46px) var(--display);
+  }
+  .xStats > a svg {
+    border-radius: 50%;
+    background: white;
+    padding: 8px;
+    width: 38px;
+    height: 38px;
+    color: #141414;
+  }
+  .xReview {
+    background-image:
+      linear-gradient(white, transparent 23% 80%, white),
+      url(/home-one/bg-image-02.webp);
+    overflow: hidden;
+  }
+  .xReview .xSplit > div {
+    text-align: left;
+  }
+  .xReview .xSplit p {
+    margin-left: 0;
+  }
+  .xStories > div:first-child {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin: 30px auto;
+    animation: fxArrive 0.45s;
+  }
+  .xStories > div:first-child > div {
+    flex: 0 0 min(85vw, 400px);
+    background: white;
+    border-radius: 24px;
+    padding: 0;
+    margin: 0;
+  }
+  .xStories article {
+    padding: 32px;
+    min-height: 300px;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+  .xStories article > span {
+    color: #714d01;
+    font-size: 14px;
+  }
+  .xStories article h3 {
+    font-size: 21px;
+    margin: 14px 0 0;
+  }
+  .xStories article > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .xStories .xArt,
+  .xQuestions .xArt {
+    height: 44px;
+    width: 44px;
+    flex: none;
+    border-radius: 50%;
+    background-size: cover;
+  }
+  .xStories .xActions span {
+    padding: 8px;
+    border-radius: 32px;
+    background: #fffe;
+  }
+  .xPlans {
+    max-width: 800px;
+  }
+  .xPlans h2 {
+    max-width: 520px;
+  }
+  .xPlans .xActions {
+    margin: 40px auto;
+  }
+  .xPlans .xActions button:not(.xSwitch) {
+    background: none !important;
+    color: inherit !important;
+    border: none;
+    padding: 4px;
+  }
+  .xSwitch {
+    width: 58px;
+    height: 32px;
+    position: relative;
+    background: #cad5df !important;
+  }
+  .xSwitch:after {
+    content: "";
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    background: white;
+    border-radius: 100%;
+    transition: translate 0.3s;
+  }
+  .xSwitch[aria-checked="true"] {
+    background: #3767db !important;
+  }
+  .xSwitch[aria-checked="true"]:after {
+    translate: 25px 0;
+  }
+  .xPricing {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 32px;
+    background: var(--paper);
+    text-align: left;
+  }
+  .xPricing article {
+    padding: 28px;
+    border-radius: 24px;
+  }
+  .xPricing article + article {
+    background: linear-gradient(135deg, #303030, black);
+    color: white;
+  }
+  .xPricing article p {
+    color: inherit;
+    font-size: 15px;
+    margin: 6px 0 30px;
+  }
+  .xPricing b {
+    font: 600 46px var(--display);
+  }
+  .xPricing a {
+    display: block;
+    text-align: center;
+    padding: 15px;
+    border-radius: 50px;
+    background: #1d1d1d;
+    color: white;
+    margin: 20px 0 30px;
+  }
+  .xPricing article + article a {
+    background: white;
+    color: #111;
+  }
+  .xPricing a:hover {
+    transform: translateY(-3px);
+  }
+  .xPricing article > div {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .xPricing small {
+    grid-column: 2;
+  }
+  .xPricing svg {
+    width: 16px;
+  }
+  .xEnterprise {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    margin-top: 18px;
+    padding: 32px;
+    border-radius: 26px;
+    background: #e6f5ff url(/home-one/decoration-image-01.webp) right bottom/55%
+      auto no-repeat;
+  }
+  .xEnterprise p {
+    margin: 10px 0 0;
+  }
+  .xQuestions > div:first-child > div {
+    border-radius: 20px;
+    background: var(--paper);
+    padding: 26px;
+  }
+  .xQuestions .xArt {
+    display: inline-block;
+    margin-right: -8px;
+  }
+  .xQuestions h3 {
+    margin: 12px 0 22px;
+  }
+  .xQuestions .fxStep {
+    border: 1px solid #e5e9ef;
+    margin: 10px auto;
+    padding: 20px 16px;
+    border-radius: 18px;
+    gap: 8px;
+  }
+  .xQuestions .fxStep strong {
+    font-size: 19px;
+  }
+  .xQuestions .fxStep[aria-expanded="true"] {
+    background: var(--paper);
+  }
+  .xClosing {
+    background-image:
+      linear-gradient(white, transparent 72%, #0008),
+      url(/home-one/bg-image-01.webp);
+    margin: 0;
+    padding: 140px 0 26px;
+  }
+  .xClosing .fxTour {
+    margin: 0;
+  }
+  @media (min-width: 1750px) {
+    & header {
+      width: 1000px;
+      padding: 12px;
+    }
+    & header .wordmark {
+      font-size: 28px;
+    }
+    & header .wordmark:before {
+      width: 40px;
+      height: 40px;
+    }
+    & header nav {
+      font-size: 20px;
+      gap: 50px;
+    }
+    & header .pill {
+      min-height: 47px;
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 1199px) {
+    .xStats > a {
+      height: 215px;
+      width: 30%;
+    }
+    .xStats > a:nth-of-type(4) {
+      left: 35%;
+    }
+    .xGrid {
+      gap: 14px;
+    }
+    .xGrid h3 {
+      font-size: 21px;
+    }
+    .xGrid small {
+      font-size: 10px;
+      padding: 5px;
+    }
+    .xOpening {
+      display: none;
+    }
+    .xPair {
+      gap: 24px;
+    }
+    .xStats {
+      height: 740px;
+    }
+    .xNotes a {
+      padding: 14px;
+    }
+  }
+  @media (max-width: 809px) {
+    & header {
+      min-height: 0;
+      gap: 6px;
+      padding: 7px;
+    }
+    & header .wordmark {
+      font-size: 19px;
+    }
+    & header nav {
+      gap: 8px;
+    }
+    & header .pill {
+      font-size: 13px;
+      padding-left: 10px;
+    }
+    .fxSection h2,
+    .xClosing h2 {
+      font-size: 36px;
+    }
+    .fxSection p,
+    .xClosing p {
+      font-size: 16px;
+    }
+    .xClients {
+      padding: 18px 0;
+    }
+    .fxHero {
+      padding-bottom: 68px;
+    }
+    .xDial {
+      gap: 0;
+      margin: 24px auto -27px;
+    }
+    .knob .xArt {
+      width: 74px;
+      height: 92px;
+    }
+    .xDial button:not(.knob) {
+      font-size: 13px;
+      width: 110px;
+    }
+    .xRows {
+      display: block;
+      padding: 48px 18px 18px;
+    }
+    .xRows h3 {
+      font-size: 26px;
+    }
+    .xRows > div + div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .xRows > div + div > div {
+      padding: 10px;
+    }
+    .xPair,
+    .xSplit,
+    .xNotes,
+    .xEnterprise {
+      display: grid;
+      grid-template-columns: 100%;
+      gap: 24px;
+    }
+    .xSplit > div + div {
+      text-align: left;
+    }
+    .xSplit p,
+    .xSplit .xBlack {
+      margin: 0 0 16px;
+    }
+    .xGrid {
+      display: flex;
+      flex-direction: column;
+      margin-top: 28px;
+    }
+    .xGrid a {
+      height: 330px;
+      padding: 24px 8px;
+    }
+    .xGrid a:first-child .xArt {
+      height: 74%;
+    }
+    .xGrid a:nth-child(4) {
+      height: 310px;
+    }
+    .xGrid a:nth-child(5) {
+      height: 240px;
+    }
+    .xGrid a:nth-child(4) .xArt {
+      max-height: 160px;
+    }
+    .xOverview,
+    .xReview,
+    .xClosing {
+      padding: 88px 0;
+    }
+    .xActions {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .fxSection .fxPrimary,
+    .xClosing .fxPrimary,
+    .xBlack,
+    .xClosing .fxSecondary {
+      padding: 11px 14px;
+      font-size: 14px;
+      gap: 7px;
+    }
+    .xExample .xArt {
+      background-size: contain;
+    }
+    .xExample small {
+      right: 0;
+      bottom: 0;
+      font-size: 10px;
+    }
+    .xNotes {
+      gap: 10px;
+    }
+    .xFacts {
+      margin-top: 28px;
+    }
+    .xSteps button {
+      font-size: 13px;
+      padding: 9px 13px;
+    }
+    .xSteps > div + div,
+    .xSecurity > div:first-child {
+      padding: 18px;
+    }
+    .xSecurity .xArt,
+    .xSteps .xArt {
+      height: 175px;
+    }
+    .xRail a {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .xRail a > div,
+    .xRail .xArt {
+      width: 78vw;
+      height: 260px;
+    }
+    .xRail a > div > div {
+      padding: 20px;
+    }
+    .xRail b {
+      font-size: 17px;
+    }
+    .xWorkspace {
+      padding-top: 50px;
+    }
+    .xOrbit {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: start;
+      justify-content: center;
+      gap: 5px;
+      height: 460px;
+      padding: 32px 0 0;
+    }
+    .xOrbit button {
+      position: static;
+      width: 43px;
+      height: 43px;
+    }
+    .xOrbit > div {
+      width: 100%;
+      padding-top: 14px;
+    }
+    .xOrbit .xArt {
+      height: 60px;
+    }
+    .xStats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      height: auto;
+    }
+    .xStats > div {
+      width: 100%;
+    }
+    .xStats > a {
+      position: static;
+      width: calc(50% - 5px);
+      padding: 14px;
+      height: 168px;
+      font-size: 14px;
+    }
+    .xStats > a:last-child {
+      width: 100%;
+    }
+    .xStats > a svg {
+      width: 28px;
+      height: 28px;
+      padding: 5px;
+    }
+    .xStories > div:first-child {
+      justify-content: start;
+      transform: translateX(calc(-77.5vw - 25px));
+    }
+    .xStories article {
+      padding: 24px;
+    }
+    .xPricing {
+      grid-template-columns: 1fr;
+    }
+    .xPricing article {
+      padding: 20px;
+    }
+    .xEnterprise {
+      padding: 22px;
+    }
+    .xQuestions .fxStep {
+      padding: 14px 10px;
+    }
+    .xQuestions .fxStep strong {
+      font-size: 17px;
+    }
+    .xClosing {
+      padding-inline: 14px;
+    }
+  }
+}
+@keyframes xTicker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.homeOne.homeOne {
+  .fxSection h2,
+  .xClosing h2 {
+    font-optical-sizing: none;
+    letter-spacing: -0.012em;
+  }
+  .fxSection h3 {
+    letter-spacing: -0.012em;
+  }
+  .fxPreview:focus-within {
+    clip-path: none !important;
+  }
+  .fxPreview:focus-within .xOpening {
+    display: none;
+  }
+  .xOpening {
+    transition: opacity 0.32s;
+  }
+  .xClients .xKicker {
+    margin-bottom: 14px;
+  }
+  .xStories .fxStories {
+    display: block;
+    text-align: left;
+    box-shadow: none;
+  }
+  .xGrid strong {
+    animation: fxPulse 3.8s ease-in-out infinite alternate;
+  }
+  .xCases .xRail a:nth-child(odd) > div {
+    background-image: url(/home-one/use-case-02.webp) !important;
+  }
+  .xQuestions .fxStep svg,
+  .xSecurity .xBlack svg {
+    height: 26px;
+    width: 26px;
+  }
+  .xWorkspace .xOrbit:after {
+    background-position: center top;
+    height: min(18vw, 205px);
+  }
+  .xReview .xSplit p {
+    color: #263741;
+  }
+
+  @media (max-width: 1199px) {
+    .fxPreview {
+      aspect-ratio: auto;
+    }
+    .fxPreview .fxBoard {
+      height: auto;
+    }
+  }
+  @media (max-width: 809px) {
+    .xStats > a span {
+      align-items: start;
+      gap: 5px;
+    }
+    .xStories > div:first-child {
+      transform: none;
+    }
+    .xStories > div:first-child .xSide {
+      display: none;
+    }
+    .xStories > div:first-child > div {
+      flex: 0 0 90%;
+    }
+    .xStep svg {
+      flex: none;
+    }
+    .xNotes .xArt {
+      width: 38px;
+      height: 38px;
+    }
+    .xClosing h2,
+    .xClosing p {
+      text-align: center;
+    }
+    .xGrid a:nth-child(4) p {
+      font-size: 14px;
+    }
+    .xSteps p {
+      min-height: 100px;
+    }
+    .xOrbit p {
+      position: relative;
+      z-index: 2;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xTicker > div {
+      animation: none;
+    }
+    .xOpening {
+      display: none;
+    }
+  }
+}
+@keyframes fxPulse {
+  from {
+    color: #34da84;
+  }
+  to {
+    color: #ffac45;
+  }
+}
+
+.homeOne.homeOne {
+  :is(.fxActions, .fxSection, .xClosing) .fxPrimary,
+  .xBlack {
+    position: relative;
+    background: linear-gradient(110deg, #3b82f6, #406ae4);
+    box-shadow:
+      inset 4px 4px 8px #ffffff4d,
+      inset -4px -4px 8px #ffffff4d,
+      0 8px 16px #3a77e580;
+    letter-spacing: -0.035em;
+    font-weight: 650;
+    line-height: 1.3;
+    min-height: 0;
+    padding: 8px 8px 8px 30px;
+    gap: 15px;
+    transform: none;
+  }
+  .xBlack {
+    background: #1d1d1d;
+    box-shadow:
+      inset 4px 4px 8px #ffffff40,
+      inset -4px -4px 8px #ffffff40,
+      0 6px 16px #0004;
+  }
+  :is(.fxPrimary, .xBlack)::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+    border: 1px solid #ffffffbd;
+    box-shadow: inset 0 0 0 5px #ffffff1a;
+    transition: inset 0.25s;
+  }
+  .xBlack::before {
+    border-color: #1d1d1d26;
+  }
+  :is(.fxPrimary, .xBlack):hover::before {
+    inset: -4px;
+  }
+  :is(.fxPrimary, .xBlack, .pill) svg {
+    transition: transform 0.25s;
+    stroke-width: 1.6;
+  }
+  :is(.fxPrimary, .xBlack):hover svg {
+    transform: translateX(2px);
+  }
+  .fxActions .fxSecondary {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .fxActions .fxSecondary:hover {
+    transform: none;
+    background: #f2f6fc;
+  }
+  .fxActions {
+    gap: calc(32 * var(--unit));
+  }
+  .xTags,
+  .xTerms {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .xTags a {
+    background: var(--paper);
+    border-radius: 32px;
+    padding: 4px 14px;
+  }
+  .xTags a:hover,
+  .xTerms a:hover {
+    color: #2454ce;
+  }
+  .xCases {
+    margin-bottom: 24px;
+  }
+  & p.xQuote {
+    max-width: 465px;
+    text-align: center;
+    font: 550 20px/1.4 var(--display);
+    padding-inline: 18px;
+    color: var(--ink);
+  }
+  .xOrbit button .xArt {
+    width: 50%;
+    height: 50%;
+    margin: 0;
+    filter: none;
+  }
+  .xOrbit > div {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .xOrbit > div .xArt {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background-color: #191919;
+    background-size: 70%;
+    margin: 0 auto 16px;
+    box-shadow:
+      inset 0 0 18px #fff9,
+      0 8px 20px #0003;
+  }
+  .xBadge,
+  .xYou b,
+  .xDirectory small {
+    background: #406ae4;
+    color: white;
+    border-radius: 40px;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+  .xBadge {
+    float: right;
+  }
+  .xTerms {
+    padding: 20px 8px;
+    border: 1px solid var(--paper);
+    border-top: 0;
+    border-radius: 0 0 24px 24px;
+  }
+  .xYou {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: top;
+    gap: 10px;
+    margin-left: 16px;
+    height: 44px;
+  }
+  .xYou b {
+    padding: 0;
+    width: 40px;
+    line-height: 40px;
+    text-align: center;
+  }
+  .xQuestions > div:first-child > div p {
+    margin: 8px 0 20px;
+    font-size: 16px;
+  }
+  .xClosing {
+    padding-bottom: clamp(36px, 7vw, 100px);
+  }
+  .xDirectory {
+    background: white;
+    border-radius: 32px;
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1fr 1.1fr;
+    width: min(1200px, 94%);
+    margin: 130px auto 0;
+    padding: clamp(30px, 6.6vw, 100px);
+    text-align: left;
+    gap: 60px 24px;
+    color: #4d585f;
+  }
+  .xDirectory > div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+  .xDirectory h3 {
+    letter-spacing: -0.02em;
+    font: 550 20px var(--display);
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .xDirectory .xBrand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+    font: 700 28px var(--display);
+  }
+  .xBrand .xArt {
+    width: 40px;
+    height: 40px;
+  }
+  .xDirectory p {
+    max-width: 320px;
+    margin: 6px 0 24px;
+  }
+  .xDirectory .xAccount,
+  .xDirectory small {
+    background: #1d1d1d;
+    color: white;
+    border-radius: 32px;
+    padding: 14px 42px;
+    font-weight: 600;
+  }
+  .xDirectory small {
+    padding: 4px 7px;
+  }
+  .xDirectory a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .xDirectory .xCredits {
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--paper);
+    padding-top: 30px;
+  }
+  .xCredits > a {
+    background: var(--paper);
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  @media (min-width: 1200px) {
+    .fxHero {
+      padding-top: calc(240 * var(--unit));
+    }
+    .fxActions .fxPrimary {
+      width: calc(270 * var(--unit));
+      height: calc(59 * var(--unit));
+      gap: calc(19 * var(--unit));
+      padding: 0 calc(10 * var(--unit)) 0 calc(37 * var(--unit));
+    }
+  }
+  @media (max-width: 900px) {
+    .xDirectory {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 14px;
+    }
+    .xDirectory > div:first-child {
+      grid-column: 1/-1;
+    }
+    .xOrbit > div .xArt {
+      width: 70px;
+      height: 70px;
+    }
+    .fxActions .fxPrimary {
+      padding: 0 6px 0 12px;
+      gap: 6px;
+    }
+    .xTags {
+      width: 60%;
+      gap: 4px;
+    }
+    .xTags a {
+      font-size: 12px;
+      padding: 4px 6px;
+    }
+  }
+  @media (max-width: 560px) {
+    .xDirectory {
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      padding: 24px 18px;
+      font-size: 14px;
+    }
+    .xDirectory h3 {
+      font-size: 17px;
+    }
+    .xDirectory .xAccount {
+      padding: 12px 22px;
+    }
+    .xDirectory small {
+      display: inline-block;
+    }
+    .xBadge {
+      font-size: 12px;
+      padding: 5px 8px;
+    }
+    .fxActions {
+      gap: 16px;
+    }
+  }
+}

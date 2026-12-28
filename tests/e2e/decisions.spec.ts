@@ -10,7 +10,10 @@ test("recovery walkthrough stays local and allows switching strategies, stress a
   await page.goto("/demo");
   const click = async (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
-  await page.getByRole("button", { name: /Review credit and compare/ }).click();
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Repayment plans", exact: true })
+    .click();
   await click("Calculate plan");
   await page
     .getByText(/Current overdue amount/)

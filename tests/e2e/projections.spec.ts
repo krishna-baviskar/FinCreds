@@ -11,7 +11,10 @@ test("financial workspace compares, edits and restores synthetic versions locall
   const ui = page.locator("#financial-workspace");
   const click = (name: string) =>
     ui.getByRole("button", { name, exact: true }).click();
-  await click("Explore financial scenarios");
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Payment simulator", exact: true })
+    .click();
   await click("Save version in this session");
   await expect(ui.getByText("Simulated outcomes")).toBeVisible();
   await click("Duplicate proposal");

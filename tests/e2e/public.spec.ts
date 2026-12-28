@@ -9,6 +9,10 @@ for (const width of [375, 1280])
       await expect(
         page.getByRole("heading", { name: "FinCreds", exact: true }),
       ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Continue with Google" }),
+      ).toBeVisible();
+      await expect(page.getByText(/Facebook/)).toHaveCount(0);
       await expect(page.locator("#email")).toBeVisible();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -26,6 +30,10 @@ test("protected dashboard redirects and demo works without keys", async ({
   await page.goto("/");
   await expect(page).toHaveURL(/login/);
   await page.goto("/demo");
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Points exercise", exact: true })
+    .click();
   await expect(page.getByText(/Synthetic demo/)).toBeVisible();
   for (const select of await page.getByRole("combobox").all()) {
     await select.click();

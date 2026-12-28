@@ -1,0 +1,900 @@
+html:has(.fcGlass) {
+  font-size: clamp(14px, 1.111111vw, 16px);
+}
+body:has(.fcGlass) > footer {
+  display: none;
+}
+.fcGlass {
+  font-family: "Inter Variable", Arial, sans-serif;
+  --panel: rgba(255, 255, 255, 0.51);
+  --ink: #182039;
+  --edge: inset 2px 2px 3px #ffffffd6, inset 0 0 1px 1px #ffffff70;
+}
+.fcGlass :is(button, summary) {
+  cursor: pointer;
+}
+.fcGlass :disabled {
+  cursor: not-allowed;
+}
+.fcGlass :focus-visible {
+  outline: 3px solid #7748fb;
+  outline-offset: 2px;
+}
+.fcGlass [id] {
+  scroll-margin-top: 5rem;
+}
+.fcGlass h2,
+.fcGlass h3 {
+  font-weight: 500;
+  font-size: 1rem;
+}
+.fcGlass :is(#trends, #insights) > h2 {
+  font-size: 1.125rem;
+}
+.flowLower {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 1rem;
+}
+.flowData {
+  min-height: 10rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.flowRing {
+  margin: auto;
+  width: 7rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.flowRing b {
+  background: #f4f4ff;
+  color: #241853;
+  border-radius: 50%;
+  width: 72%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.flowWork {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: var(--ink);
+  padding-bottom: 4rem;
+}
+.flowWork > * {
+  background: var(--panel);
+  border-radius: 1.25rem;
+  box-shadow: var(--edge);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 1rem;
+  min-width: 0;
+}
+.flowWork > div > :is(section, details, div) {
+  max-width: none;
+  margin: 0;
+}
+.flowWork
+  :is(.bg-white, .bg-card, .bg-teal-50, .bg-slate-50, .bg-gray-50):not(
+    .fixed *
+  ) {
+  background-color: #ffffffa8;
+  border-color: #ffffff90;
+  box-shadow: var(--edge);
+}
+.flowWork
+  :is(.bg-teal-950, .bg-teal-900, .bg-teal-800, button.bg-gradient-to-r) {
+  background: #6331ed;
+  color: white;
+}
+.flowWork :is(input, textarea, select) {
+  background: #ffffffc9;
+  color: #17132d;
+  max-width: 100%;
+}
+.flowWork button:not(:disabled):hover {
+  filter: brightness(0.94);
+}
+.flowWork :is(button, summary) {
+  transition:
+    background 0.2s,
+    filter 0.2s;
+}
+.fcGlass[data-theme="dark"] .flowWork {
+  --panel: #101a32ec;
+  --edge: inset 0 0 0 1px #ffffff30;
+  color: white;
+}
+.fcGlass[data-theme="dark"]
+  .flowWork
+  :is(.bg-white, .bg-card, .bg-teal-50, .bg-slate-50, .bg-gray-50):not(
+    .fixed *
+  ) {
+  background: #28344b;
+}
+.fcGlass[data-theme="dark"]
+  .flowWork
+  :is(
+    [class*="text-teal-"],
+    [class*="text-gray-"],
+    [class*="text-slate-"],
+    .text-card-foreground
+  ) {
+  color: #eef2ff;
+}
+.fcGlass[data-theme="dark"]
+  .flowWork
+  :is(.fixed, .fixed *, input, textarea, select) {
+  color: #182039;
+}
+.fcGlass[data-theme="dark"] .flowWork .fixed .text-white {
+  color: white;
+}
+@media (max-width: 939px) {
+  .flowLower {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fcGlass [id] {
+    scroll-margin-top: 8rem;
+  }
+}
+@media (max-width: 620px) {
+  .fcGlass {
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+  .fcGlass aside[data-compact] {
+    width: 3.2rem;
+  }
+  .fcGlass aside:has(+ main[class*="ml-"]) {
+    width: 15rem;
+  }
+  .fcGlass main > div:first-child {
+    position: relative;
+  }
+  .fcGlass main > div:first-child > div {
+    gap: 0.35rem;
+  }
+  .flowLower {
+    grid-template-columns: 1fr;
+  }
+  .flowWork > * {
+    padding: 0.45rem;
+  }
+  .flowWork {
+    overflow-wrap: anywhere;
+  }
+  .flowWork :is(.grid, .flex) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .fcGlass [id] {
+    scroll-margin-top: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fcGlass * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.fcGlass[data-theme="dark"]
+  .flowWork
+  :is(
+    .bg-secondary,
+    .bg-muted,
+    .bg-teal-100,
+    .bg-amber-50,
+    .bg-blue-50,
+    .bg-red-50,
+    .bg-green-50,
+    .bg-orange-50,
+    .bg-emerald-50,
+    .bg-yellow-50,
+    .bg-violet-50,
+    button[aria-pressed="true"],
+    #open-financial-workspace
+  ) {
+  background: #344463;
+  color: white;
+}
+.fcGlass[data-theme="dark"]
+  .flowWork
+  :is(
+    .bg-secondary,
+    .bg-muted,
+    .bg-teal-100,
+    .bg-amber-50,
+    .bg-blue-50,
+    .bg-red-50,
+    .bg-green-50,
+    .bg-orange-50,
+    .bg-emerald-50,
+    .bg-yellow-50,
+    .bg-violet-50
+  )
+  :is(p, b, span) {
+  color: inherit;
+}
+.fcGlass[data-theme="dark"]
+  :is(
+    [aria-label="Notifications"],
+    [aria-label="Color scheme"] [aria-pressed="false"],
+    [role="search"],
+    #trends button
+  )
+  > img {
+  filter: brightness(0) invert(1);
+}
+.fcGlass[data-theme="dark"] #trends button:hover,
+.fcGlass[data-theme="dark"] [role="search"]:focus-within {
+  background: #263147;
+}
+.fcGlass main > div:first-child {
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+}
+.fcGlass [aria-label="AI insight cards"] article {
+  width: min(17.5rem, 92%);
+}
+.fcGlass [aria-label="Dashboard navigation"] p {
+  color: #52617a;
+}
+.fcGlass[data-theme="dark"] [aria-label="Dashboard navigation"] p {
+  color: #bbc9df;
+}
+@media (max-width: 619px) {
+  .fcGlass .flowKpis {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 2px;
+  }
+  .fcGlass .flowKpis article {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+}
+
+.fcGlass #score-coach:has(> button) {
+  position: static;
+  margin: 12px 0 0;
+  text-align: right;
+}
+.fcGlass #score-coach:has(> section) {
+  z-index: 55;
+}
+.fcGlass aside button[aria-label="Insights"] img {
+  opacity: 0.85;
+}
+.fcGlass main [aria-label="Coach draft"] input {
+  font-size: 1rem;
+}
+.fcGlass [aria-label="Dashboard navigation"] button:hover {
+  padding-inline-start: 1rem;
+}
+.fcGlass .flowLower section,
+.fcGlass .flowKpis article {
+  transition: background 0.25s;
+}
+@media (hover: hover) {
+  .fcGlass[data-theme="light"]
+    :is(.flowLower section, .flowKpis article):hover {
+    background: #ffffff65;
+  }
+}
+@media (max-width: 939px) {
+  .fcGlass aside:has(+ main[class*="ml-"]) nav p {
+    width: auto;
+    margin-left: 1rem;
+  }
+  .fcGlass aside:has(+ main[class*="ml-"]) nav button {
+    justify-content: flex-start;
+    padding-inline: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fcGlass .flowLower section,
+  .fcGlass .flowKpis article {
+    transition: none;
+  }
+}
+
+.fcGlass .guideHero,
+.fcGlass .guidePaths button,
+.fcGlass .flowMore {
+  background: #ffffff60;
+  box-shadow: var(--edge);
+  border-radius: 22px;
+}
+.fcGlass .guideHero {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(18px, 3vw, 54px);
+  padding: clamp(20px, 2.4vw, 40px);
+  align-items: center;
+  background: linear-gradient(115deg, #ffffffbc, #e7deff85);
+  color: #1c1836;
+}
+.guideLabel {
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: #5731c8;
+}
+.fcGlass .guideHero h2 {
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  font-weight: 650;
+  margin: 14px 0;
+}
+.guideHero p,
+.guidePaths span,
+.guideLab p,
+.guideTip {
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: #504f67;
+}
+.guideStart,
+.guideLab button,
+.guideBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 28px;
+  background: #5b2ce5;
+  color: white;
+  font-size: 0.91rem;
+  font-weight: 550;
+  padding: 13px 20px;
+  margin-top: 20px;
+}
+.guideStart:hover,
+.guideBack:hover {
+  background: #4822bd;
+}
+.guideLine,
+.guideHero li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+.guideLine {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.guideFacts dl,
+.guidePaths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.guideFacts dl div,
+.guideHero li {
+  padding: 16px;
+  background: #ffffff9e;
+  border-radius: 16px;
+  box-shadow: var(--edge);
+}
+.guideFacts dt,
+.guideFacts p {
+  font-size: 0.78rem;
+}
+.guideFacts dd {
+  font-weight: 650;
+  font-size: clamp(1rem, 1.46vw, 1.45rem);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.guideHero li {
+  margin-block: 10px;
+}
+.guideHero li b {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  aspect-ratio: 1;
+  flex: none;
+  color: #5424d1;
+  background: #e8e0ff;
+  border-radius: 50%;
+}
+.fcGlass :is(.guideTitle, .guideLab h2) {
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.guideTitle {
+  margin-top: 26px;
+}
+.guidePaths {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.guidePaths button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 20px;
+  transition: background 0.2s;
+}
+.guidePaths button svg:first-child {
+  margin-bottom: 10px;
+  color: #6132d9;
+}
+.guidePaths button svg:last-child {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.fcGlass .guidePaths button:hover {
+  background: #ffffffbc;
+}
+.guideTip button,
+.guideBack {
+  text-decoration: underline;
+}
+.guideLab {
+  position: relative;
+  padding: 18px 180px 0 0;
+  border-top: 1px solid #7a71982b;
+}
+.guideLab button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #452494;
+  background: white;
+  gap: 10px;
+}
+.flowMore {
+  padding: 16px;
+}
+.flowMore summary {
+  font-weight: 550;
+  font-size: 0.91rem;
+}
+.flowMore[open] summary {
+  margin-bottom: 14px;
+}
+.fcGlass[data-theme="dark"] :is(.guideHero, .guidePaths button, .flowMore) {
+  background: #141e35ed;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #ffffff25;
+}
+.fcGlass[data-theme="dark"]
+  :is(.guideFacts dl div, .guideHero li, .guidePaths button:hover) {
+  background: #ffffff12;
+  box-shadow: none;
+}
+.fcGlass[data-theme="dark"]
+  :is(
+    .guideHero p,
+    .guidePaths span,
+    .guideLab p,
+    .guideTip,
+    .guideLabel,
+    .guidePaths button svg
+  ) {
+  color: #d8d4ff;
+}
+@media (max-width: 1050px) {
+  .guidePaths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fcGlass .guideHero {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .guidePaths {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .guidePaths button {
+    padding: 14px 32px 14px 62px;
+  }
+  .guidePaths button svg:first-child {
+    position: absolute;
+    left: 14px;
+    top: 16px;
+  }
+  .guidePaths button svg:last-child {
+    right: 12px;
+  }
+  .guideFacts dl div {
+    padding: 10px;
+  }
+  .guideLab {
+    padding-right: 0;
+  }
+  .guideLab button {
+    position: static;
+    margin-top: 10px;
+  }
+  .fcGlass .guideHero {
+    padding: 14px;
+  }
+  .guideFacts dd {
+    font-size: 0.96rem;
+  }
+}
+
+.guideFacts dd small {
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 0.72rem;
+}
+.guideProgress {
+  margin-top: 10px;
+  font-weight: 550;
+}
+
+.flowScreens {
+  min-width: 0;
+  padding: 10px 0 32px;
+}
+.flowScreens > :is(.guide, .guideLab, .flowKpis, .flowMore, .flowWork),
+.screenPanels > section,
+.flowWork > * {
+  display: none;
+}
+.flowScreens[data-screen="dashboard"] > .guide,
+.flowScreens[data-screen="trends"] > :is(.guideLab, .flowMore),
+.flowScreens[data-screen="trends"] #trends {
+  display: block;
+}
+.flowScreens[data-screen="trends"] > .flowKpis {
+  display: grid;
+  margin: 16px auto;
+}
+.flowScreens[data-screen="insights"] #insights {
+  display: flex;
+  max-width: 840px;
+}
+.flowScreens:has(.flowWork) > .flowWork {
+  display: block;
+  padding: 0;
+}
+.flowScreens[data-screen="reports"] .flowWork > #reports,
+.flowScreens[data-screen="profiles"] .flowWork > #profiles,
+.flowScreens[data-screen="financial-workspace"]
+  .flowWork
+  > #financial-workspace,
+.flowScreens[data-screen="model"] .flowWork > #model,
+.flowScreens[data-screen="repayment"] .flowWork > #repayment,
+.flowScreens[data-screen="practice-coach"] .flowWork > #practice-coach {
+  display: block;
+}
+.flowScreens[data-screen="trends"] .flowMore {
+  margin-top: 16px;
+}
+.screenHeader {
+  margin: 0 0 20px;
+}
+.screenHeader h1 {
+  font-size: clamp(1.65rem, 2.1vw, 2.2rem);
+  letter-spacing: -0.045em;
+  margin: 6px 0;
+  outline: none !important;
+}
+.screenHeader button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #502cb2;
+  padding: 8px 0;
+}
+.screenHeader p,
+.cashCheck p {
+  font-size: 0.93rem;
+  max-width: 72ch;
+  line-height: 1.5;
+  color: #484b66;
+}
+.fcGlass .flowScreens .flowWork > #model > div {
+  padding: 10px;
+}
+#model h1 {
+  display: none;
+}
+.fcGlass .flowScreens .flowWork > #model {
+  max-width: 100%;
+}
+.fcGlass
+  .flowWork
+  :is(#financial-workspace, #reports, #repayment, #practice-coach, #profiles)
+  > :first-child {
+  padding: 16px;
+}
+.fcGlass
+  .flowWork
+  :is(#financial-workspace, #reports, #repayment, #practice-coach, #profiles)
+  :is(h2, h3) {
+  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.fcGlass .flowWork :is(input, select, textarea) {
+  border-color: #8b96ac80;
+  padding: 8px;
+  border-radius: 10px;
+}
+.fcGlass
+  .flowWork
+  :is(input[type="checkbox"], input[type="radio"], input[type="range"]) {
+  padding: 0;
+}
+.fcGlass .flowWork :is(summary, button) {
+  cursor: pointer;
+}
+.cashCheck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  background: #ffffff86;
+  box-shadow: var(--edge);
+  border-radius: 20px;
+  margin-top: 24px;
+  padding: 26px;
+}
+.fcGlass .cashCheck h2 {
+  font-weight: 620;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+.cashCheck label,
+.cashCheck dl div,
+.cashResult {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+.cashCheck label {
+  margin: 24px 0 8px;
+}
+.cashCheck input {
+  width: 100%;
+  accent-color: #5d2ee7;
+}
+.cashCheck dl div {
+  margin-bottom: 7px;
+}
+.cashResult {
+  padding: 12px 0;
+  border-top: 1px solid #998abd66;
+}
+.fcGlass[data-theme="dark"] .cashCheck {
+  background: #161d33;
+  box-shadow: none;
+}
+.fcGlass[data-theme="dark"]
+  :is(.cashCheck p, .screenHeader p, .screenHeader button) {
+  color: #e7e4ff;
+}
+.fcGlass[data-theme="dark"] .screenHeader img {
+  filter: invert(1);
+}
+.fcGlass .flowScreens [aria-label="AI insight cards"] {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+.fcGlass .flowScreens [aria-label="AI insight cards"] article {
+  flex: 1 1 235px;
+  width: auto;
+}
+@media (max-width: 780px) {
+  .cashCheck {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 16px;
+  }
+  .flowScreens .screenHeader {
+    margin-bottom: 14px;
+  }
+  .flowScreens .guideHero {
+    gap: 16px;
+  }
+  .fcGlass aside:has(+ main[class*="ml-"]) {
+    background: #f2f4ff;
+  }
+  .fcGlass[data-theme="dark"] aside:has(+ main[class*="ml-"]) {
+    background: #192139;
+  }
+}
+
+.fcGlass .flowScreens:not([data-screen="trends"]) > .flowKpis {
+  display: none;
+}
+.fcGlass .flowScreens:not([data-screen="dashboard"]) > .guide {
+  display: none;
+}
+.fcGlass .flowScreens:not([data-screen="trends"]) > .flowMore {
+  display: none;
+}
+
+.fcGlass .focusPicker {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 16px;
+  background: #ffffff99;
+  border: 1px solid #ffffffab;
+  padding: 10px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 12px 38px #2921670a;
+}
+.focusArt {
+  background:
+    url(/goal-hills.svg) bottom center/100% auto no-repeat,
+    linear-gradient(145deg, #302186, #7152e6 58%, #e79abc);
+  padding: clamp(24px, 3vw, 54px);
+  padding-bottom: min(15vw, 245px);
+  border-radius: 22px;
+  color: white;
+}
+.fcGlass .focusArt h2 {
+  color: white;
+  font-size: clamp(30px, 3vw, 54px);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  max-width: 14ch;
+}
+.focusArt p {
+  max-width: 34ch;
+  margin-top: 14px;
+  line-height: 1.5;
+  font-size: 16px;
+  color: #f4efff;
+}
+.focusOptions {
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px 2px 0;
+}
+.fcGlass .focusOptions button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: #ffffffb0;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-size: clamp(15px, 1.2vw, 19px);
+  font-weight: 550;
+  text-align: left;
+  min-height: 52px;
+}
+.focusOptions svg {
+  flex: none;
+}
+.focusOptions svg:first-child,
+.guidePaths button svg:first-child {
+  background: #ebe5ff;
+  color: #532ccb;
+  border-radius: 12px;
+  box-sizing: content-box;
+  padding: 9px;
+}
+:is(.focusOptions, .guidePaths) button:nth-child(2) svg:first-child {
+  background: #d4f6ea;
+  color: #076758;
+}
+:is(.focusOptions, .guidePaths) button:nth-child(3) svg:first-child {
+  background: #ffebd4;
+  color: #995516;
+}
+:is(.focusOptions, .guidePaths) button:nth-child(4) svg:first-child {
+  background: #dceaff;
+  color: #254fbb;
+}
+.focusOptions button:nth-child(5) svg:first-child {
+  background: #ffdee8;
+  color: #a43259;
+}
+.focusOptions svg:last-child {
+  margin-left: auto;
+}
+.fcGlass .focusOptions button:is(:hover, [aria-pressed="true"]) {
+  border-color: #8761ef;
+  background: #fff;
+}
+.fcGlass .focusOptions .focusSkip {
+  background: none;
+  font-size: 14px;
+  justify-content: center;
+  min-height: 42px;
+}
+.focusBar {
+  text-align: right;
+  margin-bottom: 10px;
+}
+.focusBar button,
+.focusAlert button {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.focusAlert {
+  margin-top: 12px;
+}
+.fcGlass[data-theme="dark"] .focusPicker,
+.fcGlass[data-theme="dark"] .focusOptions button {
+  background: #171932a8;
+  color: #fff;
+}
+.fcGlass[data-theme="dark"] .focusOptions button:hover {
+  background: #36325f;
+}
+.fcGlass[data-theme="dark"] .guidePaths button svg:first-child {
+  color: #30216e;
+}
+@media (max-width: 900px) {
+  .fcGlass .focusPicker {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .focusArt {
+    padding: 22px 22px clamp(110px, 32vw, 210px);
+    background-size:
+      auto clamp(120px, 36vw, 220px),
+      cover;
+  }
+  .focusOptions {
+    padding: 0;
+  }
+  .fcGlass .focusOptions button {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .focusArt p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 939px) {
+  .fcGlass aside:not(:has(+ main[class*="ml-"])) nav p {
+    display: none;
+  }
+  .fcGlass aside nav button {
+    min-height: 44px;
+  }
+  .fcGlass aside:not(:has(+ main[class*="ml-"])) > button:first-child {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .fcGlass aside:not(:has(+ main[class*="ml-"])) > button:first-child:after {
+    content: "Menu";
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .fcGlass aside nav {
+    margin-top: 12px;
+  }
+  .fcGlass aside nav > div {
+    margin-bottom: 10px;
+  }
+}

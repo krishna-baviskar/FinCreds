@@ -8,6 +8,10 @@ for (const width of [360, 390, 768, 1024, 1440])
     });
     await page.setViewportSize({ width, height: 860 });
     await page.goto("/demo");
+    await page
+      .getByRole("navigation", { name: "Dashboard navigation" })
+      .getByRole("button", { name: "Points exercise", exact: true })
+      .click();
     const click = async (name: string) =>
       page.getByText(name, { exact: true }).first().click();
     const fits = async () =>
@@ -77,6 +81,10 @@ test("toggle, change schedule, update and delete a saved exercise", async ({
   page,
 }) => {
   await page.goto("/demo");
+  await page
+    .getByRole("navigation", { name: "Dashboard navigation" })
+    .getByRole("button", { name: "Points exercise", exact: true })
+    .click();
   await page.getByText("Browse all actions").click();
   const tile = page
     .getByRole("button", { name: /Pay off credit card balance/ })
@@ -93,7 +101,10 @@ test("toggle, change schedule, update and delete a saved exercise", async ({
   const [year, m] = (await month.inputValue()).split("-").map(Number);
   const target = new Date(Date.UTC(year, m, 1)).toISOString().slice(0, 7);
   await month.fill(target);
-  await page.locator("form:visible").getByLabel("Execution").selectOption("monthly");
+  await page
+    .locator("form:visible")
+    .getByLabel("Execution")
+    .selectOption("monthly");
   await page.getByText("Apply changes").click();
   await page.getByRole("button", { name: "Update" }).click();
   await page.getByText("New", { exact: true }).click();
@@ -101,7 +112,9 @@ test("toggle, change schedule, update and delete a saved exercise", async ({
   await page.getByText("Load", { exact: true }).click();
   await page.getByText("Edit scenario").click();
   await expect(month).toHaveValue(target);
-  await expect(page.locator("form:visible").getByLabel("Execution")).toHaveValue("monthly");
+  await expect(
+    page.locator("form:visible").getByLabel("Execution"),
+  ).toHaveValue("monthly");
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByText("Delete", { exact: true }).click();
   await expect(page.getByText("Saved simulations (0)")).toBeVisible();

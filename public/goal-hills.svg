@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220">
+<defs><linearGradient id="hill" x2=".4" y2="1"><stop stop-color="#cca9ff"/><stop offset="1" stop-color="#6047db"/></linearGradient><linearGradient id="road" x2="0" y2="1"><stop stop-color="#fff6ad"/><stop offset="1" stop-color="#ffa392"/></linearGradient></defs>
+<circle cx="403" cy="116" r="104" fill="#fff" opacity=".09"/><circle cx="403" cy="116" r="82" fill="#fff" opacity=".14"/><circle cx="403" cy="116" r="62" fill="url(#road)"/>
+<path fill="url(#hill)" d="M0 99Q82 57 218 123T560 67V220H0"/>
+<path fill="#5942c9" d="M0 170Q145 205 310 124T560 108V220H0"/>
+<path fill="#39299a" d="M0 117Q78 98 224 159T560 136V220H0"/>
+<path fill="#221867" d="M0 180Q163 231 350 181T560 168V220H0"/>
+<path fill="url(#road)" d="M400 92C247 148 548 112 346 172Q257 197 249 220H111Q148 185 320 157C528 122 239 152 400 92"/>
+<path stroke="#251756" stroke-width="4" d="M401 94V31"/><path fill="#ff7268" d="M403 31q24 -10 47 1l-10 9 10 11q-20 -9 -47 1"/>
+<path fill="#fff" d="M98 36l3 10 10 3-10 3-3 10-3-10-10-3 10-3zm150 43 2 7 7 2-7 2-2 7-2-7-7-2 7-2zm260-68 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+</svg>

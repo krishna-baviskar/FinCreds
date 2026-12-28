@@ -417,49 +417,60 @@ export function DecisionPanel({ reports }: { reports?: Report[] }) {
                   <option value="1">Extra payments only</option>
                 </select>
               </label>
-              <label>
-                Strategy
-                <select name="strategy" defaultValue="3">
-                  {strategies.map((s, i) => (
-                    <option key={s} value={i}>
-                      {s}
-                    </option>
+              <details className="col-span-full rounded-xl border p-4">
+                <summary className="cursor-pointer font-semibold">
+                  Strategy, loan and stress test settings
+                </summary>
+                <p className="my-2 text-sm">
+                  Review the assumptions for the projection, extra expense and
+                  loan estimate.
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <label>
+                    Strategy
+                    <select name="strategy" defaultValue="3">
+                      {strategies.map((s, i) => (
+                        <option key={s} value={i}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Hybrid objective
+                    <select name="goal">
+                      {goals.map((s, i) => (
+                        <option key={s} value={i}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  {(
+                    [
+                      ["horizon", "Months to project", 6, 1, 36],
+                      ["target", "Target utilisation (%)", 30, 0, 100],
+                      ["shock", "One-off expense (₹)", 10000, 0, 100000000],
+                      ["loan", "Proposed loan (₹)", 500000, 1, 100000000],
+                      ["rate", "Annual rate (%)", 12, 0, 100],
+                      ["months", "Loan term in months", 36, 1, 600],
+                    ] as const
+                  ).map(([key, text, n, min, max]) => (
+                    <label key={key}>
+                      {text}
+                      <input
+                        name={key}
+                        type="number"
+                        step={key === "rate" ? ".01" : "1"}
+                        required
+                        min={min}
+                        max={max}
+                        defaultValue={n}
+                      />
+                    </label>
                   ))}
-                </select>
-              </label>
-              <label>
-                Hybrid objective
-                <select name="goal">
-                  {goals.map((s, i) => (
-                    <option key={s} value={i}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {(
-                [
-                  ["horizon", "Months to project", 6, 1, 36],
-                  ["target", "Target utilisation (%)", 30, 0, 100],
-                  ["shock", "One-off expense (₹)", 10000, 0, 100000000],
-                  ["loan", "Proposed loan (₹)", 500000, 1, 100000000],
-                  ["rate", "Annual rate (%)", 12, 0, 100],
-                  ["months", "Loan term in months", 36, 1, 600],
-                ] as const
-              ).map(([key, text, n, min, max]) => (
-                <label key={key}>
-                  {text}
-                  <input
-                    name={key}
-                    type="number"
-                    step={key === "rate" ? ".01" : "1"}
-                    required
-                    min={min}
-                    max={max}
-                    defaultValue={n}
-                  />
-                </label>
-              ))}
+                </div>
+              </details>
               {reports && (
                 <>
                   <label>

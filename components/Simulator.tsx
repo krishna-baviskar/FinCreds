@@ -71,7 +71,7 @@ export function Simulator(props: Props) {
       </div>
       <div hidden={!open}>{visited && <Workspace {...props} />}</div>
       <p className="mt-3 text-xs text-slate-600">
-        The educational score simulator below uses a separate hypothetical
+        The points exercise uses a separate hypothetical
         model.
       </p>
     </section>
