@@ -356,6 +356,12 @@ function SignIn({
             <div className="mt-[35px] text-center sm:hidden">
               {accountPrompt}
             </div>
+            <Link
+              href="/login/welcome#privacy"
+              className="mt-3 block text-center text-sm underline"
+            >
+              Privacy and data use
+            </Link>
             {config.features.demo && (
               <Link
                 href="/demo"

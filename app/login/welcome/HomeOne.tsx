@@ -390,15 +390,15 @@ export function HomeOne({
             <b>Finance</b> <span aria-label="AI" role="img" /> <b>Platform</b>
           </h1>
           <p>
-            Explore your credit report, compare repayments and build a personal
-            plan with AI guidance.
+            Understand your credit, find a payment that fits your budget and
+            track what changes on your next report.
           </p>
           <div className="fxActions">
             <a className="fxPrimary" href="/signup">
-              Get started now <ArrowRight size={18} />
+              Improve my credit <ArrowRight size={18} />
             </a>
             <a className="fxSecondary" href={demo ? "/demo" : "#tour"}>
-              View demo
+              {demo ? "Explore demo" : "Take the tour"}
             </a>
           </div>
           <div className="fxTrust">

@@ -167,6 +167,15 @@ export default function Welcome({ demo }: { demo: boolean }) {
       ScrollTrigger.refresh();
       gsap.to(window, {
         scrollTo: { y: "#discover", autoKill: true },
+        onComplete: () => {
+          const destination = document.getElementById("discover");
+          if (
+            destination &&
+            Math.abs(destination.getBoundingClientRect().top) > 2
+          )
+            destination.scrollIntoView({ block: "start", behavior: "instant" });
+          ScrollTrigger.update();
+        },
         duration: 0.95,
         ease: "power2.inOut",
         overwrite: "auto",
