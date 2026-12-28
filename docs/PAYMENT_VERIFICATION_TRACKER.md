@@ -1,0 +1,3 @@
+# payment verification tracker
+
+#track stores a temporary planned amount and account, requires confirmation and a date, and accepts a suffix of at most four characters. The record is self-reported. Card allocations in the synthetic example use Guardian. A later lender entry is unverified. Only the guided fixture on its matching day and amount offers a fixed synthetic update and comparison. The reported score stays 652. Neither a changed balance nor a click is independent evidence of payment. No bill payment, bank authentication or live bureau refresh is implemented. For persistent workflows use the saved report's Guardian.

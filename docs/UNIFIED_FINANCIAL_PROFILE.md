@@ -1,0 +1,3 @@
+# unified financial profile
+
+overview.ts projects a validated report and monthly profile. Only the previous earlier same-owner and same-bureau score qualifies. companion-model.ts builds the demo decision, dated account view and matching Guardian obligations from one indexed fixture. It uses the existing affordability calculation, decision schema, paise utilities and planning state machine. A fresh profile remount prevents carrying a payment to another account. Independent advanced examples retain their own inputs. Live account-specific writes and coach approvals use the existing report tools. Later synthetic observations are comparisons against the original snapshot.

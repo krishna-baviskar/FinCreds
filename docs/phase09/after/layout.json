@@ -1,0 +1,722 @@
+[
+  {
+    "tab": "dashboard",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "setup",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "credit",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "history",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "improve",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "money",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "alerts",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "repay",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "track",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "calendar",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "protect",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "journey",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "advanced",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "settings",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "coach",
+    "width": 390,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "dashboard",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "setup",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "credit",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "history",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "improve",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "money",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "alerts",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "repay",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "track",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "calendar",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "protect",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "journey",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "advanced",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "settings",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "coach",
+    "width": 390,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "dashboard",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "setup",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "credit",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "history",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "improve",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "money",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "alerts",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "repay",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "track",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "calendar",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "protect",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "journey",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "advanced",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "settings",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "coach",
+    "width": 1440,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "dashboard",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "setup",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "credit",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "history",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "improve",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "money",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "alerts",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "repay",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "track",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "calendar",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "protect",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "journey",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "advanced",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "settings",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "coach",
+    "width": 1440,
+    "dark": true,
+    "overflow": 0
+  },
+  {
+    "tab": "dashboard",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "setup",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "credit",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "history",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "improve",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "money",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "alerts",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "repay",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "track",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "calendar",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "protect",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "journey",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "advanced",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "settings",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "coach",
+    "width": 360,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "dashboard",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "setup",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "credit",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "history",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "improve",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "money",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "alerts",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "repay",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "track",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "calendar",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "protect",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "journey",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "advanced",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "settings",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "coach",
+    "width": 768,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "dashboard",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "setup",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "credit",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "history",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "improve",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "money",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "alerts",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "repay",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "track",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "calendar",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "protect",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "journey",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "advanced",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "settings",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "coach",
+    "width": 1024,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "dashboard",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "setup",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "credit",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "history",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "improve",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "money",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "alerts",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "repay",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "track",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "calendar",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "protect",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "journey",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "advanced",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "settings",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  },
+  {
+    "tab": "coach",
+    "width": 1920,
+    "dark": false,
+    "overflow": 0
+  }
+]
