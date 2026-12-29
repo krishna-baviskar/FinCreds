@@ -22,8 +22,8 @@ export default function Page() {
         ],
         [
           "When you use Finny",
-          "With your permission, chat sends your message, recent conversation and relevant financial context to our backend. This can include credit entries, monthly planning figures, spending totals and category names. The backend uses OpenRouter and its model providers or Google Gemini to generate a response. Requests may be processed outside India. Provider policies and retention practices can vary.",
-          "AI explanations and reminders may also use the selected topic and goal. Do not put passwords, identity numbers or full account details in messages. You can turn off session sharing in chat settings to be asked again. This does not recall earlier requests.",
+          "When you send a message, the app sends the message and current date to our backend. In the updated app, turning on Personalize Finny also shares recent conversation, credit entries, monthly planning figures, spending totals and category names. This optional choice is remembered for your account on this device. The backend uses OpenRouter and its model providers or Google Gemini to generate a response. Requests may be processed outside India. Provider policies and retention practices can vary.",
+          "AI explanations and reminders may also use the selected topic and goal. Do not put passwords, identity numbers or full account details in messages. Turn off Personalize Finny in chat settings to stop including that additional information in future messages. This does not recall earlier requests.",
         ],
         [
           "Storage and deletion",
