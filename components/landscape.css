@@ -160,3 +160,13 @@
     transform: scale(0.98);
   }
 }
+
+/* Keep the page content in normal flow for large text and validation messages. */
+.skyPage:is(.fcAccess, .fcGet) {
+  padding-block: clamp(10px, 1.8svh, 16px);
+}
+@media (max-height: 740px) {
+  .skyPage:is(.fcAccess, .fcGet) .skyBar {
+    padding-block: 4px;
+  }
+}

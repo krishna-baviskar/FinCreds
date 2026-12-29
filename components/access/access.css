@@ -246,3 +246,186 @@
     font-size: 13px;
   }
 }
+
+.fcAccess .accessLayout {
+  padding-block: clamp(12px, calc(12svh - 80px), 36px);
+}
+@media (max-height: 900px) {
+  .accessPanel {
+    padding-block: clamp(16px, calc(10svh - 55px), 32px);
+  }
+  .accessPanel h2 {
+    font-size: clamp(28px, min(7.5vw, 5svh), 42px);
+  }
+  .credentials {
+    margin-top: 14px;
+  }
+  .accessDivider {
+    margin-block: 10px;
+  }
+  .credentials > .mt-5,
+  .credentials label[for="password"] {
+    margin-top: 10px;
+  }
+  .skyFeatures [aria-live] {
+    min-height: 0;
+  }
+  .skyFeatures h2 {
+    font-size: clamp(38px, min(5vw, 7svh), 62px);
+  }
+  .skyBuddy .finnyWrap {
+    max-height: 24svh;
+    max-width: 24svh;
+  }
+}
+@media (max-height: 790px) {
+  .accessPanel {
+    padding-block: 14px;
+  }
+  .accessPanel .accountSwitch p,
+  .credentials .relative:not(span),
+  .credentials #email {
+    margin-top: 4px;
+  }
+  .accessInput {
+    height: 44px;
+  }
+  .credentials .skyAction,
+  .accessGoogle {
+    min-height: 44px;
+  }
+  .accessDivider {
+    margin-block: 6px;
+  }
+  .credentials .skyAction,
+  .credentials > .mt-5,
+  .credentials label[for="password"],
+  .accessPanel .googleRow + p {
+    margin-top: 8px;
+  }
+  .accessPanel .googleRow + p {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .mobileBuddy .finnyWrap {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-height: 680px) {
+  .fcAccess .accessLayout {
+    padding-block: 10px;
+  }
+  .accessPanel {
+    padding: 12px 16px;
+  }
+  .credentials {
+    margin-top: 8px;
+  }
+  .accessPanel h2 {
+    font-size: 26px;
+  }
+  .accessDivider {
+    margin-block: 3px;
+  }
+  .credentials > div > p {
+    margin-top: 3px;
+  }
+  .accountOptions {
+    margin-top: 0;
+  }
+  .skyFeatures p,
+  .skyControls,
+  .skyBuddy {
+    margin-top: 4px;
+  }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .fcAccess .accessLayout {
+    display: block;
+    max-width: 760px;
+  }
+  .skyFeatures,
+  .mobileBuddy {
+    display: none;
+  }
+  .accessPanel > div:has(.credentials) {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 4px 24px;
+    align-items: center;
+  }
+  .accessPanel .credentials {
+    grid-column: 2;
+    grid-row: 1/7;
+    margin: 0;
+  }
+  .accessPanel .credentials label[for="password"],
+  .accessPanel .credentials > .mt-5 {
+    margin-top: 4px;
+  }
+  .accessPanel .accessInput {
+    height: 40px;
+  }
+  .accessPanel .accessDivider {
+    margin: 0;
+  }
+}
+
+.mobileBuddy .finnyWrap {
+  max-width: clamp(32px, calc(12svh - 40px), 56px);
+  max-height: clamp(32px, calc(12svh - 40px), 56px);
+}
+.fcAccess .finnySvg {
+  width: 100%;
+  height: 100%;
+}
+@media (max-height: 620px) {
+  .fcAccess .accessPanel {
+    padding-block: 9px;
+  }
+  .accessPanel .accessTitle h2 {
+    font-size: 24px;
+  }
+  .accessPanel .credentials .relative:not(span),
+  .accessPanel .credentials #email {
+    margin-top: 2px;
+  }
+  .accessPanel .credentials .accessInput {
+    height: 40px;
+  }
+  .accessPanel .credentials label[for="password"],
+  .accessPanel .credentials > .mt-5 {
+    margin-top: 4px;
+  }
+  .accessPanel .credentials .skyAction,
+  .accessPanel .accessGoogle {
+    min-height: 40px;
+    padding-block: 4px;
+  }
+  .accessPanel .googleRow + p {
+    font-size: 12px;
+    margin-top: 5px;
+  }
+  .accessPanel .credentials .skyAction {
+    margin-top: 5px;
+  }
+  .accessPanel .credentials {
+    margin-top: 4px;
+  }
+  .accessPanel .accessDivider {
+    margin-block: 1px;
+  }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .fcAccess .accessPanel .credentials {
+    margin: 0;
+  }
+  .fcAccess .accessLayout {
+    padding-block: 8px;
+  }
+  .fcAccess .accessPanel .credentials > div > p {
+    margin: 0;
+    line-height: 16px;
+  }
+}

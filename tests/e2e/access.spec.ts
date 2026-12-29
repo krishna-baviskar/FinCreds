@@ -28,3 +28,35 @@ test("access forms, carousel and validation", async ({ page }) => {
   await page.getByRole("link", { name: "Forgot password?" }).click();
   await expect(page).toHaveURL(/\/reset$/);
 });
+
+test("access forms fit phone and laptop screens without scrolling", async ({
+  page,
+}) => {
+  for (const route of ["/login", "/signup"]) {
+    await page.goto(route);
+    await page.locator(".accessGoogle").waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [
+      [320, 568],
+      [360, 640],
+      [390, 844],
+      [667, 375],
+      [844, 390],
+      [1024, 768],
+      [1280, 720],
+      [1440, 900],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const fits = await page.evaluate(
+        () =>
+          document.documentElement.scrollHeight <= innerHeight &&
+          document.documentElement.scrollWidth <= innerWidth,
+      );
+      expect(fits, route + " at " + width + "x" + height).toBe(true);
+      await expect(page.locator(".accessGoogle")).toBeInViewport({ ratio: 1 });
+      await expect(
+        page.locator(".accessPanel a[href='/privacy']"),
+      ).toBeInViewport();
+    }
+  }
+});
