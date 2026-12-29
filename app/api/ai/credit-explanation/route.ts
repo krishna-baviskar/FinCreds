@@ -1,12 +1,13 @@
 import { z } from "zod";
 import { coach } from "@/lib/ai/mobile-coach";
 import { mobileSession, json } from "@/lib/ai/mobile-session";
-import { allowed } from "@/lib/security/rate-limit";
+import { mobileLimit } from "@/lib/security/mobile-limit";
 import { body } from "@/lib/security/request-body";
 export async function POST(req: Request) {
   const session = await mobileSession(req);
   if (!session) return json({}, 401);
-  if (!(await allowed(session))) return json({}, 429);
+  const blocked = await mobileLimit(session);
+  if (blocked) return blocked;
   const data = z
     .strictObject({
       topic: z.enum([
