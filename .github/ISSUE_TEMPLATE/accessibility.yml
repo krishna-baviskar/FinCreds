@@ -1,0 +1,42 @@
+name: Accessibility issue
+description: Report a keyboard, contrast, screen-reader, or motion barrier
+title: "[A11y]: "
+labels: ["accessibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping make FinCreds more accessible. Use **synthetic examples only** — never include real financial data.
+  - type: input
+    id: route
+    attributes:
+      label: Page or route
+      placeholder: "e.g. /login, /download, /demo#setup"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Barrier type
+      options:
+        - Keyboard navigation / focus trap
+        - Screen reader label or announcement
+        - Color contrast or readability
+        - Reduced motion / animation
+        - Mobile layout / zoom / touch target
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: assistive_tech
+    attributes:
+      label: Device, browser, and assistive technology
+      placeholder: "e.g. Android TalkBack, Windows NVDA + Chrome, Safari VoiceOver"
+    validations:
+      required: false

@@ -44,9 +44,32 @@ Next.js App Router, React, strict TypeScript, Tailwind 4, Radix, Motion and Rech
 
 See [the parity matrix](docs/PHASE_01_PARITY_MATRIX.md) and [recovery report](docs/PHASE_01_RECOVERY_REPORT.md). Run npm run test:e2e for all browser regressions.
 
+## Documentation & Community
+
+| Document | Purpose |
+| --- | --- |
+| [LICENSE](LICENSE) | MIT License for original FinCreds contributions |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Upstream attribution and third-party license notices |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Local setup, PR workflow, and required CI checks |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Contributor Covenant v2.1 community standards |
+| [SECURITY.md](SECURITY.md) | Private vulnerability reporting and supported versions |
+| [ACCESSIBILITY.md](ACCESSIBILITY.md) | Accessibility statement, implemented features, and open audits |
+| [SUPPORT.md](SUPPORT.md) | Getting help, issue templates, and scope disclaimer |
+| [CHANGELOG.md](CHANGELOG.md) | Release history and `v1.0.0` notes |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture and calculation model |
+| [docs/SECURITY.md](docs/SECURITY.md) | Security implementation checks and boundaries |
+| [docs/ACCESSIBILITY_REPORT.md](docs/ACCESSIBILITY_REPORT.md) | Detailed accessibility audit report |
+| [docs/UI_TOOLKIT.md](docs/UI_TOOLKIT.md) | UI stack, registry workflow, and module guidelines |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Phase plan and release checks |
+
+## Releases
+
+- **Latest preview:** [FinCreds Mobile v1.0.0](https://github.com/krishna-baviskar/FinCreds/releases/tag/v1.0.0) (universal Android APK preview; iOS `.ipa` pending macOS/Xcode).
+- Signed-in users can download directly from `/download` (set `FINCREDS_ANDROID_RELEASE_URL` only if overriding the default public GitHub Release URL).
+
 ## Attribution
 
-Adapted with requester-confirmed permission from AI Credit Sandbox by Abdulwakil Abdulkadir (project management and AI), Gavino Vargas (frontend), Jadyn Gray (backend) and Jiashu Hu (data and testing). No upstream license file was supplied. This attribution does not grant redistribution rights.
+Adapted with requester-confirmed permission from AI Credit Sandbox by Abdulwakil Abdulkadir (project management and AI), Gavino Vargas (frontend), Jadyn Gray (backend) and Jiashu Hu (data and testing). No upstream license file was supplied. This attribution does not grant redistribution rights. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full details.
 
 ## Vercel services
 

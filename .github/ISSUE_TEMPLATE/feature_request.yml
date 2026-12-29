@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement or new capability for FinCreds
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem you want to solve using **synthetic examples only**. Never share real financial documents or credentials.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What user need or workflow is hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work while keeping calculations accurate and accessible?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false

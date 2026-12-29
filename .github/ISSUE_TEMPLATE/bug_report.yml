@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible bug using synthetic data only
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy warning:** Never include real credit reports, account/card numbers, PAN, passwords, API keys, or `.env.local` contents. Use synthetic examples only.
+        For security vulnerabilities, use [private reporting](https://github.com/krishna-baviskar/FinCreds/security/advisories/new) instead.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce (synthetic data only)
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g. Windows 11, Node 24, Chrome 131, /demo or v1.0.0 APK"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted error output
+      description: Remove cookies, tokens, emails, and query strings before pasting.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I confirm this report contains no real personal or financial data or secrets.
+          required: true
