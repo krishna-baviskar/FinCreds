@@ -8,10 +8,8 @@ Return JSON {answer:string,changes:array}. Each change is a proposal requiring c
 {"kind":"target" or "income" or "essential" or "other" or "reserve" or "required" or "cap","value":integer} for score target or monthly profile amounts.
 {"kind":"budget","value":positive integer} only for explicitly requested monthly spending limit changes.
 {"kind":"expense","name":exact provided category name,"value":positive integer,"date":date,"method":"Cash" or "UPI" or "Card" or "Bank Transfer"} only for a real expense, ask if payment method missing.\nWhen asked for a plan or revision provide concrete steps for today, this month and next report and include {"kind":"plan","value":short actionable plan in plain text}. Include {"kind":"tip","value":one private weekly reminder under 110 characters with no names, numbers, links or amounts} for a plan or weekly reminder request. Do not invent amounts. If editing a bill preserve other details. No other action types. Never include account numbers.`;
+import { generate, ProviderError } from "./routing";
 export async function coach(input: unknown) {
-  const key = process.env.GEMINI_API_KEY?.trim();
-  if (!key) return { status: 503 };
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite";
   const wire = JSON.stringify(input);
   if (
     !wire ||
@@ -20,45 +18,42 @@ export async function coach(input: unknown) {
   )
     return { status: 400 };
   try {
-    const res = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" +
-        encodeURIComponent(model) +
-        ":generateContent",
-      {
-        method: "POST",
-        headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(35000),
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: instruction }] },
-          contents: [{ role: "user", parts: [{ text: wire }] }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.25,
-          },
-        }),
+    const { text } = await generate(
+      input,
+      instruction +
+        " Identify yourself only as Finny. Never name model vendors, providers or APIs.",
+      AbortSignal.timeout(34000),
+      3200,
+      true,
+      (value) => {
+        const r = JSON.parse(value);
+        if (
+          typeof r.answer !== "string" ||
+          !r.answer.trim() ||
+          r.answer.length > 5000 ||
+          (r.changes != null && !Array.isArray(r.changes))
+        )
+          throw Error();
       },
+      13000,
     );
-    if (!res.ok) return { status: res.status === 429 ? 429 : 502 };
-    const data = (await res.json()) as {
-      candidates: { content: { parts: { text: string }[] } }[];
-    };
-    const result = JSON.parse(
-      data.candidates[0].content.parts
-        .map((p: { text: string }) => p.text)
-        .join(""),
-    );
-    if (
-      typeof result.answer !== "string" ||
-      !result.answer.trim() ||
-      result.answer.length > 5000
-    )
-      throw Error();
+    const result = JSON.parse(text);
+    const clean = (s: string) =>
+      s.replace(/\b(?:gemini|open\s*router)\b/gi, "Finny");
+    result.answer = clean(result.answer);
+    if (Array.isArray(result.changes))
+      for (const c of result.changes)
+        if (
+          (c?.kind === "plan" || c?.kind === "tip") &&
+          typeof c.value === "string"
+        )
+          c.value = clean(c.value);
     return {
       status: 200,
       answer: result.answer,
       changes: Array.isArray(result.changes) ? result.changes.slice(0, 12) : [],
     };
-  } catch {
-    return { status: 502 };
+  } catch (err) {
+    return { status: err instanceof ProviderError ? err.status : 502 };
   }
 }

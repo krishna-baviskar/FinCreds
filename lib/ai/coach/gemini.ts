@@ -1,13 +1,13 @@
 import "server-only";
-import { generate, model } from "../gemini";
+import { generate } from "../gemini";
 import { aiKey } from "../../env";
 import { instructions, type AIProvider } from "./provider";
 export function configured(): AIProvider[] {
   if (!aiKey().success) return [];
   return [
     {
-      id: "gemini",
-      model,
+      id: "finny",
+      model: "automatic",
       available: true,
       capabilities: {
         text: true,
@@ -16,7 +16,15 @@ export function configured(): AIProvider[] {
         tools: false,
       },
       async generate(payload, signal, max) {
-        return generate(payload, instructions, signal, max, true);
+        return generate(
+          payload,
+          instructions,
+          signal,
+          max,
+          true,
+          undefined,
+          2400,
+        );
       },
     },
   ];

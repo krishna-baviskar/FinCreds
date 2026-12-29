@@ -4,7 +4,13 @@ export const appUrl = z
   .url({ protocol: /^https?$/ })
   .safeParse(process.env.NEXT_PUBLIC_APP_URL);
 export const aiKey = () =>
-  z.string().trim().min(10).safeParse(process.env.GEMINI_API_KEY);
+  z
+    .string()
+    .trim()
+    .min(10)
+    .safeParse(
+      process.env.OPENROUTER_API_KEY?.trim() || process.env.GEMINI_API_KEY,
+    );
 export const quota = z.coerce
   .number()
   .int()
