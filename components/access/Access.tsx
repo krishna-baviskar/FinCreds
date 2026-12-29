@@ -190,7 +190,7 @@ function SignIn({
                   type="email"
                   autoComplete="username"
                   required
-                  placeholder="you@example.com"
+                  placeholder="Email address"
                   className={`${field} mt-[16px] sm:mt-[14px]`}
                 />
                 <label
@@ -327,12 +327,17 @@ function SignIn({
               </button>
             </div>
 
-            <Link
-              href="/login/welcome#privacy"
-              className="mt-3 block text-center text-sm underline"
-            >
-              Privacy and data use
-            </Link>
+            <p className="mt-3 text-center text-sm">
+              {signup && "By creating an account you agree to our "}
+              <Link className="underline" href="/terms">
+                Terms and Conditions
+              </Link>{" "}
+              {signup ? "and acknowledge our" : "·"}{" "}
+              <Link className="underline" href="/privacy">
+                Privacy Policy
+              </Link>
+              .
+            </p>
           </>
         )}
       </div>

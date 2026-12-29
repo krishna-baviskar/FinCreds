@@ -31,15 +31,20 @@ for (const [width, height] of [
     await expect
       .poll(() => page.locator(".sky").evaluate((e) => e.clientWidth))
       .toBeLessThan(width * 0.35);
-    await click("Financial twin");
-    await expect(page.locator(".credit")).toContainText("₹10,000");
+    await click("Monthly budget");
+    await expect(page.locator(".credit")).toContainText("Budget");
     await click("Next feature");
-    await expect(page.locator(".credit")).toContainText("Projected shortfall");
+    await expect(page.locator(".credit")).toContainText("Upcoming payments");
     await click("Previous feature");
-    await page.locator("#payment").press("ArrowRight");
-    await expect(page.locator("output")).toHaveText("74%");
-    await click("What if I pay ₹10,000?");
-    await expect(page.locator(".device")).toContainText("₹75,000");
+    await expect(page.locator("#payment")).toHaveValue("");
+    await page.locator("#balance").fill("5000");
+    await page.locator("#limit").fill("10000");
+    await page.locator("#payment").fill("1000");
+    await expect(page.locator("output")).toHaveText("40%");
+    await click("Does Finny pay my bills?");
+    await expect(page.locator(".device")).toContainText(
+      "Pay through your bank",
+    );
     await page.locator("summary").first().click();
     await expect(page.locator("details[open]")).toHaveCount(1);
     expect(
@@ -54,9 +59,7 @@ test("reduced motion keeps both hero and feature choices", async ({ page }) => {
   await page.goto("/login/welcome");
   await expect(page.locator(".scene")).toHaveCSS("position", "relative");
   await page.locator(".destination").click();
-  await expect(page.locator(".credit")).toContainText(
-    "Monthly repayment capacity",
-  );
+  await expect(page.locator(".credit")).toContainText("Track your spending");
   expect(errors).toEqual([]);
   await page.locator(".heroCopy a").click();
   await expect(page).toHaveURL(/signup/);

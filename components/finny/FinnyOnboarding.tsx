@@ -44,7 +44,7 @@ const GOAL_ICONS = [
 const HELP_TIPS: Record<string, { label: string; text: string }> = {
   usage: {
     label: "What is credit used?",
-    text: "Credit used compares your card balance with its total credit limit. For example, ₹2,000 used on a ₹5,000 limit is 40%.",
+    text: "Credit used compares your card balance with its total credit limit. Divide the balance by the limit and multiply by 100 to get the percentage used.",
   },
   overdue: {
     label: "What is overdue?",
@@ -525,7 +525,7 @@ export function FinnyOnboarding({
                   className="foNameInput"
                   maxLength={40}
                   autoComplete="given-name"
-                  placeholder="e.g. Krishna"
+                  placeholder="Preferred name"
                   value={draft.preferredName ?? ""}
                   onChange={(e) => onChange({ preferredName: e.target.value })}
                   onKeyDown={(e) => {

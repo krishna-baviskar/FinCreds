@@ -53,6 +53,8 @@ export const config = {
     "/login/:path*",
     "/signup",
     "/reset",
+    "/privacy",
+    "/terms",
     "/auth/:path*",
   ],
 };

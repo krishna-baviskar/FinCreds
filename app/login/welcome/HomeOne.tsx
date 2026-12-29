@@ -40,12 +40,12 @@ const tools = [
     icon: FileText,
     name: "Credit report",
     title: "Review the source",
-    body: "Check balances, dates and payment history. Correct extracted fields before confirming a report.",
+    body: "Review the bureau, score and report date before saving a score from a PDF.",
     url: "#report-guide",
   },
   {
     icon: ChartNoAxesCombined,
-    name: "Financial Lab",
+    name: "Card calculator",
     title: "Compare repayments",
     body: "Model an extra payment and see the effect on your outstanding balance and credit use.",
     url: "#lab",
@@ -59,7 +59,7 @@ const tools = [
   },
   {
     icon: Bell,
-    name: "Payment Guardian",
+    name: "Bill reminders",
     title: "See upcoming dues",
     body: "Compare cash on hand with scheduled obligations. A payment record never sends money.",
     url: "#tools",
@@ -68,14 +68,14 @@ const tools = [
     icon: MessagesSquare,
     name: "AI coach",
     title: "Ask a question",
-    body: "Explore a sample conversation and see the assumptions behind each answer.",
+    body: "Ask Finny to turn your bills and spending into a plan you can review.",
     url: "#coach",
   },
   {
     icon: ShieldCheck,
-    name: "Disputes",
-    title: "Prepare a dispute",
-    body: "Review a possible error and organize evidence. You decide whether to file through an official channel.",
+    name: "Report checks",
+    title: "Check for errors",
+    body: "Check unfamiliar accounts against your statements. Contact the lender or bureau directly to report errors.",
     url: "#report-guide",
   },
 ];
@@ -91,11 +91,11 @@ const cases = [
 const stepInfo = [
   [
     "Review your report",
-    "Use a sample or enter your own details when signed in. Check the source, report date and accounts before confirming.",
+    "Enter the score, bureau and date from your latest report in the app.",
   ],
   [
     "Compare your options",
-    "Use the same budget to compare repayment strategies. Review the assumptions and estimated costs.",
+    "List your bills and monthly expenses. Check what is left before planning extra payments.",
   ],
   [
     "Choose your next action",
@@ -104,24 +104,23 @@ const stepInfo = [
 ];
 const stories = [
   [
-    "How much of my limit am I using?",
-    "₹85,000 outstanding on a ₹1,00,000 limit means 85% used.",
-    "Check the balance and limit in the same report.",
+    "Where does my score come from?",
+    "Enter the score shown on your credit report or review a score imported from a PDF.",
+    "Check the bureau and report date.",
   ],
   [
-    "What if I pay ₹10,000?",
-    "The balance becomes ₹75,000, or 75% of the same limit.",
-    "This assumes no new spending, interest or fees.",
+    "How do I track an EMI?",
+    "Add the instalment amount and due date. Mark it paid once your lender confirms payment.",
+    "Recording a payment does not move money.",
   ],
   [
-    "What about a ₹25,000 payment?",
-    "The balance becomes ₹60,000, or 60% of the same limit.",
-    "This is a separate scenario, not a second payment.",
+    "Can I update my plan?",
+    "Tell Finny what changed and review the proposed update before saving.",
+    "You decide which changes to accept.",
   ],
 ];
-const fmt = (x: number) => "₹" + x.toLocaleString("en-IN");
 function Preview({ light = false }: { light?: boolean }) {
-  const [amount, setAmount] = useState(0);
+  const [active, select] = useState(0);
   return (
     <div className={"fxBoard " + (light ? "light" : "")}>
       <aside>
@@ -135,16 +134,16 @@ function Preview({ light = false }: { light?: boolean }) {
       </aside>
       <div>
         <div className="fxLine">
-          <strong>{light ? "Credit overview" : "Dashboard"}</strong>
-          <small>Sample profile</small>
+          <strong>FinCreds</strong>
+          <small>Mobile app guide</small>
         </div>
-        {!light && <div className="fxBoardTitle">Credit overview</div>}
+        {!light && <div className="fxBoardTitle">Your credit plan</div>}
         <div className="fxMetrics">
           {[
-            ["Reported score", "652"],
-            ["Card balance", fmt(85000 - amount)],
-            ["Credit limit", "₹1,00,000"],
-            ["Limit used", 85 - amount / 1000 + "%"],
+            ["Score", "Track"],
+            ["Bills", "Review"],
+            ["Spending", "Check"],
+            ["Plan", "Update"],
           ].map(([k, v]) => (
             <div key={k}>
               {k}
@@ -154,43 +153,32 @@ function Preview({ light = false }: { light?: boolean }) {
         </div>
         <div className="fxPlot">
           <div>
-            <b>Repayment comparison</b>
-            <p>Sample balance after a single payment</p>
-            {[0, 10000, 25000].map((n) => (
+            <b>Getting started</b>
+            <p>Choose a step</p>
+            {stepInfo.map(([label], i) => (
               <button
-                key={n}
-                aria-pressed={amount === n}
-                onClick={() => setAmount(n)}
+                key={label}
+                aria-pressed={active === i}
+                onClick={() => select(i)}
               >
-                <span>{n ? fmt(n) : "Baseline"}</span>
-                <i style={{ width: 85 - n / 1000 + "%" }} />
-                {85 - n / 1000}%
+                <span style={{ gridColumn: "1 / -1" }}>{label}</span>
               </button>
             ))}
           </div>
           <div aria-live="polite">
-            <b>{amount ? "Simulated" : "Current"} credit use</b>
-            <div
-              className="fxDonut"
-              style={{
-                background:
-                  "conic-gradient(#456deb " +
-                  (85 - amount / 1000) +
-                  "%,#e7eef8 0)",
-              }}
-            >
-              <b>{85 - amount / 1000}%</b>
-            </div>
-            Available {fmt(15000 + amount)}
+            <b>{stepInfo[active][0]}</b>
+            <p>{stepInfo[active][1]}</p>
           </div>
         </div>
         <small>
-          Illustration only · No new charges, interest or changes to the limit.
+          FinCreds uses the details you provide. It does not fetch a live credit
+          score.
         </small>
       </div>
     </div>
   );
 }
+
 export function HomeOne({
   header,
   tour,
@@ -385,15 +373,15 @@ export function HomeOne({
         <div className="fxClouds" />
         <div className="fxLead">
           <h1>
-            <b>Finance</b> <span aria-label="AI" role="img" /> <b>Platform</b>
+            <b>Credit</b> <span aria-label="AI" role="img" /> <b>Coach</b>
           </h1>
           <p>
-            Understand your credit, find a payment that fits your budget and
-            track what changes on your next report.
+            Track bills, monthly instalments and spending in the FinCreds app.
+            Ask Finny to help you plan what to pay next.
           </p>
           <div className="fxActions">
             <a className="fxPrimary" href="/signup">
-              Improve my credit <ArrowRight size={18} />
+              Get started <ArrowRight size={18} />
             </a>
             <a className="fxSecondary" href={"#tour"}>
               {"Take the tour"}
@@ -406,7 +394,7 @@ export function HomeOne({
             </span>
             <span>
               <ShieldCheck />
-              Private by design
+              Optional setup
             </span>
             <span>
               <Zap />
@@ -418,32 +406,29 @@ export function HomeOne({
           <div className="fxHills" />
         </div>
         <div className="fxPreview">
-          <div className="xExample xOpening" aria-hidden="true">
-            <Art name="dashboard-12" />
-            <small>FintechX design example · Fictional portfolio</small>
-          </div>
           <Preview />
         </div>
       </section>
       <section className="xClients">
-        <span className="xKicker">FintechX sample brands</span>
+        <span className="xKicker">Inside the app</span>
         <div className="xTicker">
           <div>
             {[0, 1].map((j) => (
               <div key={j} aria-hidden="true">
-                {[
-                  "02",
-                  "12",
-                  "10",
-                  "04",
-                  "08",
-                  "11",
-                  "05",
-                  "06",
-                  "07",
-                  "09",
-                ].map((id) => (
-                  <Art key={id} name={"client-" + id} />
+                {tools.map((t) => (
+                  <span
+                    key={t.name}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      marginInline: 24,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    <t.icon />
+                    {t.name}
+                  </span>
                 ))}
               </div>
             ))}
@@ -464,7 +449,7 @@ export function HomeOne({
             <Art name={mode ? "after-icon" : "before-icon"} />
           </button>
           <button aria-pressed={!!mode} onClick={() => choose(1)}>
-            After ₹10,000
+            After payment
           </button>
         </div>
         <div
@@ -473,22 +458,20 @@ export function HomeOne({
         >
           <div>
             <h3>
-              {mode
-                ? "See how a payment changes your balance"
-                : "Understand your current credit use"}
+              {mode ? "Keep your records up to date" : "Check what you owe"}
             </h3>
             {(mode
               ? [
-                  "₹10,000 paid toward the sample balance",
-                  "₹75,000 remaining on the card",
-                  "₹25,000 available on the same limit",
-                  "No new charges or interest assumed",
+                  "Confirm the payment with your lender",
+                  "Mark the bill paid in the app",
+                  "Check your next statement for fees",
+                  "Update the balance and next due date",
                 ]
               : [
-                  "₹85,000 outstanding on a sample card",
-                  "₹1,00,000 total credit limit",
-                  "₹15,000 available before payment",
-                  "Switch above to compare a payment",
+                  "Open your latest statement",
+                  "Check the amount and due date",
+                  "Allow for other bills and essentials",
+                  "Make the payment through your provider",
                 ]
             ).map((x) => (
               <p key={x}>
@@ -499,8 +482,8 @@ export function HomeOne({
           </div>
           <div>
             {[
-              [mode ? "75%" : "85%", "Credit used"],
-              [mode ? "25%" : "15%", "Available credit"],
+              [mode ? "Paid" : "Due", "Bill status"],
+              [mode ? "Update" : "Check", "Card balance"],
             ].map(([n, t]) => (
               <div key={t}>
                 <strong>{n}</strong>
@@ -529,7 +512,7 @@ export function HomeOne({
         </div>
         <div className="xGrid">
           <a href="#report-guide">
-            <h3>Advanced risk analysis</h3>
+            <h3>Report checklist</h3>
             <Art name="vector-05" />
             <div>
               <small>Credit factors</small>
@@ -537,23 +520,21 @@ export function HomeOne({
             </div>
           </a>
           <a href="#lab">
-            <h3>Scenario insights</h3>
-            <Art name="dashboard-02" />
+            <h3>Card calculator</h3>
+            <Art name="vector-03" />
           </a>
           <a href="#coach">
-            <h3>AI-powered insights</h3>
+            <h3>Finny’s suggestions</h3>
             <strong>PLAN</strong>
             <p>Explore the assumptions behind each recommendation.</p>
           </a>
           <a href="#tools">
             <h3>Credit tracking</h3>
             <p>
-              Explore the sample credit cards{" "}
-              <ArrowRight className="inline" size={16} />
+              Explore score history <ArrowRight className="inline" size={16} />
             </p>
             <div>
-              <Art name="dashboard-04" />
-              <Art name="dashboard-05" />
+              <Art name="vector-04" />
             </div>
           </a>
           <a href="#tools">
@@ -574,35 +555,25 @@ export function HomeOne({
             aria-haspopup="dialog"
             onClick={() => dashboard.current?.showModal()}
           >
-            View sample dashboard <ArrowRight />
+            Open app guide <ArrowRight />
           </button>
-          <dialog aria-label="Sample dashboard" ref={dashboard}>
+          <dialog aria-label="App guide" ref={dashboard}>
             <button
               className="xClose"
               onClick={() => dashboard.current?.close()}
-              aria-label="Close dashboard"
+              aria-label="Close guide"
             >
               <X />
             </button>
             <button
               className="xDashboard"
-              aria-label="Switch between example dashboard and interactive credit preview"
+              aria-label="Switch guide style"
               aria-pressed={live}
               onClick={() => setLive(!live)}
             >
-              {live
-                ? "View example dashboard"
-                : "Try interactive credit preview"}{" "}
-              <ArrowRight />
+              {live ? "Use dark guide" : "Use light guide"} <ArrowRight />
             </button>
-            {live ? (
-              <Preview light />
-            ) : (
-              <div className="xExample">
-                <Art name="dashboard-13" />
-                <small>FintechX design example · Fictional portfolio</small>
-              </div>
-            )}
+            <Preview light={live} />
           </dialog>
           <div className="xNotes">
             {[
@@ -610,10 +581,7 @@ export function HomeOne({
                 "Your report",
                 "See accounts, limits and balances side by side.",
               ],
-              [
-                "Your scenarios",
-                "Compare repayment strategies on the same budget.",
-              ],
+              ["Your budget", "Compare spending with your monthly budget."],
               [
                 "Your next step",
                 "Review your plan before confirming a change.",
@@ -635,15 +603,15 @@ export function HomeOne({
           <span className="xKicker">How it works</span>
           <h2>Start with your credit report</h2>
           <p>
-            Review a report, test different payments and choose a plan that fits
-            your budget.
+            Add a score from your report, record upcoming bills and ask Finny
+            for a plan based on your spending.
           </p>
           <div className="xFacts">
             <span>
               <b>3 steps</b>From review to plan
             </span>
             <span>
-              <b>1 profile</b>For each comparison
+              <b>In app</b>Review and save
             </span>
           </div>
         </div>
@@ -669,7 +637,7 @@ export function HomeOne({
       <section className="fxSection xPair xSecurity" id="privacy">
         <div>
           <Art name="vector-01" />
-          <small>Security illustration · No certification claimed</small>
+          <small>Choose what to share with Finny</small>
         </div>
         <div>
           <span className="xKicker">Security &amp; privacy</span>
@@ -679,7 +647,7 @@ export function HomeOne({
             <ArrowRight />
           </a>
           {[
-            "Practice with fictional data",
+            "Choose which details to share",
             "Review changes before approval",
             "Keep drafts separate from active plans",
             "Record payments without moving funds",
@@ -693,7 +661,7 @@ export function HomeOne({
       </section>
       <div className="caseTrack" ref={caseTrack} id="cases">
         <section className="fxSection xCases">
-          <span className="xKicker">Use cases</span>
+          <span className="xKicker">Everyday questions</span>
           <h2>Who this platform is built for</h2>
           <div className="xRail" ref={rail}>
             {cases.map(([id, name, text, i]) => (
@@ -720,7 +688,7 @@ export function HomeOne({
             </button>
             <div className="xTags">
               <a href="#report-guide">Credit reports</a>
-              <a href="#lab">Simulations</a>
+              <a href="#lab">Calculator</a>
               <a href="#coach">AI coach</a>
               <a href="#privacy">Privacy</a>
             </div>
@@ -731,11 +699,12 @@ export function HomeOne({
         </section>
       </div>
       <p className="xQuote">
-        “What would change if I paid a little more toward my card this month?”
+        Start with the next bill due. Then check what you need for the rest of
+        the month.
       </p>
       <section className="fxSection xWorkspace" id="workspace">
-        <span className="xKicker">Connected tools</span>
-        <h2>Connect the tools you already use</h2>
+        <span className="xKicker">App features</span>
+        <h2>Find the right tool for your next step</h2>
         <p>Choose a FinCreds tool to see how it fits into your credit plan.</p>
         <a className="fxPrimary" href={tool.url}>
           Explore {tool.name}
@@ -750,7 +719,7 @@ export function HomeOne({
               aria-pressed={active === i}
               onClick={() => change(i)}
             >
-              <Art name={"integration-icon-0" + (i + 1)} />
+              <t.icon aria-hidden="true" />
             </button>
           ))}
           <div aria-live="polite">
@@ -762,17 +731,17 @@ export function HomeOne({
       </section>
       <section className="fxSection xStats" id="sample-profile">
         <div>
-          <span className="xKicker">Sample profile</span>
-          <h2>See the numbers behind a credit decision</h2>
-          <p>These figures describe one fictional practice profile.</p>
+          <span className="xKicker">Statement checklist</span>
+          <h2>What to look for on your statement</h2>
+          <p>Check these details before updating your credit plan.</p>
         </div>
         {deck}
         {[
-          [ScanLine, "652", "Reported score"],
-          [Wallet, "₹85,000", "Card balance"],
-          [Percent, "85%", "Credit used"],
-          [Scale, "₹4,500", "Overdue amount"],
-          [ChartNoAxesCombined, "₹1 lakh", "Credit limit"],
+          [ScanLine, "Date", "Report"],
+          [Wallet, "Balance", "Card"],
+          [Percent, "Limit", "Credit"],
+          [Scale, "Dues", "Overdue"],
+          [ChartNoAxesCombined, "Score", "Bureau"],
         ].map(([Icon, value, label], i) => {
           const Glyph = Icon as typeof Wallet;
           return (
@@ -782,7 +751,7 @@ export function HomeOne({
                 <Glyph />
               </span>
               <b>{String(value)}</b>
-              <small>Explore the example ↗</small>
+              <small>Learn more ↗</small>
             </a>
           );
         })}
@@ -790,12 +759,14 @@ export function HomeOne({
       <section className="fxSection xReview" id="examples">
         <div className="xSplit">
           <div>
-            <span className="xKicker">Sample conversations</span>
+            <span className="xKicker">Finny help</span>
             <h2>Questions about your credit</h2>
-            <p>Illustrative questions and answers from the sample profile.</p>
+            <p>
+              Learn how to record bills, update a plan and follow your score.
+            </p>
           </div>
           <a className="xBlack" href="#coach">
-            Ask the coach <ArrowRight />
+            About Finny <ArrowRight />
           </a>
         </div>
         <div className="conversation">
@@ -811,7 +782,7 @@ export function HomeOne({
                     aria-hidden={i !== 1}
                   >
                     <article>
-                      <span>Sample question</span>
+                      <span>App guide</span>
                       <h3>{s[0]}</h3>
                       <p>{s[1]}</p>
                       <div>
@@ -825,14 +796,14 @@ export function HomeOne({
             </div>
             <div className="xActions">
               <button
-                aria-label="Previous example"
+                aria-label="Previous question"
                 onClick={() => show((story + 2) % 3)}
               >
                 <ArrowLeft />
               </button>
               <span aria-live="polite">{story + 1} / 3</span>
               <button
-                aria-label="Next example"
+                aria-label="Next question"
                 onClick={() => show((story + 1) % 3)}
               >
                 <ArrowRight />
@@ -862,22 +833,22 @@ export function HomeOne({
         <div className="xPricing">
           {[
             [
-              "Practice",
-              "Explore with fictional information",
-              "Demo",
+              "Website",
+              "Learn how FinCreds works",
+              "Tour",
               "No account required",
-              "Try example repayments",
-              "Explore the sample AI coach",
-              "Changes stay in this session",
+              "Review the app features",
+              "Check a repayment",
+              "Read common questions",
             ],
             [
-              "Personal",
-              "Use your own financial workspace",
-              "Account",
+              "Mobile app",
+              "Build your personal plan",
+              "App",
               "Sign-in required",
-              "Review your credit report",
-              "Compare and save scenarios",
-              "Track goals and payment records",
+              "Record your score",
+              "Track bills and spending",
+              "Ask Finny for a plan",
             ],
           ].map(([name, txt, kind, ...rows], i) => (
             <article key={name}>
@@ -897,16 +868,16 @@ export function HomeOne({
                       {
                         [
                           [
-                            "Start directly in your browser.",
-                            "Adjust a payment to see utilization.",
-                            "Test questions with sample records.",
-                            "Refresh to start over.",
+                            "Start in your browser.",
+                            "Use your own card figures.",
+                            "Calculations stay in this page.",
+                            "Sign in for download options.",
                           ],
                           [
-                            "Sign in to access your workspace.",
-                            "Check the source and date.",
+                            "Sign in to see available downloads.",
+                            "Add bills and due dates in the app.",
                             "Review changes before saving.",
-                            "Recording never transfers money.",
+                            "Recording a payment never transfers money.",
                           ],
                         ][i][j]
                       }
@@ -922,12 +893,12 @@ export function HomeOne({
           <span>•</span>
           <a href="#questions">Common questions</a>
           <span>•</span>
-          <a href="#compare">Compare scenarios</a>
+          <a href="#compare">Payment checklist</a>
         </div>
         <div className="xEnterprise">
           <div>
             <h3>Already have a plan?</h3>
-            <p>Return to your saved workspace.</p>
+            <p>Sign in to see app download options.</p>
           </div>
           <a className="xBlack" href="/login">
             Log in <ArrowRight />
@@ -946,9 +917,9 @@ export function HomeOne({
               + <b>You</b>
             </span>
             <h3>Still have questions?</h3>
-            <p>Ask about the sample credit report.</p>
+            <p>Learn how Finny uses your information.</p>
             <a href="#coach" className="xBlack">
-              Try the coach
+              Finny help
               <ArrowRight />
             </a>
           </div>
@@ -957,23 +928,23 @@ export function HomeOne({
           {[
             [
               "How secure is my financial data?",
-              "The website tour uses fictional examples. Never enter passwords or account numbers in the questionnaire.",
+              "You choose what to enter. Read our Privacy Policy for details about account storage and what is shared when you use Finny.",
             ],
             [
               "Can I review multiple accounts?",
-              "A report can include multiple credit accounts. Review each balance, limit and payment date before confirming.",
+              "Yes. Add cards, loans and bills separately in the app so you can follow each due date.",
             ],
             [
               "How do the AI insights work?",
-              "The coach uses financial calculations and their evidence to explain the selected report. It cannot guarantee a score.",
+              "With your permission, Finny uses your chat and financial context to suggest next steps. Check the details before accepting a change.",
             ],
             [
               "Can I try it before signing up?",
-              "Use the interactive tour or sample workspace to explore FinCreds first.",
+              "You can explore the features and use the card calculator here. Sign in to see download options.",
             ],
             [
-              "Will a simulation change my report?",
-              "No. Scenarios model possibilities. They do not change a bureau report or execute payments.",
+              "Will the calculator change my report?",
+              "No. The calculator only shows how a payment would affect your balance. It does not update your report or send money.",
             ],
             [
               "Who approves changes?",
@@ -997,7 +968,8 @@ export function HomeOne({
       <section className="xClosing">
         <h2>{closing}</h2>
         <p>
-          See a sample report, try a repayment and ask the coach a question.
+          Create an account, answer optional questions and check app
+          availability.
         </p>
         <div className="xActions">
           <a className="fxTour fxPrimary" href="#tour">
@@ -1013,7 +985,7 @@ export function HomeOne({
               <span aria-hidden="true" className="xArt finCredsMark" />
               FinCreds
             </a>
-            <p>Explore your credit report and plan your next payment.</p>
+            <p>Track your spending and plan your next payment.</p>
             <a className="xAccount" href="/login">
               Log in to FinCreds
             </a>
@@ -1031,17 +1003,17 @@ export function HomeOne({
             <a href="#tour">Tour</a>
             <a href="#platform">Overview</a>
             <a href="#plans">Plans</a>
-            <a href="#examples">Examples</a>
-            <a href="#lab">Simulator</a>
+            <a href="#examples">Help</a>
+            <a href="#lab">Calculator</a>
             <a href="/signup">Sign up</a>
           </div>
           <div>
             <h3>Support</h3>
             <a href="#questions">FAQs</a>
-            <a href="#coach">Ask the coach</a>
-            <a href="#compare">Scenarios</a>
-            <a href="#privacy">Privacy</a>
-            <a href={"#tour"}>View demo</a>
+            <a href="#coach">About Finny</a>
+            <a href="#compare">Payments</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms and Conditions</a>
           </div>
           <div className="xCredits">
             <span>

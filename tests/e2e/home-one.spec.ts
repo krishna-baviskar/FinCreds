@@ -9,18 +9,20 @@ for (const width of [360, 810, 1440])
       "data-ready",
       "true",
     );
-    await expect(page.locator("h1")).toHaveAccessibleName(
-      "Finance AI Platform",
-    );
+    await expect(page.locator("h1")).toHaveAccessibleName("Credit AI Coach");
     await expect(page.locator(".homeOne header")).toHaveCount(1);
     await expect(page.locator("header")).toHaveCount(1);
     const board = page.locator(".fxPreview");
-    await board.getByRole("button", { name: /25,000/ }).click();
-    await expect(board.locator(".fxDonut")).toHaveText("60%");
-    await page.getByRole("button", { name: "After ₹10,000" }).click();
-    await expect(page.locator(".fxRows")).toContainText("75%");
-    await page.getByRole("button", { name: "Next example" }).click();
-    await expect(page.locator(".fxStories article")).toContainText("₹75,000");
+    await board.getByRole("button", { name: "Compare your options" }).click();
+    await expect(board.locator("[aria-live]")).toContainText(
+      "monthly expenses",
+    );
+    await page.getByRole("button", { name: "After payment" }).click();
+    await expect(page.locator(".fxRows")).toContainText("Mark the bill paid");
+    await page.getByRole("button", { name: "Next question" }).click();
+    await expect(page.locator(".fxStories article")).toContainText(
+      "instalment amount",
+    );
     await page.locator("#questions button").first().click();
     await expect(page.locator("#questions button").first()).toHaveAttribute(
       "aria-expanded",
@@ -37,8 +39,8 @@ for (const width of [360, 810, 1440])
           ).length,
       ),
     ).toBe(0);
-    await page.getByRole("button", { name: "View sample dashboard" }).click();
-    const dialog = page.getByRole("dialog", { name: "Sample dashboard" });
+    await page.getByRole("button", { name: "Open app guide" }).click();
+    const dialog = page.getByRole("dialog", { name: "App guide" });
     await dialog.locator(".xDashboard").click();
     await expect(dialog.locator(".fxBoard")).toBeVisible();
     await page.keyboard.press("Escape");
@@ -54,3 +56,23 @@ for (const width of [360, 810, 1440])
     expect(Math.abs(remaining)).toBeLessThan(2);
     expect(errors).toEqual([]);
   });
+
+test("Public policies and real contact", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/login/welcome");
+  await expect(page.locator("body")).not.toContainText(
+    /fictional|sample profile|₹[0-9]|FintechX/i,
+  );
+  for (const [title, path] of [
+    ["Privacy Policy", "/privacy"],
+    ["Terms and Conditions", "/terms"],
+  ]) {
+    await page.getByRole("link", { name: title, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(path + "$"));
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    await expect(
+      page.locator('a[href="mailto:krishnabaviskar40@gmail.com"]'),
+    ).toBeVisible();
+    await page.goBack();
+  }
+});

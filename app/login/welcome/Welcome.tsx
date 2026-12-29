@@ -36,47 +36,48 @@ function useReducedMotion() {
 }
 const products = [
   {
-    label: "Credit report",
-    title: "Know what shapes your score.",
-    body: "Check your accounts, spot overdue amounts and flag entries that need a second look.",
-    value: "652",
-    caption: "Reported score · 300–900",
-    detail: "Overdue amount",
-    amount: "₹4,500",
+    label: "Score history",
+    title: "Follow your score over time.",
+    body: "Enter the score, date and bureau from your report. Compare scores from the same bureau.",
+    value: "Score",
+    caption: "From your report",
+    detail: "Check",
+    amount: "Report date",
     icon: ChartSpline,
   },
   {
-    label: "Financial twin",
-    title: "Try tomorrow’s decisions.",
-    body: "Compare repayments against your monthly budget before you commit to a change.",
-    value: "₹10,000",
-    caption: "Monthly repayment capacity",
-    detail: "Net monthly income",
-    amount: "₹49,500",
+    label: "Monthly budget",
+    title: "See where your money goes.",
+    body: "Record expenses and set a monthly spending limit. Check what is left for bills and other plans.",
+    value: "Budget",
+    caption: "Track your spending",
+    detail: "Review",
+    amount: "Monthly",
     icon: ShieldCheck,
   },
   {
-    label: "Payment Guardian",
-    title: "See a shortfall coming.",
-    body: "Check upcoming bills against cash on hand and decide what needs attention first.",
-    value: "₹2,000",
-    caption: "Projected shortfall",
-    detail: "Cash ₹8,000",
-    amount: "Due ₹10,000",
+    label: "Payment reminders",
+    title: "Keep track of due dates.",
+    body: "Add a card bill or a monthly loan instalment. Review upcoming payments and mark them paid after confirmation.",
+    value: "Bills",
+    caption: "Upcoming payments",
+    detail: "Check",
+    amount: "Due date",
     icon: CalendarDays,
   },
 ];
+
 const faq = [
   [
     "Does exploring the tour affect my credit score?",
-    "No. The tour uses fictional records. It does not request a live bureau report or change your credit history.",
+    "No. FinCreds does not request a live bureau report or change your credit history.",
   ],
   [
     "Can FinCreds predict my next score?",
     "No. Reported scores come from a dated report. Simulations show possible changes under your assumptions, without guaranteeing a future score.",
   ],
   [
-    "Does Payment Guardian move money?",
+    "Does the app move money?",
     "No. It tracks obligations and payments you record. Always complete and verify payments with your provider.",
   ],
   [
@@ -90,7 +91,13 @@ export default function Welcome() {
     menu = useRef<HTMLButtonElement>(null);
   const [open, toggle] = useState(false),
     [index, select] = useState(0),
-    [pay, setPay] = useState(10000);
+    [fields, setFields] = useState(["", "", ""]);
+  const [balance, limit, pay] = fields.map(Number);
+  const complete = fields.every((v) => v !== "");
+  const valid = complete && limit > 0 && pay <= balance;
+  const usage = valid
+    ? Number((((balance - pay) / limit) * 100).toFixed(2))
+    : null;
   const reduce = useReducedMotion(),
     item = products[index];
   useLayoutEffect(() => {
@@ -234,7 +241,9 @@ export default function Welcome() {
                 <div className="choices">
                   <div className="overview">
                     <h2>One report. A clearer plan.</h2>
-                    <p>Explore the tools with a sample credit profile.</p>
+                    <p>
+                      See how the app helps you track your credit and spending.
+                    </p>
                   </div>
                   <div className="fan">
                     {products.map((p, i) => (
@@ -257,7 +266,7 @@ export default function Welcome() {
                 </div>
                 <div className="sky" aria-hidden="true">
                   <span className="skyLabel">
-                    Financial twin <ArrowUpRight />
+                    Monthly budget <ArrowUpRight />
                   </span>
                 </div>
                 <div className="intro">
@@ -283,10 +292,11 @@ export default function Welcome() {
                       jump("tools");
                     }}
                   >
-                    <span className="meter">652</span>
+                    <span className="meter">
+                      <ChartSpline />
+                    </span>
                     <span>
-                      Sample credit score
-                      <small>Practice profile · out of 900</small>
+                      Score history<small>Learn what to record</small>
                     </span>
                     <ArrowUpRight size={20} />
                   </button>
@@ -349,7 +359,7 @@ export default function Welcome() {
                     }}
                   >
                     <div>
-                      FinCreds · Sample
+                      FinCreds
                       <item.icon />
                     </div>
                     <strong>{item.value}</strong>
@@ -386,9 +396,8 @@ export default function Welcome() {
               <div>
                 <h3>What if you paid a little more?</h3>
                 <p>
-                  Try a repayment on a sample card with ₹85,000 outstanding and
-                  a ₹1,00,000 limit. See how much of the limit you’d still be
-                  using.
+                  Enter your card balance, credit limit and proposed payment in
+                  whole rupees. The calculation stays in this browser tab.
                 </p>
                 <a className="xBlack" href={link}>
                   {"Create an account"}
@@ -397,32 +406,61 @@ export default function Welcome() {
               </div>
               <div className="portrait">
                 <div className="phone">
-                  <b>Sample card</b>
-                  <output htmlFor="payment">{(85000 - pay) / 1000}%</output>
-                  Credit used after payment
+                  <b>Card calculator</b>
+                  <output
+                    style={{
+                      fontSize: usage !== null && usage > 9999 ? 20 : 40,
+                      overflowWrap: "anywhere",
+                    }}
+                    htmlFor="balance limit payment"
+                  >
+                    {usage === null ? "—" : usage + "%"}
+                  </output>
+                  Credit limit used after payment
                   <div className="bar">
                     <motion.div
-                      animate={{ width: (85000 - pay) / 1000 + "%" }}
-                      transition={{ duration: 0.16 }}
+                      animate={{ width: Math.min(100, usage ?? 0) + "%" }}
+                      transition={{ duration: reduce ? 0 : 0.16 }}
                     />
                   </div>
-                  <label htmlFor="payment">
-                    Repayment <b>{money(pay)}</b>
-                  </label>
-                  <input
-                    type="range"
-                    id="payment"
-                    min="0"
-                    max="85000"
-                    step="1000"
-                    value={pay}
-                    aria-valuetext={money(pay)}
-                    onChange={(e) => setPay(+e.target.value)}
-                  />
-                  <label>
-                    Remaining balance <b>{money(85000 - pay)}</b>
-                  </label>
-                  <small>Illustration only. No new charges or interest.</small>
+                  {["Card balance", "Credit limit", "Payment"].map(
+                    (label, i) => (
+                      <div key={label}>
+                        <label htmlFor={["balance", "limit", "payment"][i]}>
+                          {label} (INR)
+                        </label>
+                        <input
+                          style={{
+                            border: "1px solid #879995",
+                            borderRadius: 8,
+                            paddingInline: 10,
+                            cursor: "text",
+                          }}
+                          autoComplete="off"
+                          inputMode="numeric"
+                          id={["balance", "limit", "payment"][i]}
+                          value={fields[i]}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            if (/^[0-9]{0,9}$/.test(v))
+                              setFields(
+                                fields.map((f, j) => (i === j ? v : f)),
+                              );
+                          }}
+                        />
+                      </div>
+                    ),
+                  )}
+                  <p aria-live="polite">
+                    {valid
+                      ? "Remaining balance " + money(balance - pay)
+                      : complete
+                        ? limit === 0
+                          ? "Enter a positive credit limit."
+                          : "Payment exceeds the balance."
+                        : "Enter all three amounts."}
+                  </p>
+                  <small>Excludes new charges, interest and fees.</small>
                 </div>
               </div>
             </section>
@@ -460,18 +498,19 @@ export default function Welcome() {
 }
 const questions = [
   [
-    "What should I check first?",
-    "Start with the ₹4,500 marked overdue. Check the report date and your latest statement before deciding what to pay.",
+    "Can Finny make a plan?",
+    "Yes. Share your goal and upcoming bills in the app. Review the suggested steps before saving.",
   ],
   [
-    "How much credit am I using?",
-    "The sample balance is ₹85,000 on a ₹1,00,000 limit. That’s 85% of the limit.",
+    "Can I correct a bill?",
+    "Tell Finny which bill changed and give the new amount or date. Check the proposed change before accepting it.",
   ],
   [
-    "What if I pay ₹10,000?",
-    "With no new charges, that leaves ₹75,000 outstanding, or 75% of the same limit. It doesn’t predict a score change.",
+    "Does Finny pay my bills?",
+    "No. Pay through your bank or lender, then update your payment record in the app.",
   ],
 ];
+
 function CoachPreview() {
   const [q, ask] = useState(0);
   const reduce = useReducedMotion();
@@ -480,7 +519,7 @@ function CoachPreview() {
       <div className="device">
         <div className="speaker" />
         <strong>Financial coach</strong>
-        <small>Sample conversation</small>
+        <small>Finny help</small>
         <div aria-live="polite">
           <motion.div
             key={q}
@@ -492,15 +531,12 @@ function CoachPreview() {
           </motion.div>
         </div>
         <a href={"/signup"}>
-          Try the coach <ArrowUpRight size={18} />
+          Get started <ArrowUpRight size={18} />
         </a>
       </div>
       <div>
-        <h2>Ask about the numbers.</h2>
-        <p>
-          Pick a question to preview how the coach explains a sample credit
-          report.
-        </p>
+        <h2>How Finny helps.</h2>
+        <p>Choose a question to learn how Finny works in the mobile app.</p>
         {questions.map(([title], i) => (
           <button key={title} aria-pressed={i === q} onClick={() => ask(i)}>
             {title}

@@ -3,7 +3,8 @@ import { config } from "@/lib/config";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: config.name + " | " + config.description,
-  description: "Explore educational credit scenarios in India with FinCreds.",
+  description:
+    "Track bills, spending and credit scores with FinCreds. Sign in for app download options.",
 };
 export default function RootLayout({
   children,
@@ -16,6 +17,13 @@ export default function RootLayout({
         {children}
         <footer className="text-center py-6 text-sm text-teal-900">
           {config.name} · {config.description}
+          <nav
+            aria-label="Legal"
+            className="mt-2 flex flex-wrap justify-center gap-4 underline"
+          >
+            <a href="/terms">Terms and Conditions</a>
+            <a href="/privacy">Privacy Policy</a>
+          </nav>
         </footer>
       </body>
     </html>
