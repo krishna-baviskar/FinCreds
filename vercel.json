@@ -1,4 +1,32 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "workers",
+          "format": "url",
+          "env": "WORKERS_URL"
+        }
+      ]
+    },
+    "workers": {
+      "root": "workers",
+      "runtime": "python",
+      "entrypoint": "main:app"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ],
   "crons": [
     {
       "path": "/api/advice/weekly",

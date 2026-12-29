@@ -28,6 +28,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: workers/requirements.txt
+      - run: python -m pip install -r workers/requirements.txt
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck

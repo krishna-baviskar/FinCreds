@@ -46,6 +46,28 @@ export function validatePdf(bytes: Buffer, mime: string, name: string) {
     throw Error("invalid");
   return createHash("sha256").update(bytes).digest("hex");
 }
+function decode(output: string) {
+  if (output.length > 800000) throw Error("limit");
+  let value;
+  try {
+    value = JSON.parse(output);
+  } catch {
+    throw Error("invalid");
+  }
+  if (
+    ["password-required", "incorrect-password", "scan", "pages"].includes(
+      value?.error,
+    )
+  )
+    throw Error(value.error);
+  const data = extraction.safeParse(value);
+  if (
+    !data.success ||
+    data.data.blocks.reduce((s, b) => s + b.text.length, 0) > limits.text
+  )
+    throw Error("invalid");
+  return data.data;
+}
 let active = 0;
 export async function extractPdf(
   bytes: Buffer,
@@ -62,6 +84,40 @@ export async function extractPdf(
     throw Error("unavailable");
   active++;
   try {
+    const payload = JSON.stringify({
+      bytes: bytes.toString("base64"),
+      password,
+    });
+    const base = process.env.WORKERS_URL;
+    if (base) {
+      const deadline = AbortSignal.timeout(Math.min(timeout, limits.timeout));
+      let output: string;
+      try {
+        const response = await fetch(
+          new URL("extract", base.endsWith("/") ? base : base + "/"),
+          {
+            method: "POST",
+            body: payload,
+            headers: { "Content-Type": "application/json" },
+            cache: "no-store",
+            redirect: "error",
+            signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
+          },
+        );
+        if (!response.ok) throw Error();
+        output = await response.text();
+      } catch {
+        throw Error(
+          signal?.aborted
+            ? "cancelled"
+            : deadline.aborted
+              ? "timeout"
+              : "unavailable",
+        );
+      }
+      return decode(output);
+    }
+    if (process.env.VERCEL === "1") throw Error("unavailable");
     return await new Promise<z.output<typeof extraction>>((resolve, reject) => {
       const child = spawn(
         process.platform === "win32" ? "python" : "python3",
@@ -103,28 +159,14 @@ export async function extractPdf(
         signal?.removeEventListener("abort", cancel);
         if (done) return;
         try {
-          const value = JSON.parse(output);
-          if (
-            [
-              "password-required",
-              "incorrect-password",
-              "scan",
-              "pages",
-            ].includes(value.error)
-          )
-            return finish(value.error);
-          const data = extraction.parse(value);
-          if (data.blocks.reduce((s, b) => s + b.text.length, 0) > limits.text)
-            throw Error();
+          const data = decode(output);
           done = true;
           resolve(data);
-        } catch {
-          finish("invalid");
+        } catch (error) {
+          finish(error instanceof Error ? error.message : "invalid");
         }
       });
-      child.stdin.end(
-        JSON.stringify({ bytes: bytes.toString("base64"), password }),
-      );
+      child.stdin.end(payload);
     });
   } finally {
     active--;

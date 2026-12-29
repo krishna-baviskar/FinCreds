@@ -44,3 +44,11 @@ See [the parity matrix](docs/PHASE_01_PARITY_MATRIX.md) and [recovery report](do
 ## Attribution
 
 Adapted with requester-confirmed permission from AI Credit Sandbox by Abdulwakil Abdulkadir (project management and AI), Gavino Vargas (frontend), Jadyn Gray (backend) and Jiashu Hu (data and testing). No upstream license file was supplied. This attribution does not grant redistribution rights.
+
+## Vercel services
+
+Import the repository root as one Vercel project using vercel.json. The public Next.js service app handles every URL, including /api/advice/weekly. The private Python service workers exposes POST /extract only through the app service binding. Vercel supplies WORKERS_URL at request time. Leave it out of environment files, build settings and browser code.
+
+Run npx vercel@63.0.0 dev --local to start both services without linking a project. The public /extract URL should return 404. Use only the supplied synthetic PDF fixtures. The authenticated import route still enforces the training file allowlist. Each private request starts a bounded Python child with a restricted environment. The worker HTTP process shares project configuration, so this setup does not authorize processing real financial documents.
+
+For standalone npm run dev and tests, install Python 3.13 and run python -m pip install -r workers/requirements.txt. Without a binding, the local parser uses the same child directly. A Vercel deployment with no binding rejects extraction.

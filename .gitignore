@@ -12,3 +12,7 @@ playwright-report/
 !.env.example
 
 .fincreds-local/
+
+.vercel/
+workers/__pycache__/
+workers/.venv/
