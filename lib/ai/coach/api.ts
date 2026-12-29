@@ -1,4 +1,5 @@
 import "server-only";
+import { publish } from "../../push";
 import { createClient } from "@supabase/supabase-js";
 import { verified } from "../../security/auth";
 import { allowed } from "../../security/rate-limit";
@@ -12,7 +13,7 @@ import { decisionRequest } from "../../domain/decisions";
 import { indianCalendarDate } from "../../domain/rates";
 import type { Book } from "../../engines/planning/state-machine";
 import type { State } from "../../guardian/state";
-import { configured } from "./openai";
+import { configured } from "./gemini";
 import { route } from "./intent";
 import { coach } from "./orchestrator";
 import { registry } from "./tools";
@@ -273,6 +274,10 @@ export async function POST(req: Request) {
         return reply(409, "Sources changed. Retry.");
       t = append(t, answer.question, answer.result);
       const saved = await write(answer.prepared ?? null);
+      if (!saved.error && answer.result.mode === "ai-assisted")
+        await publish(uid, answer.result.summary).catch(() =>
+          console.warn("Coach notification unavailable"),
+        );
       return saved.error
         ? reply(409, "Refresh the conversation")
         : reply(200, { thread: t });

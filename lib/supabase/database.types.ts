@@ -24,6 +24,10 @@ export type Database = {
   public: {
     Tables: DecisionTables &
       FinancialTables & {
+        fc_engagement: Table<
+          { owner_id: string; profile: import("../engagement").Profile },
+          { owner_id: string; profile: import("../engagement").Profile }
+        >;
         ai_conversations: Table<
           {
             user_id: string;

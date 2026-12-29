@@ -232,3 +232,13 @@
     font-size: 16px;
   }
 }
+
+.fcAccess .accessDestination {
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #476154;
+}
+.fcAccess section {
+  min-width: 0;
+}

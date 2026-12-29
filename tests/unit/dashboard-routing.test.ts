@@ -22,7 +22,7 @@ vi.mock("@/lib/supabase/server", () => ({
 afterEach(() => {
   vi.unstubAllGlobals();
 });
-it("opens the dashboard only after a session is issued", async () => {
+it("opens the download centre only after a session is issued", async () => {
   const replace = vi.fn();
   vi.stubGlobal("location", { origin: "https://example.test", replace });
   const auth = useAuth();
@@ -34,10 +34,10 @@ it("opens the dashboard only after a session is issued", async () => {
   expect(replace).not.toHaveBeenCalled();
   await auth.signUp("test@example.test", "sample");
   await auth.signIn("test@example.test", "sample");
-  expect(replace.mock.calls).toEqual([["/dashboard"], ["/dashboard"]]);
+  expect(replace.mock.calls).toEqual([["/download"], ["/download"]]);
 });
 it.each([
-  ["code=test", "/dashboard"],
+  ["code=test", "/download"],
   ["code=test&mode=reset", "/reset?update=1"],
   ["code=invalid", "/login?expired=1"],
 ])("routes callback %s", async (query, destination) => {

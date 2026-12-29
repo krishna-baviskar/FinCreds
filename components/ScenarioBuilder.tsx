@@ -505,7 +505,7 @@ export function ScenarioBuilder({
               />
               <p className="text-xs text-gray-500">
                 Use synthetic examples. Only the inferred category goes to
-                OpenAI. You supply the assumptions.
+                Google Gemini. You supply the assumptions.
               </p>
             </div>
 

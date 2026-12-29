@@ -25,6 +25,8 @@ export function summarize(
         : flow < 0
           ? "shortfall"
           : "compare";
+  let comparison: { date: string; values: string[]; lower: boolean } | null =
+    null;
   let progress: string | null = null;
   if (
     prior?.reportDate &&
@@ -36,6 +38,26 @@ export function summarize(
     report.coverage === "complete" &&
     !warnings.length
   ) {
+    const earlier = financialHealth(prior, profile, asOf);
+    if (!earlier.warnings.length) {
+      const old = earlier.metrics;
+      comparison = {
+        date: prior.reportDate,
+        lower:
+          old.outstanding.value != null &&
+          m.outstanding.value != null &&
+          old.outstanding.value > m.outstanding.value,
+        values: [
+          money(old.outstanding.value),
+          money(old.overdue.value),
+          old.utilization.value == null
+            ? "Unavailable"
+            : old.utilization.value.toLocaleString("en-IN", {
+                maximumFractionDigits: 1,
+              }) + "%",
+        ],
+      };
+    }
     const change = compareReports(prior, report);
     if (change.utilization !== null && !change.warnings.length) {
       const difference = Number(change.utilization.toFixed(2));
@@ -52,6 +74,7 @@ export function summarize(
     }
   }
   return {
+    comparison,
     reportKey: report.id,
     asOf,
     score: report.scoreRecord?.reportedScore ?? null,

@@ -8,8 +8,11 @@ test("guided sample stays separate from a later observation", async ({
     c.getByRole("button", { name, exact: true }).click({ timeout: 5000 });
   await expect(c.locator(".cpDial b")).toHaveText("652");
   await click("Get started");
-  for (let i = 0; i < 6; i++) await click("Next step");
-  await click("Go home");
+  await click("Let's get started");
+  for (let i = 0; i < 5; i++) await click("Continue");
+  await click("Set my goal");
+  await click("See my personal plan");
+  await click("Start my journey");
   await click("Preview repayment");
   await click("₹2,000");
   await expect(c).toContainText("40% → 0%");
@@ -77,4 +80,54 @@ test("budget edits, a plan and the calendar share one profile", async ({
   await c.getByText("Ask about cash flow").click();
   await expect(page).toHaveURL(/#coach$/);
   await expect(page.locator("#companion-coach textarea")).toBeVisible();
+});
+test("setup keeps the selected goal and payment ceiling", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/demo#setup");
+  const c = page.locator(".cp");
+  const onboarding = page.getByTestId("finny-onboarding");
+  await expect(onboarding).toBeVisible();
+  await expect(page.locator(".cpDock")).toBeHidden();
+  await c.getByRole("button", { name: "Let's get started" }).click();
+  await c.getByLabel("Preferred name (optional)").fill("Krishna");
+  await c.getByRole("button", { name: "Continue" }).click();
+  await expect(c.getByRole("heading", { level: 1 })).toContainText("Krishna");
+  await c.getByRole("button", { name: "Reduce my debt", exact: true }).click();
+  await c.getByRole("button", { name: "Continue" }).click();
+  await c.getByRole("button", { name: "Continue" }).click();
+  await expect(c.getByLabel("Credit card preview")).toContainText("40%");
+  await c.getByRole("button", { name: "Continue" }).click();
+  await c.getByLabel(/Comfortable extra payment limit/).fill("500");
+  await c.getByRole("button", { name: "Continue" }).click();
+  await c.getByRole("button", { name: "Set my goal" }).click();
+  await c.getByRole("button", { name: "See my personal plan" }).click();
+  await expect(c.getByRole("heading", { level: 1 })).toContainText(
+    "Krishna, your plan is ready",
+  );
+  await c.getByRole("button", { name: "Start my journey" }).click();
+  await expect(c).toContainText("Reduce my debt");
+  await c.getByText("Preview repayment").click();
+  await c.getByLabel(/Additional principal/).fill("501");
+  await expect(c).toContainText("Exceeds available budget");
+  await expect(c.getByText("Add to improvement plan")).toHaveCount(0);
+});
+
+test("onboarding supports text-only, calm mode and reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/demo#setup");
+  const onboarding = page.getByTestId("finny-onboarding");
+  await expect(onboarding.locator(".finnySvg")).toBeVisible();
+  await onboarding.getByRole("button", { name: "Text only" }).click();
+  await expect(onboarding.locator(".finnyTextBadge")).toHaveText("Finny");
+  await onboarding.getByRole("button", { name: "Show Finny" }).click();
+  await expect(onboarding.locator(".finnySvg")).toBeVisible();
+  await onboarding.getByRole("button", { name: "Calm mode" }).click();
+  await expect(
+    onboarding.getByRole("button", { name: "Animations off" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await onboarding.getByRole("button", { name: "Exit onboarding" }).click();
+  await expect(page.locator(".cpDial b")).toHaveText("652");
 });

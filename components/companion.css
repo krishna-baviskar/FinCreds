@@ -795,3 +795,62 @@
     bottom: calc(10px + env(safe-area-inset-bottom));
   }
 }
+
+.cp .cpWizard {
+  max-width: 680px;
+  width: 100%;
+  margin: auto;
+  background: linear-gradient(165deg, var(--soft), var(--panel) 240px);
+  padding: clamp(16px, 3vw, 36px);
+}
+.cp progress {
+  width: 100%;
+  height: 9px;
+  accent-color: var(--accent);
+}
+.cp .cpPlastic {
+  display: flex;
+  justify-content: space-between;
+  width: 120px;
+  height: 73px;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px auto;
+  background: linear-gradient(130deg, #2a1957, #724aca 70%, #ac97ef);
+  color: white;
+  box-shadow: 0 9px 14px #34236626;
+  font-weight: 700;
+  font-size: 13px;
+}
+.cp .cpChoices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+.cp .cpChoices button {
+  border: 1px solid var(--border);
+  justify-content: flex-start;
+  text-align: left;
+}
+.cp .cpChoices button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+}
+.cp .cpWizard fieldset {
+  min-width: 0;
+}
+.cp .cpCompare {
+  width: 100%;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-size: 14px;
+}
+.cp .cpCompare :is(th, td) {
+  padding: 8px 3px;
+  border-bottom: 1px solid var(--border);
+}
+.cp {
+  scroll-margin-top: 90px;
+}

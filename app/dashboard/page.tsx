@@ -1,3 +1,4 @@
+import { profileSchema } from "@/lib/engagement";
 import { summarize, type Overview } from "@/components/overview";
 import { stored, fields } from "@/lib/security/decision-route";
 import { creditReport, financialProfile } from "@/lib/domain/credit";
@@ -13,6 +14,11 @@ import Dashboard from "@/components/Dashboard";
 export default async function DashboardPage() {
   const session = await verified(true);
   if (!session) redirect("/login");
+  const { data: preferences } = await session.db
+    .from("fc_engagement")
+    .select("profile")
+    .eq("owner_id", session.uid)
+    .maybeSingle();
   const { data, error } = await session.db
     .from("fc_simulations")
     .select("id,updated_at,snapshot,fc_insights(kind,content)")
@@ -86,6 +92,7 @@ export default async function DashboardPage() {
   }
   return (
     <Dashboard
+      engagement={profileSchema.safeParse(preferences?.profile).data}
       overview={overview}
       accountId={session.uid}
       email={session.email}

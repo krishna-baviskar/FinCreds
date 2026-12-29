@@ -445,7 +445,7 @@ function Workspace({
                   checked={assist}
                   onChange={(e) => consent(e.target.checked)}
                 />{" "}
-                Allow OpenAI to select an explanation theme from topic labels
+                Allow Google Gemini to select an explanation theme from topic labels
                 and language only
               </label>
             )}

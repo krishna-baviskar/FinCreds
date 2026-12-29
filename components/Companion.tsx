@@ -1,4 +1,15 @@
 "use client";
+import Advice from "./Advice";
+import {
+  blank,
+  days,
+  limit,
+  cash,
+  type Profile,
+} from "@/lib/engagement";
+import { FinnyOnboarding } from "./finny/FinnyOnboarding";
+import { saveEngagement } from "@/app/dashboard/engagement";
+import { CoachLink } from "./CoachLink";
 import { useState, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -80,7 +91,7 @@ const wishes = [
   "Prepare for a home loan",
   "Prepare for a personal loan",
   "Build my credit history",
-  "Understand my credit report",
+  "Fix errors in my credit report",
   "Maintain healthy credit",
 ];
 function Score({ v, target, go }: { v: View | null; target: string; go: Go }) {
@@ -137,6 +148,8 @@ function Score({ v, target, go }: { v: View | null; target: string; go: Go }) {
   );
 }
 export function Companion({
+  initial,
+  owner,
   edit,
   onBudget,
   view,
@@ -147,6 +160,8 @@ export function Companion({
   dark,
   theme,
 }: {
+  initial?: Profile;
+  owner?: string;
   edit?: BudgetEdit;
   onBudget: (data: BudgetEdit) => void;
   view: Overview;
@@ -167,27 +182,84 @@ export function Companion({
     return () => cancelAnimationFrame(id);
   }, [screen]);
   const [issue, say] = useState("");
-  const [step, setStep] = useState(0),
-    [wish, setWish] = useState(""),
-    [target, setTarget] = useState(""),
-    [ready, finish] = useState(false);
-  const [reviewed, review] = useState(false),
-    [read, mark] = useState<string[]>([]),
-    [muted, mute] = useState(false);
+
+  const today =
+    v?.asOf ??
+    new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(
+      new Date(),
+    );
+  const [stored, store] = useState(initial ?? blank()),
+    [draft, draftSet] = useState(stored),
+    [setting, setSetting] = useState(stored.target),
+    [read, mark] = useState<string[]>([]);
+  const p = screen === "setup" ? draft : stored;
+  function change(part: Partial<Profile>) {
+    draftSet({ ...draft, ...part });
+  }
+  const target = screen === "settings" ? setting : p.target;
+  function setTarget(x: string) {
+    if (screen === "settings") setSetting(x);
+    else change({ target: x });
+  }
+  const wish = wishes[p.goals[0]],
+    ready = !!p.start,
+    reviewed = !!v && p.review === v.reportKey,
+    muted = p.muted;
+  const [sync, syncSet] = useState("");
+  const queue = useRef(Promise.resolve());
+  function persist(part: Partial<Profile>) {
+    const data = { ...stored, ...part };
+    store(data);
+    draftSet(data);
+    setSetting(data.target);
+    if (demo || !owner) return;
+    syncSet("Saving…");
+    queue.current = queue.current.then(async () => {
+      const ok = await saveEngagement(owner, data).catch(() => false);
+      syncSet(
+        ok
+          ? ""
+          : "Couldn’t save to your account. Changes are only available in this tab.",
+      );
+    });
+  }
+  function review(x: boolean) {
+    persist({ review: x && v ? v.reportKey : "" });
+  }
+  function mute(x: boolean) {
+    persist({ muted: x });
+  }
+  const restored =
+    !demo &&
+    v &&
+    initial?.payment &&
+    initial.payment.report === v.reportKey &&
+    v.accounts.some((a) => a.id === initial.payment?.id)
+      ? initial.payment
+      : undefined;
   const [account, pick] = useState(""),
     [raw, input] = useState(""),
     [saved, save] = useState(""),
-    [planned, plan] = useState<{ id: string; amount: number }>();
-  const [entry, setRecord] = useState<{
-    payment?: string;
-    obligation?: string;
-    day: string;
-    ref: string;
-    balance?: number;
-    lender?: boolean;
-    observed?: boolean;
-    reviewed?: boolean;
-  }>();
+    [planned, plan] = useState<{ id: string; amount: number } | undefined>(
+      restored,
+    );
+  const [entry, setRecord] = useState<
+    | undefined
+    | {
+        payment?: string;
+        obligation?: string;
+        day: string;
+        ref: string;
+        balance?: number;
+        lender?: boolean;
+        observed?: boolean;
+        reviewed?: boolean;
+      }
+  >(
+    restored?.day
+      ? { day: restored.day, ref: "", balance: restored.balance }
+      : undefined,
+  );
   const payment = ctx?.ledger?.payments.find((x) => x.id === entry?.payment);
   const invalid =
     !!entry?.payment &&
@@ -197,8 +269,10 @@ export function Companion({
         (x) => x.id === entry.obligation && x.amount === planned?.amount,
       ));
   const record = invalid ? undefined : entry;
-  const [week, setWeek] = useState(false),
-    [month, setMonth] = useState(false);
+
+  const week = !!p.weekly && days(p.weekly, today) < 7,
+    month = !!p.monthly && days(p.monthly, today) < 30;
+  const day = days(p.start, today) + 1;
   const reduceMotion = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const pendingQuestion = useRef<import("./CoachLink").Topic | null>(null);
@@ -238,7 +312,7 @@ export function Companion({
       a;
   const net = v?.budget?.net,
     unsafe = !v || v.attention === "check" || v.coverage !== "complete";
-  const available = unsafe || net == null ? null : Math.max(0, net);
+  const available = unsafe ? null : limit(net, p.cap);
   const amount = /^\d{1,10}(\.\d{1,2})?$/.test(raw)
     ? rupeesToPaise(raw)
     : raw === ""
@@ -251,38 +325,71 @@ export function Companion({
     over = debt != null && debt > 0;
   const short = net != null && net < 0;
   const wantsReport = wish === wishes[6] || wish === wishes[5];
-  const next = !v
-    ? "reports"
-    : unsafe
-      ? "credit"
-      : over || short || net == null
-        ? "money"
-        : wantsReport && !reviewed
-          ? "credit"
-          : planned
-            ? "track"
-            : recommended
-              ? "repay"
-              : "credit";
-  const nextTitle = !v
-    ? view === "unavailable"
-      ? "Check your saved reports"
-      : "Start with your report"
-    : unsafe
-      ? "Review missing or conflicting details"
-      : over
-        ? "Check " + money(debt) + " overdue"
-        : short
-          ? "Review your monthly shortfall"
-          : net == null
-            ? "Check your budget"
-            : wantsReport && !reviewed
-              ? "Check your credit history"
-              : planned
-                ? "Review your payment record"
-                : recommended
-                  ? "Try a " + money(recommended) + " payment"
-                  : "Check account details";
+
+  const near = v?.accounts
+    .filter(
+      (x) =>
+        x.status === "active" && x.required && x.due && days(today, x.due) <= 7,
+    )
+    .sort((a, b) => a.due!.localeCompare(b.due!))[0];
+  const loan = [3, 4].includes(p.goals[0]);
+  const custom =
+    !v || unsafe || over || short || planned
+      ? null
+      : near && !week && !demo
+        ? ["Check payment readiness", "calendar"]
+        : v.previous && !reviewed
+          ? ["Compare your reports", "history"]
+          : loan && !month
+            ? ["Review your EMI budget", "money"]
+            : p.goals[0] === 7 && !week
+              ? ["Review upcoming payments", "calendar"]
+              : null;
+  const next =
+    custom?.[1] ??
+    (!v
+      ? "reports"
+      : unsafe
+        ? "credit"
+        : over || short || net == null
+          ? "money"
+          : wantsReport && !reviewed
+            ? "credit"
+            : planned
+              ? "track"
+              : recommended
+                ? "repay"
+                : "credit");
+  const manualTitle = p.debts.some((d) => +d.late > 0)
+    ? "Verify overdue amounts with your lender"
+    : (cash(p) ?? 0) < 0
+      ? "Review essentials and request lender support"
+      : p.debts.some((d) => d.due && days(today, d.due) <= 7)
+        ? "Confirm upcoming payments"
+        : wish === wishes[5]
+          ? "Learn what a credit report includes"
+          : "Start with your report";
+  const nextTitle =
+    custom?.[0] ??
+    (!v
+      ? view === "unavailable"
+        ? "Check your saved reports"
+        : manualTitle
+      : unsafe
+        ? "Review missing or conflicting details"
+        : over
+          ? "Check " + money(debt) + " overdue"
+          : short
+            ? "Review your monthly shortfall"
+            : net == null
+              ? "Check your budget"
+              : wantsReport && !reviewed
+                ? "Check your credit history"
+                : planned
+                  ? "Review your payment record"
+                  : recommended
+                    ? "Try a " + money(recommended) + " payment"
+                    : "Check account details");
   const openDues = ctx?.ledger
     ? calendar(ctx.ledger, ctx.d.asOf)
         .filter((x) => x.state === "open" && x.remaining && x.due)
@@ -292,6 +399,21 @@ export function Companion({
         ])
     : undefined;
   const notices = [
+    ...(!v
+      ? p.debts
+          .filter((d) => d.due)
+          .map((d) => [
+            d.kind +
+              " · " +
+              (d.minimum ? "₹" + d.minimum : "Amount unknown") +
+              " due " +
+              d.due,
+            "calendar",
+          ])
+      : []),
+    ...(!muted && ready && day >= 30 && !month
+      ? [["Review your monthly progress", "journey"]]
+      : []),
     ...(over ? [["Overdue · " + money(debt), "credit"]] : []),
     ...(short ? [["Monthly shortfall · " + money(-net), "money"]] : []),
     ...(openDues ??
@@ -302,7 +424,9 @@ export function Companion({
           "calendar",
         ]) ??
       []),
-    ...(!muted && !week ? [["Review this week’s finances", "journey"]] : []),
+    ...(!muted && !week && (!ready || day >= 7)
+      ? [["Review this week’s finances", "journey"]]
+      : []),
   ];
   const cta = (title: string, id: string) => (
     <button className="cpAction" onClick={() => go(id)}>
@@ -310,7 +434,7 @@ export function Companion({
       <ArrowRight size={16} />
     </button>
   );
-  const focus = next === "repay" ? card : a;
+  const focus = next === "calendar" ? near : next === "repay" ? card : a;
   const summary = (
     <div className="cpGrid">
       <Score
@@ -329,23 +453,29 @@ export function Companion({
         </span>
         <h2>{nextTitle}</h2>
         <p>
-          {!v
-            ? "Enter the accounts from a report you have. You can review everything before saving."
-            : unsafe
-              ? "Confirm balances and dates before making a plan."
-              : short
-                ? "Your expenses, reserves and required payments exceed income by " +
-                  money(-net) +
-                  ". Review essentials and ask your lender about assistance before committing more."
-                : over
-                  ? "Compare the overdue amount with your latest statement before making plans."
-                  : net == null
-                    ? "Add income and expenses before estimating an extra payment."
-                    : wantsReport && !reviewed
-                      ? "Review account history and compare payment dates with your statements."
-                      : planned
-                        ? "Only a new report can show whether the reported balance changed."
-                        : "Preview credit usage after paying down principal. No money moves."}
+          {custom
+            ? next === "calendar"
+              ? "Check the due amount against your statement and available funds."
+              : next === "history"
+                ? "A newer report is available. Compare observed changes."
+                : "Review current obligations before considering another EMI."
+            : !v
+              ? "Enter the accounts from a report you have. You can review everything before saving."
+              : unsafe
+                ? "Confirm balances and dates before making a plan."
+                : short
+                  ? "Your expenses, reserves and required payments exceed income by " +
+                    money(-net) +
+                    ". Review essentials and ask your lender about assistance before committing more."
+                  : over
+                    ? "Compare the overdue amount with your latest statement before making plans."
+                    : net == null
+                      ? "Add income and expenses before estimating an extra payment."
+                      : wantsReport && !reviewed
+                        ? "Review account history and compare payment dates with your statements."
+                        : planned
+                          ? "Only a new report can show whether the reported balance changed."
+                          : "Preview credit usage after paying down principal. No money moves."}
         </p>
         {focus && (
           <p className="cpEvidence">
@@ -549,8 +679,10 @@ export function Companion({
         </p>
       )}
       <p>
-        Records stay in this tab until you reload or switch profiles. This does
-        not move money or verify payment.
+        {demo
+          ? "Records stay in this tab until you reload or switch profiles."
+          : "Your account saves one plan for the current report. The reference suffix stays in this tab. A new report starts a fresh tracker."}{" "}
+        No money moves. Payment remains unverified.
       </p>
       {!planned ? (
         cta("Plan a payment", "repay")
@@ -560,6 +692,17 @@ export function Companion({
             {v?.accounts.find((x) => x.id === planned.id)?.name} ·{" "}
             {money(planned.amount)} planned
           </h3>
+          {!demo && (
+            <button
+              onClick={() => {
+                plan(undefined);
+                setRecord(undefined);
+                persist({ payment: undefined });
+              }}
+            >
+              Clear this tracking entry
+            </button>
+          )}
           {!record ? (
             <form
               onSubmit={(e) => {
@@ -598,6 +741,15 @@ export function Companion({
                       return;
                     }
                 }
+                if (!demo && v)
+                  persist({
+                    payment: {
+                      report: v.reportKey,
+                      id: planned.id,
+                      amount: planned.amount,
+                      day: String(f.get("day")),
+                    },
+                  });
                 setRecord({
                   payment: paymentId,
                   obligation,
@@ -639,6 +791,18 @@ export function Companion({
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+                  if (!demo && v)
+                    persist({
+                      payment: {
+                        report: v.reportKey,
+                        id: planned.id,
+                        amount: planned.amount,
+                        day: record.day,
+                        balance: rupeesToPaise(
+                          String(new FormData(e.currentTarget).get("balance")),
+                        ),
+                      },
+                    });
                   setRecord({
                     ...record,
                     lender: false,
@@ -787,7 +951,8 @@ export function Companion({
                   ? "Affordability unknown"
                   : amount > available
                     ? "Exceeds available budget"
-                    : "Monthly extra budget " + money(available)}{" "}
+                    : "Remaining extra budget " +
+                      money(available - amount)}{" "}
                 · Principal only, excluding fees, interest and future purchases.
                 No score prediction.
               </p>
@@ -807,11 +972,18 @@ export function Companion({
           {saved && (
             <button onClick={() => input(saved)}>Restore ₹{saved}</button>
           )}
-          {result?.fits && !record ? (
+          {result?.fits &&
+          available !== null &&
+          amount <= available &&
+          !record ? (
             <button
               className="cpAction"
               onClick={() => {
                 plan({ id: card.id, amount });
+                if (!demo && v)
+                  persist({
+                    payment: { report: v.reportKey, id: card.id, amount },
+                  });
                 go("track");
               }}
             >
@@ -932,88 +1104,79 @@ export function Companion({
         </form>
       </details>
     ) : null;
+  const sketch = (
+    <>
+      <p>Self-entered estimate · separate from credit reports</p>
+      <div className="cpRow">
+        <b>Score {p.score || "unknown"}</b>
+        <span>
+          {p.bureau} {p.date}
+        </span>
+      </div>
+      {p.debts.map((d, i) => (
+        <p key={i}>
+          {d.kind} {i + 1} · Balance {d.balance ? "₹" + d.balance : "unknown"}{" "}
+          {d.kind === "Card" && +d.limit > 0 && d.balance
+            ? " · " + pct((100 * +d.balance) / +d.limit) + " used"
+            : ""}{" "}
+          · Due {d.due || "unknown"} · Overdue{" "}
+          {d.late ? "₹" + d.late : "unknown"}
+        </p>
+      ))}
+      <p>
+        Monthly remainder {money(cash(p))} · Extra budget{" "}
+        {money(limit(cash(p), p.cap))}
+      </p>
+    </>
+  );
   const setup = (
+    <FinnyOnboarding
+      draft={draft}
+      wishes={wishes}
+      today={today}
+      demo={demo}
+      view={v}
+      nextTitle={nextTitle}
+      editor={editor}
+      onChange={change}
+      onComplete={(finalProfile) => {
+        persist(finalProfile);
+        go("dashboard");
+      }}
+      onExit={() => go("dashboard")}
+    />
+  );
+  const tasks: [string, boolean, string][] = [];
+  if (
+    (!v && p.debts.some((d) => d.due)) ||
+    (v && !unsafe && v.accounts.some((x) => x.due))
+  )
+    tasks.push(["Check payment dates · 15 sec", week, "journey"]);
+  if (v) tasks.push(["Review account details · 30 sec", reviewed, "credit"]);
+  if (v?.budget || (!v && cash(p) != null))
+    tasks.push(["Review monthly budget · 1 min", month, "journey"]);
+  const done = tasks.filter((t) => t[1]).length;
+  const missions = tasks.length > 0 && (
     <article>
-      <span>Step {step + 1} of 7</span>
-      <progress max={7} value={step + 1} />
-      <h2>
-        {
-          [
-            "Understand your credit",
-            "Choose a goal",
-            "Add credit information",
-            "Review monthly finances",
-            "Set a personal target",
-            "Your priorities",
-            "Your journey is ready",
-          ][step]
-        }
-      </h2>
-      {
-        [
-          <p key="welcome">
-            Find your next action and test it against your budget.
-          </p>,
-          <label key="goal">
-            My goal
-            <select value={wish} onChange={(e) => setWish(e.target.value)}>
-              <option value="">Decide later</option>
-              {wishes.map((x) => (
-                <option key={x}>{x}</option>
-              ))}
-            </select>
-          </label>,
-          <div key="report">
-            {cta("Enter a report manually", "reports")}
-            <p>
-              Secure PDF import is unavailable. Only use fictional details in
-              the demo.
-            </p>
-            {!demo && <a href="/demo">Explore a sample</a>}
-          </div>,
-          <div key="money">
-            <p>
-              Income {money(v?.budget?.income)} · Essentials{" "}
-              {money(v?.essential)} · Required {money(v?.budget?.required)} ·
-              Reserve {money(v?.reserve)} · Extra {money(available)}
-            </p>
-            {demo ? editor : cta("Edit through report entry", "reports")}
-          </div>,
-          <div key="target">{targetForm}</div>,
-          <p key="move">
-            {nextTitle} · Extra budget {money(available)}
-          </p>,
-          <p key="ready">
-            {wish || "Review my finances"} · {nextTitle}
-          </p>,
-        ][step]
-      }
-      {step > 0 && (
-        <button onClick={() => setStep(step - 1)}>Previous step</button>
-      )}
-      <button
-        className="cpAction"
-        onClick={() => {
-          if (
-            !root.current
-              ?.querySelector<HTMLInputElement>("input:invalid")
-              ?.reportValidity() &&
-            root.current?.querySelector("input:invalid")
-          )
-            return;
-          if (step < 6) setStep(step + 1);
-          else {
-            finish(true);
-            setStep(0);
-            go("dashboard");
-          }
-        }}
-      >
-        {step === 6 ? "Go home" : "Next step"}
-      </button>
+      <div className="cpRow">
+        <h2>Today</h2>
+        <span>
+          {done} of {tasks.length} reviewed
+        </span>
+      </div>
+      <progress
+        value={done}
+        max={tasks.length}
+        aria-label="Reviews completed"
+      />
+      {tasks.map(([label, checked, id]) => (
+        <button key={label} className="cpLine" onClick={() => go(id)}>
+          {label}
+          {checked ? <CheckCircle2 /> : <ArrowRight />}
+        </button>
+      ))}
     </article>
   );
-  const today = v?.asOf;
   const actions = (
     <article>
       <h2>Today’s actions</h2>
@@ -1120,6 +1283,8 @@ export function Companion({
       <>
         {summary}
         {metrics}
+        {!v && ready && <article>{sketch}</article>}
+        {missions}
         <div className="cpSteps">
           <button onClick={() => go("calendar")}>Upcoming payments</button>
           <button onClick={() => go("history")}>Score history</button>
@@ -1155,6 +1320,12 @@ export function Companion({
         {metrics}
         <article>
           <h2>Monthly budget</h2>
+          {!v && ready && (
+            <>
+              {sketch}
+              {cta("Update my figures", "setup")}
+            </>
+          )}
           {v?.budget && v.budget.income > 0 && (
             <>
               <p>
@@ -1227,6 +1398,7 @@ export function Companion({
     ),
     alerts: (
       <article>
+        {!demo && <Advice />}
         <h2>In-app reminders</h2>
         <p>
           Based on reported amounts. Confirm outstanding dues with your lender
@@ -1259,7 +1431,18 @@ export function Companion({
         <article>
           <h2>Milestones</h2>
           {[
-            ready && "Getting started complete",
+            ready && "First Step",
+            v?.comparison?.lower && "Lower reported balance",
+            p.checks >= 2 && "Consistent Planner",
+            v?.budget && "Budget Builder",
+            v?.previous &&
+              v.score != null &&
+              v.previous.score < v.score &&
+              "Credit Milestone",
+            target &&
+              v?.score != null &&
+              v.score >= +target &&
+              "Personal target reached",
             reviewed && "Report reviewed",
             planned && "Payment budget created",
             record?.reviewed && "Synthetic report comparison complete",
@@ -1270,18 +1453,112 @@ export function Companion({
         </article>
         <article>
           <h2>Weekly and monthly reviews</h2>
+          {notices
+            .filter((n) => n[1] === "calendar")
+            .map(([name], i) => (
+              <p key={i}>{name}</p>
+            ))}
+          {v?.budget && (
+            <p>
+              Income {money(v.budget.income)} · Expenses and reserve{" "}
+              {money(v.budget.costs)} · Required {money(v.budget.required)}
+            </p>
+          )}
+          <p>
+            {done} of {tasks.length} reviews complete ·{" "}
+            {openDues?.length ??
+              v?.accounts.filter((a) => a.due && a.due >= today).length ??
+              "Unknown"}{" "}
+            upcoming obligations
+          </p>
+          {v ? (
+            <>
+              {metrics}
+              {v.comparison && (
+                <table className="cpCompare">
+                  <caption>
+                    Same bureau · {v.comparison.date} to {v.date}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Metric</th>
+                      <th>Earlier</th>
+                      <th>Latest</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Score</th>
+                      <td>{v.previous?.score ?? "—"}</td>
+                      <td>{v.score ?? "—"}</td>
+                    </tr>
+                    {v.metrics.slice(0, 3).map((m, i) => (
+                      <tr key={m.name}>
+                        <th>{m.name}</th>
+                        <td>{v.comparison?.values[i]}</td>
+                        <td>{m.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </>
+          ) : (
+            sketch
+          )}
+          {ready && (
+            <details>
+              <summary>Your first 30 days · Day {day}</summary>
+              {[
+                [1, "Personal plan", "setup"],
+                [2, "Credit factors", "credit"],
+                [3, "Budget", "money"],
+                [5, "Compare repayments", "repay"],
+                [7, "Weekly check", "journey"],
+                [10, "Payment dates", "calendar"],
+                [14, "Review actions", "improve"],
+                [21, "Reassess budget", "money"],
+                [30, "Compare reports", "history"],
+              ].map(([n, title, id]) =>
+                id === "repay" && !recommended ? null : (
+                  <button
+                    className="cpLine"
+                    key={n}
+                    onClick={() => go(String(id))}
+                  >
+                    Day {n} · {title}
+                  </button>
+                ),
+              )}
+            </details>
+          )}
           <p>
             {nextTitle} ·{" "}
             {v?.progress ?? "No earlier comparable usage observation."}
           </p>
           <p>
             Next weekly check{" "}
-            {today ? dayPlus(today, 7) : "after adding a report"}
+            {today
+              ? dayPlus(p.weekly || p.start || today, p.weekly ? 7 : 6)
+              : "after adding a report"}
           </p>
-          <button aria-pressed={week} onClick={() => setWeek(!week)}>
+          <button
+            disabled={!week && !notices.some((n) => n[1] === "calendar")}
+            aria-pressed={week}
+            onClick={() =>
+              persist({
+                weekly: week ? "" : today,
+                checks: Math.max(0, p.checks + (week ? -1 : 1)),
+              })
+            }
+          >
             {week ? "Reopen weekly review" : "I reviewed upcoming payments"}
           </button>
-          <button aria-pressed={month} onClick={() => setMonth(!month)}>
+          <button
+            disabled={!month && !(v ? v.budget : cash(p) != null)}
+            aria-pressed={month}
+            onClick={() => persist({ monthly: month ? "" : today })}
+          >
             {month ? "Reopen monthly review" : "I reviewed my monthly budget"}
           </button>
         </article>
@@ -1292,6 +1569,14 @@ export function Companion({
         <h2>Profile and preferences</h2>
         {cta("Edit onboarding", "setup")}
         {targetForm}
+        <button
+          onClick={() => {
+            if (!root.current?.querySelector("input:invalid"))
+              persist({ target });
+          }}
+        >
+          Save target
+        </button>
         <button onClick={() => theme(!dark)}>
           {dark ? "Use light theme" : "Use dark theme"}
         </button>
@@ -1363,6 +1648,7 @@ export function Companion({
           </button>
         )}
       </div>
+      {sync && <p role="status">{sync}</p>}
       {issue && <p role="alert">{issue}</p>}
       <motion.div
         className="cpStack"
@@ -1372,6 +1658,30 @@ export function Companion({
         transition={{ duration: 0.16 }}
       >
         {pages[screen]}
+        {ctx &&
+          [
+            "dashboard",
+            "credit",
+            "money",
+            "repay",
+            "improve",
+            "calendar",
+          ].includes(screen) && (
+            <CoachLink
+              label="Ask the coach about this"
+              topic={{
+                message:
+                  (
+                    {
+                      credit: "Explain my credit report",
+                      money: "Can I afford another EMI?",
+                      repay: "Compare repayment options",
+                      calendar: "Which payment should I prioritize?",
+                    } as Record<string, string>
+                  )[screen] ?? "What should I focus on this month?",
+              }}
+            />
+          )}
       </motion.div>
       {ctx && (coachUsed || screen === "coach") && (
         <div hidden={screen !== "coach"}>

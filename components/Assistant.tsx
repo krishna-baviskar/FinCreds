@@ -52,7 +52,7 @@ export function Assistant({
           : ""}
         {demo
           ? "AI is disabled in the demo."
-          : "Sends only categories, frequency and qualitative direction to OpenAI. Use synthetic examples only. AI responses may contain mistakes."}
+          : "Sends only categories, frequency and qualitative direction to Google Gemini. Use synthetic examples only. AI responses may contain mistakes."}
       </p>
       <Button disabled={demo || busy} onClick={run}>
         {busy ? "Working…" : "Explain with AI"}

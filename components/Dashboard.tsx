@@ -46,6 +46,7 @@ export default function Dashboard({
   children,
   hasReports,
   overview = null,
+  engagement,
   accountId,
   email = "",
   today,
@@ -56,6 +57,7 @@ export default function Dashboard({
   children?: React.ReactNode;
   hasReports?: boolean;
   overview?: import("./overview").Overview;
+  engagement?: import("@/lib/engagement").Profile;
   accountId?: string;
   email?: string;
   today: string;
@@ -168,6 +170,7 @@ export default function Dashboard({
 
   return (
     <GlassDashboard
+      engagement={engagement}
       overview={overview}
       base={baseScore}
       timeline={timeline}

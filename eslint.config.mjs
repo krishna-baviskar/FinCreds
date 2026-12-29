@@ -10,6 +10,7 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".agents/skills/**", // Vendored Codex tooling outside the app.
     ".next/**",
+    "FinMate/**", // Separate Flutter and Fastify project.
     "out/**",
     "build/**",
     "next-env.d.ts",

@@ -102,7 +102,7 @@ export function AICreditCoach({
             </a>
             Example · {data.scenarios.length} actions ·{" "}
             {simulate(data)[23].score} final points. Use general questions only.
-            OpenAI receives your question, recent context and abstract scenario
+            Google Gemini receives your question, recent context and abstract scenario
             categories.
           </div>
           <div

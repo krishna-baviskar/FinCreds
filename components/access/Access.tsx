@@ -120,6 +120,7 @@ function SignIn({
       setLoading(false);
       return;
     }
+    if (signup && result.redirecting) return;
     if (signup) {
       setSent(email);
       setLoading(false);
@@ -161,12 +162,17 @@ function SignIn({
       aria-labelledby="signin-title"
       className="px-[25px] pt-[30px] pb-[30px] sm:px-0 sm:pt-[89px] sm:pb-[85px] min-[60rem]:pt-[53px] min-[60rem]:pb-[83px]"
     >
-      <div className="font-bold text-[#1c4532] sm:ml-[9.7%] min-[60rem]:ml-[7.1%]">
+      <div className="font-bold text-[#1c4532]">
         <Link href="/login/welcome" className="accessBrand">
           <Brand />
         </Link>
       </div>
-      <div className="mt-[53px] sm:mt-[77px] sm:ml-[16.4%] sm:w-[75%] sm:max-w-[624px] min-[60rem]:mt-[68px] min-[60rem]:ml-[14.24%] min-[60rem]:w-[78.34%] min-[60rem]:max-w-[528px]">
+      <div>
+        <p className="accessDestination">
+          {signup
+            ? "Set up your personal dashboard"
+            : "Access your FinCreds dashboard"}
+        </p>
         <h2
           id="signin-title"
           className="text-[36px] leading-none font-bold text-[#171923] sm:text-[48px]"
@@ -177,7 +183,8 @@ function SignIn({
           <div role="status" className="mt-8 space-y-6 break-words">
             <p>
               Open the confirmation link sent to <strong>{sent}</strong> to
-              activate your account. Check your spam folder if needed.
+              activate your account and open your dashboard. Check your spam
+              folder if needed.
             </p>
             <Link className={textLink} href="/login">
               Back to sign in

@@ -1,11 +1,8 @@
 import { vi, it, expect } from "vitest";
 import { route } from "../../lib/ai/handler";
 const mock = vi.hoisted(() => vi.fn());
-vi.mock("openai", () => ({
-  default: class {
-    chat = { completions: { create: mock } };
-  },
-}));
+vi.mock("../../lib/ai/gemini", () => ({ generate: mock }));
+vi.mock("../../lib/push", () => ({ publish: vi.fn(async () => {}) }));
 vi.mock("../../lib/security/auth", () => ({
   verified: async () => ({ uid: "test" }),
 }));
@@ -52,7 +49,7 @@ it("keeps context, strips local fields, handles provider failure and rejects inv
   expect((await send("My account is 12345")).status).toBe(400);
   expect(mock).not.toHaveBeenCalled();
   mock.mockResolvedValueOnce({
-    choices: [{ message: { content: "Review the schedule." } }],
+    text: "Review the schedule.",
   });
   expect((await send("What should I do next?")).status).toBe(200);
   const body = JSON.stringify(mock.mock.calls[0][0]);
@@ -62,7 +59,7 @@ it("keeps context, strips local fields, handles provider failure and rejects inv
   mock.mockRejectedValueOnce(new Error("provider failed"));
   expect((await send("Explain the trend")).status).toBe(502);
   mock.mockResolvedValueOnce({
-    choices: [{ message: { content: "Your score will increase by 100" } }],
+    text: "Your score will increase by 100",
   });
   expect((await send("Explain the trend")).status).toBe(502);
 });

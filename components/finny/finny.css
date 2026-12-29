@@ -1,0 +1,748 @@
+.finnyWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.finnySvg {
+  display: block;
+  overflow: visible;
+}
+
+.finnyTextBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.finnySpeech {
+  position: relative;
+  max-width: 52ch;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: 0 4px 16px #2114400a;
+}
+
+.finnySpeech[data-tone="supportive"] {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+  background: color-mix(in srgb, var(--soft) 55%, var(--panel));
+}
+
+/* Full-screen distraction-free onboarding mode inside .fcGlass */
+.fcGlass[data-onboarding="true"] {
+  padding: 0;
+  gap: 0;
+}
+
+.fcGlass[data-onboarding="true"] > aside[aria-label="Workspace sidebar"],
+.fcGlass[data-onboarding="true"] .flowBar,
+.fcGlass[data-onboarding="true"] .screenHeader,
+.fcGlass[data-onboarding="true"] .guide,
+.fcGlass[data-onboarding="true"] .guideLab,
+.fcGlass[data-onboarding="true"] .flowKpis,
+.fcGlass[data-onboarding="true"] .screenPanels,
+.fcGlass[data-onboarding="true"] .flowMore,
+.fcGlass[data-onboarding="true"] .flowWork,
+.fcGlass[data-onboarding="true"] .cpDock,
+.fcGlass[data-onboarding="true"] .cpSource {
+  display: none !important;
+}
+
+.fcGlass[data-onboarding="true"] main#dashboard {
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.fcGlass[data-onboarding="true"] .flowScreens {
+  max-width: none;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+.foShell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.foTopbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px clamp(16px, 4vw, 32px);
+  background: color-mix(in srgb, var(--canvas) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.foBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.foProgressWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.foProgressTrack {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.foProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.foStepCount {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.foTopActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cp .foGhostBtn {
+  background: transparent;
+  color: var(--sub);
+  border: 1px solid var(--border);
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+  margin: 0;
+}
+
+.cp .foGhostBtn:hover {
+  background: var(--panel);
+  color: var(--ink);
+  filter: none;
+}
+
+.foStage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 32px) 120px;
+}
+
+.foScreen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.foHeroStage {
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.foBuddyRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.foHeroStage .foBuddyRow {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fcGlass .cp .foTitle {
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+
+.foSubtitle {
+  font-size: 16px;
+  color: var(--sub);
+  margin: 0;
+  max-width: 56ch;
+}
+
+.foNameInput {
+  width: 100%;
+  max-width: 440px;
+  min-height: 52px;
+  padding: 12px 16px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.foNameInput:focus {
+  border-color: var(--accent);
+}
+
+.foGoalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cp .foGoalCard {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 16px;
+  margin: 0;
+  text-align: left;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.cp .foGoalCard:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  filter: none;
+}
+
+.cp .foGoalCard[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.foGoalIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.foGoalCard[aria-pressed="true"] .foGoalIcon {
+  background: var(--accent);
+  color: #fff;
+}
+
+.fcGlass[data-theme="dark"] .foGoalCard[aria-pressed="true"] .foGoalIcon {
+  color: #17152c;
+}
+
+.foGoalCheck {
+  margin-left: auto;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.foPanel {
+  padding: clamp(20px, 2.5vw, 28px);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  display: grid;
+  gap: 16px;
+}
+
+.foScoreReadout {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.foScoreNumber {
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-size: clamp(44px, 7vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.foRangeLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.foFieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Interactive credit card preview (Screen 5) */
+.foCardPreview {
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2b1a5c 0%, #5230b0 62%, #7451d6 100%);
+  color: #ffffff;
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 14px 32px #26165329;
+}
+
+.foCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #eee9ff;
+}
+
+.foCardMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.foCardMetrics span {
+  display: block;
+  font-size: 12px;
+  color: #ddd4ff;
+}
+
+.foCardMetrics strong {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.foUsageBar {
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff2e;
+  overflow: hidden;
+}
+
+.foUsageFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #8beac3;
+}
+
+.foUsageFill[data-high="true"] {
+  background: #ffb4ab;
+}
+
+.foAccountCard {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  display: grid;
+  gap: 12px;
+}
+
+.foAccountHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.foAddButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.foHelpChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cp .foChipBtn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--sub);
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 999px;
+  margin: 0;
+}
+
+.cp .foChipBtn[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.foBudgetSummary {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+}
+
+.foBudgetLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.foBudgetLineTotal {
+  border-top: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  padding-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.foTargetTrack {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.foTargetPoint {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+  min-width: 72px;
+}
+
+.foTargetPoint span {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.foTargetPoint strong {
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.foTargetLine {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.foTargetFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.foChecklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.foChecklistItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  font-size: 14px;
+}
+
+.foChecklistItem[data-state="done"] svg {
+  color: var(--ok);
+}
+
+.foChecklistItem[data-state="attention"] svg {
+  color: var(--risk);
+}
+
+.foChecklistItem small {
+  display: block;
+  font-size: 13px;
+  color: var(--sub);
+  margin-top: 2px;
+}
+
+.foSummaryGrid {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.foSummaryTile {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.foSummaryTile span {
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.foSummaryTile strong {
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.foFirstAction {
+  width: 100%;
+  max-width: 520px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+
+.foFirstAction span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.foFirstAction strong {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.foFirstAction p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.foFooter {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  backdrop-filter: blur(10px);
+  padding: 12px clamp(16px, 4vw, 32px)
+    calc(12px + env(safe-area-inset-bottom));
+}
+
+.foFooterInner {
+  max-width: 760px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cp .foPrimaryBtn {
+  background: #6035cb;
+  color: #ffffff;
+  border: 0;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.cp .foPrimaryBtn:hover {
+  background: #4f28b0;
+  filter: none;
+}
+
+.cp .foSecondaryBtn {
+  background: var(--soft);
+  color: var(--accent);
+  border: 1px solid transparent;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 550;
+  margin: 0;
+}
+
+.foHeroCtas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  margin-top: 8px;
+}
+
+.cp .foHeroCtas .foPrimaryBtn {
+  width: 100%;
+}
+
+.cp .foSampleLink {
+  background: none;
+  color: var(--accent);
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  margin: 0;
+}
+
+.foAlert {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--risk) 35%, transparent);
+  background: color-mix(in srgb, var(--risk) 8%, var(--panel));
+  color: var(--risk);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cp .foShell input[type="range"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-height: 28px;
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.foTitle:focus {
+  outline: none;
+}
+
+.foTitle:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .foGoalGrid,
+  .foFieldRow {
+    grid-template-columns: 1fr;
+  }
+
+  .foTopbar {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+  }
+
+  .foTopActions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+
+  .foBuddyRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .foHeroStage .foBuddyRow {
+    align-items: center;
+  }
+
+  .foFooterInner {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finnyWrap *,
+  .foShell * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,4 +1,4 @@
-﻿import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { server } from "@/lib/supabase/server";
 import { appUrl } from "@/lib/env";
 export async function GET(request: Request) {
@@ -13,7 +13,7 @@ export async function GET(request: Request) {
         await server()
       ).auth.exchangeCodeForSession(code);
       if (!error)
-        path = query.get("mode") === "reset" ? "/reset?update=1" : "/dashboard";
+        path = query.get("mode") === "reset" ? "/reset?update=1" : "/download";
     }
   } catch {}
   return NextResponse.redirect(new URL(path, appUrl.data), 303);

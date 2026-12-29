@@ -4,6 +4,8 @@
 
 India-focused educational simulator with a 24-month timeline, scheduled scenarios, saved history and optional AI explanations. Supabase handles sign-in, signup, email confirmation and password recovery. The legacy 300–850 teaching scale is hypothetical. FinCreds has no affiliation or integration with Sure Financial, CIBIL or another financial institution.
 
+See [Gemini and Web Push setup](docs/GEMINI_PUSH.md) for hosted AI, the notification migration and device permissions.
+
 ## Get started
 
 Use Node 24 LTS or compatible newer Node with npm. Verification used Node 26.15.1. Run `npm ci` for a locked install or `npm install` to update dependencies. Copy .env.example to .env.local if no local configuration exists. Run `npm run dev` and open http://localhost:3000/login. Restart after environment changes. Rebuild for production.
@@ -14,7 +16,7 @@ Use Node 24 LTS or compatible newer Node with npm. Verification used Node 26.15.
 | NEXT_PUBLIC_SUPABASE_URL | Project URL |
 | NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Public key. NEXT_PUBLIC_SUPABASE_ANON_KEY is the fallback |
 | NEXT_PUBLIC_DEMO | Set true for /demo without credentials or AI. Demo saves expire on refresh |
-| OPENAI_API_KEY | Optional server key for AI |
+| GEMINI_API_KEY | Optional server key for AI |
 | AI_REQUESTS_PER_MINUTE | Per user, 1–30, default 5 |
 | SUPABASE_SERVICE_ROLE_KEY | Optional server maintenance only. Omit from app deployment |
 
@@ -33,7 +35,7 @@ Use synthetic examples only. Never enter real account identifiers, credentials o
 - `npm run e2e` runs Playwright on port 3147 with external credentials disabled. Stop other dev servers first. It uses installed Windows Chrome or Chromium from `npx playwright install chromium`.
 - `npm run build` then `npm start` serves production. Run typecheck separately from build because Next regenerates route types.
 
-Next.js App Router, React, strict TypeScript, Tailwind 4, Radix, Motion and Recharts provide the UI. Supabase SSR, PostgreSQL, Zod, Decimal.js, date-fns and the optional OpenAI SDK support the application. See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [baseline](docs/PHASE_01_AUDIT.md) and [roadmap](docs/ROADMAP.md).
+Next.js App Router, React, strict TypeScript, Tailwind 4, Radix, Motion and Recharts provide the UI. Supabase SSR, PostgreSQL, Zod, Decimal.js, date-fns and the optional Google Gemini SDK support the application. See [architecture](docs/ARCHITECTURE.md), [security](docs/SECURITY.md), [baseline](docs/PHASE_01_AUDIT.md) and [roadmap](docs/ROADMAP.md).
 
 ## Recovery branch
 

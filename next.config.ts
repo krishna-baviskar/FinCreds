@@ -1,6 +1,10 @@
-﻿import type { NextConfig } from "next";
+import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingExcludes: {
+    "/*": ["./.fincreds-local/**/*"],
+    "next-server": ["./.fincreds-local/**/*"],
+  },
   async headers() {
     return [
       {

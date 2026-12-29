@@ -178,7 +178,7 @@ export async function coach(
       const res = await routeProvider(
         payload,
         signal,
-        ["openai", "mock"],
+        ["gemini", "mock"],
         opt.providers ?? [],
         Math.min(remaining(), limits.timeout),
         Math.min(3, limits.models),

@@ -219,6 +219,7 @@ export function GlassDashboard({
   base,
   timeline,
   demo,
+  engagement,
   accountId,
   email,
   count,
@@ -231,6 +232,7 @@ export function GlassDashboard({
   base: number;
   timeline: ReturnType<typeof simulate>;
   demo: boolean;
+  engagement?: import("@/lib/engagement").Profile;
   accountId?: string;
   email: string;
   count: number;
@@ -254,7 +256,8 @@ export function GlassDashboard({
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const [preview, setPreview] = useState(false);
   const [compactArmed, setCompactArmed] = useState(true);
-  const [screen, setScreen] = useState("dashboard");
+  const first = !demo && !overview && !engagement?.start;
+  const [screen, setScreen] = useState(first ? "setup" : "dashboard");
   const [dark, setDark] = useState(false);
   function theme(value: boolean) {
     setDark(value);
@@ -447,14 +450,14 @@ export function GlassDashboard({
       if (hasReports) standard.push("repayment", "financial-workspace");
       setScreen(standard.includes(key) ? key : "dashboard");
     }
-    restore();
+    if (!first || location.hash) restore();
     window.addEventListener("popstate", restore);
     window.addEventListener("hashchange", restore);
     return () => {
       window.removeEventListener("popstate", restore);
       window.removeEventListener("hashchange", restore);
     };
-  }, [demo, hasReports]);
+  }, [demo, hasReports, first]);
   useEffect(() => {
     const node = document.getElementById(screen);
     if (screen === "profiles")
@@ -618,6 +621,7 @@ export function GlassDashboard({
   return (
     <div
       data-theme={dark ? "dark" : "light"}
+      data-onboarding={screen === "setup" ? "true" : undefined}
       className="fcGlass group/app relative flex h-dvh min-h-0 w-full gap-[1rem] overflow-hidden bg-[#e4effa] p-[.75rem] font-flow text-base text-black group-data-[theme=dark]/app:text-white [&[data-theme=dark]]:bg-slate-950 [&[data-theme=dark]]:text-slate-100"
     >
       <div
@@ -904,6 +908,8 @@ export function GlassDashboard({
           </header>
           {warning && <p role="status">{warning}</p>}
           <Companion
+            initial={engagement}
+            owner={accountId}
             edit={edit}
             onBudget={setEdit}
             key={demo ? selected : accountId}

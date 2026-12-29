@@ -1,4 +1,5 @@
-﻿import { it, expect, vi } from "vitest";
+vi.mock("../../lib/push", () => ({ publish: vi.fn() }));
+import { it, expect, vi } from "vitest";
 import { route } from "../../lib/ai/handler";
 const state = vi.hoisted(() => ({ user: false, expired: false }));
 vi.mock("../../lib/env", () => ({

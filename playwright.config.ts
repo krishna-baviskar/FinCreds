@@ -17,7 +17,7 @@ export default defineConfig({
     timeout: 120000,
     env: {
       NEXT_PUBLIC_DEMO: "true",
-      OPENAI_API_KEY: "",
+      GEMINI_API_KEY: "",
       NEXT_PUBLIC_APP_URL: baseURL,
       NEXT_PUBLIC_SUPABASE_URL: "",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "",
