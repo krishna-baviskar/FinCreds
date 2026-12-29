@@ -120,8 +120,62 @@
   background: #31435a;
 }
 .fcBeta,
+.fcReleases,
 .fcGet [role="status"]:not(:empty) {
   margin-block: 16px;
+}
+.fcReleases {
+  display: grid;
+  gap: 14px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow:
+    0 0 0 3px #ffffff60,
+    0 12px 35px #12304815;
+}
+.fcReleaseHead,
+.fcReleaseRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.fcReleaseRow {
+  padding-top: 12px;
+  border-top: 1px solid #e6edf5;
+}
+.fcReleaseRow p {
+  margin-top: 4px;
+  color: #536071;
+  font-size: 14px;
+  max-width: 54ch;
+}
+.fcReleaseMetaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #2854ce;
+}
+.fcReleaseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 44px;
+  background: #202020;
+  color: white;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 10px 18px;
+  border-radius: 32px;
+}
+.fcReleaseBtn:hover {
+  background: #31435a;
 }
 .fcGet [role="status"]:not(:empty) {
   padding: 14px 20px;

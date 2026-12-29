@@ -3,9 +3,17 @@ import { headers } from "next/headers";
 import { verified } from "@/lib/security/auth";
 import { profileSchema } from "@/lib/engagement";
 import { indianCalendarDate } from "@/lib/domain/rates";
-import { listing, platform } from "@/lib/download";
-import { localBuild } from "./local-build";
+import { listing, platform, releaseUrl } from "@/lib/download";
+import {
+  localBuild,
+  localRelease,
+  PUBLIC_ANDROID_APK_URL,
+  PUBLIC_ANDROID_RELEASE_META,
+  PUBLIC_RELEASE_PAGE_URL,
+  RELEASE_VERSION,
+} from "./local-build";
 import Download from "./Download";
+
 export default async function Page() {
   const session = await verified(true);
   if (!session) redirect("/login");
@@ -15,9 +23,20 @@ export default async function Page() {
     .eq("owner_id", session.uid)
     .maybeSingle();
   const saved = profileSchema.safeParse(data?.profile);
+  const [localSize, diskRelease] = await Promise.all([
+    localBuild((await headers()).get("host")),
+    localRelease(),
+  ]);
+  const externalAndroid = releaseUrl(process.env.FINCREDS_ANDROID_RELEASE_URL);
+  const androidReleaseUrl = externalAndroid ?? PUBLIC_ANDROID_APK_URL;
+  const release = diskRelease ?? PUBLIC_ANDROID_RELEASE_META;
   return (
     <Download
-      localSize={await localBuild((await headers()).get("host"))}
+      localSize={localSize}
+      release={release}
+      releaseVersion={RELEASE_VERSION}
+      androidReleaseUrl={androidReleaseUrl}
+      githubReleaseUrl={PUBLIC_RELEASE_PAGE_URL}
       owner={session.uid}
       profile={saved.success ? saved.data : null}
       readonlyProfile={!!error || (!!data && !saved.success)}

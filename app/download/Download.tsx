@@ -2,8 +2,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { ArrowUpRight, Smartphone, LogOut, Check } from "lucide-react";
+import {
+  ArrowUpRight,
+  Download as DownloadIcon,
+  Smartphone,
+  LogOut,
+  Check,
+} from "lucide-react";
 import { motion } from "motion/react";
+import type { ReleaseAsset } from "./local-build";
 import { useFinnyReducedMotion } from "@/components/finny/useFinnyReducedMotion";
 import { FinnyMascot } from "@/components/finny/FinnyMascot";
 import { FinnyOnboarding } from "@/components/finny/FinnyOnboarding";
@@ -26,6 +33,10 @@ const wishes = [
 ];
 type Props = {
   localSize: number | null;
+  release: ReleaseAsset | null;
+  releaseVersion: string;
+  androidReleaseUrl: string | null;
+  githubReleaseUrl: string;
   owner: string;
   profile: Profile | null;
   readonlyProfile: boolean;
@@ -37,6 +48,10 @@ type Props = {
 export default function Download({
   owner,
   localSize,
+  release,
+  releaseVersion,
+  androidReleaseUrl,
+  githubReleaseUrl,
   profile,
   readonlyProfile,
   today,
@@ -136,6 +151,50 @@ export default function Download({
               )}
             </article>
           ))}
+        </div>
+        <div className="fcReleases" aria-label="Direct releases">
+          <div className="fcReleaseHead">
+            <h3>Releases · v{releaseVersion}</h3>
+            <a
+              href={githubReleaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fcReleaseMetaLink"
+            >
+              GitHub release <ArrowUpRight size={15} />
+            </a>
+          </div>
+          <div className="fcReleaseRow">
+            <div>
+              <strong>Android APK (arm64-v8a / armeabi-v7a / x86_64)</strong>
+              <p>
+                {release
+                  ? `v${release.version} · ${(release.size / 1048576).toFixed(1)} MB · SHA-256 ${release.sha256.slice(0, 12)}… · Preview-signed build for direct install.`
+                  : androidReleaseUrl
+                    ? `v${releaseVersion} preview build available via release download.`
+                    : "Release APK build is not yet available on this server."}
+              </p>
+            </div>
+            {androidReleaseUrl && (
+              <a
+                download={release ? release.filename : undefined}
+                href={androidReleaseUrl}
+                className="fcReleaseBtn"
+              >
+                <DownloadIcon size={16} />
+                Download APK
+              </a>
+            )}
+          </div>
+          <div className="fcReleaseRow">
+            <div>
+              <strong>iOS (.ipa / TestFlight)</strong>
+              <p>
+                Pending macOS / Xcode build — iOS apps cannot be compiled on
+                Windows and require Apple Developer signing.
+              </p>
+            </div>
+          </div>
         </div>
         {localSize && (
           <div className="fcBeta">

@@ -30,3 +30,13 @@ export function platform(ua: string) {
       ? "ios"
       : null;
 }
+export function releaseUrl(value: string | undefined) {
+  if (!value) return null;
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username || u.password) return null;
+    return u.toString();
+  } catch {
+    return null;
+  }
+}

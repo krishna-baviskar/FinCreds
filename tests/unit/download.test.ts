@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { platform, listing } from "../../lib/download";
+import { platform, listing, releaseUrl } from "../../lib/download";
 describe("store destinations", () => {
   it("keeps desktop neutral and prioritises mobile devices", () => {
     expect(platform("Android")).toBe("android");
@@ -23,5 +23,14 @@ describe("store destinations", () => {
       "https://apps.apple.com/",
     ])
       expect(listing(v, "ios")).toBeNull();
+  });
+  it("allows only https release URLs without credentials", () => {
+    expect(
+      releaseUrl("https://github.com/krishna-baviskar/FineCreds/releases/tag/v1.0.0"),
+    ).toBe("https://github.com/krishna-baviskar/FineCreds/releases/tag/v1.0.0");
+    expect(releaseUrl("http://example.com/app.apk")).toBeNull();
+    expect(releaseUrl("https://user:pass@example.com/app.apk")).toBeNull();
+    expect(releaseUrl("javascript:alert(1)")).toBeNull();
+    expect(releaseUrl(undefined)).toBeNull();
   });
 });
