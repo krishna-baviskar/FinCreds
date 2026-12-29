@@ -465,3 +465,413 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Keep the current question and navigation together in the document flow. */
+.finnySky .foShell:not([data-step="1"]) {
+  --question-gap: clamp(8px, 1.5svh, 16px);
+  .foStage {
+    padding-block: var(--question-gap);
+  }
+  .foScreen {
+    padding: clamp(14px, 2.5svh, 28px);
+    gap: var(--question-gap);
+    overflow-wrap: anywhere;
+  }
+  .foFooter {
+    position: static;
+    padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    background: transparent;
+    border: 0;
+  }
+  .foFooterInner {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .foFooterInner .foPrimaryBtn {
+    margin-left: auto;
+  }
+  .foFooterInner button {
+    padding: 8px 14px;
+    min-height: 44px;
+  }
+  .foTitle {
+    font-size: clamp(22px, 3.6svh, 34px);
+    line-height: 1.12;
+  }
+  .foBuddyRow {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .finnyWrap {
+    max-width: clamp(48px, 10svh, 100px);
+    max-height: clamp(48px, 10svh, 100px);
+    flex: none;
+  }
+  .finnySvg {
+    width: 100%;
+    height: 100%;
+  }
+  .finnySpeech {
+    font-size: 15px;
+    padding: 10px 14px;
+    line-height: 1.35;
+  }
+  .foPanel,
+  .foAccountCard {
+    padding: 0;
+    border: 0;
+    gap: var(--question-gap);
+    min-width: 0;
+  }
+  .foFieldRow,
+  .foGoalGrid,
+  .foSummaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--question-gap);
+  }
+  .foGoalCard {
+    min-height: 52px;
+    padding: 8px 12px;
+  }
+  .foChecklistItem,
+  .foSummaryTile,
+  .foFirstAction,
+  .foBudgetSummary {
+    padding: 10px 14px;
+  }
+  .foScoreReadout {
+    padding: 0;
+  }
+  .foScoreNumber {
+    font-size: 36px;
+  }
+  .foCardPreview {
+    gap: 6px;
+    padding: 14px 18px;
+  }
+  .foAddButtons,
+  .foHelpChips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .foAddButtons button,
+  .foChipBtn {
+    padding: 4px;
+    white-space: normal;
+  }
+  .foAccountHeader button {
+    min-height: 36px;
+    padding: 4px 12px;
+  }
+  label {
+    min-width: 0;
+    line-height: 1.25;
+  }
+  input:not([type="range"]),
+  select {
+    min-height: 42px;
+    padding: 7px 9px;
+  }
+}
+@media (max-width: 640px), (max-height: 650px) {
+  .finnySky .foShell:not([data-step="1"]) {
+    --question-gap: 7px;
+    .foTopbar {
+      gap: 4px;
+      padding: 5px 8px;
+    }
+    .foTopActions .foGhostBtn {
+      min-height: 36px;
+      padding: 4px 8px;
+      font-size: 13px;
+    }
+    .foScreen {
+      padding: 12px;
+      border-radius: 18px;
+    }
+    .foTitle {
+      font-size: 21px;
+    }
+    .foBuddyRow {
+      gap: 6px;
+    }
+    .finnyWrap {
+      max-width: 44px;
+      max-height: 44px;
+    }
+    .finnySpeech {
+      font-size: 13px;
+      padding: 7px 9px;
+    }
+    .foGoalCard {
+      padding: 6px;
+      gap: 4px;
+      font-size: 13px;
+      line-height: 1.22;
+      min-height: 46px;
+    }
+    .foGoalIcon,
+    .foChipBtn svg,
+    .foAddButtons svg {
+      display: none;
+    }
+    .foGoalCheck {
+      flex: none;
+    }
+    .foFieldRow label,
+    label {
+      font-size: 13px;
+    }
+    .foChecklist {
+      gap: 4px;
+    }
+    .foChecklistItem {
+      gap: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    .foChecklistItem small {
+      font-size: 12px;
+      line-height: 1.25;
+    }
+    .foSummaryTile,
+    .foBudgetSummary,
+    .foFirstAction {
+      padding: 8px;
+    }
+    .foSummaryTile strong,
+    .foCardMetrics strong,
+    .foFirstAction strong {
+      font-size: 16px;
+    }
+    .foCardPreview {
+      gap: 4px;
+      padding: 10px 12px;
+    }
+    .foFooterInner button {
+      font-size: 14px;
+      padding: 6px 10px;
+    }
+    .foChipBtn,
+    .foAddButtons button {
+      font-size: 13px;
+      line-height: 1.15;
+      min-height: 38px;
+    }
+    .foSubtitle {
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    .foScoreNumber {
+      font-size: 26px;
+    }
+    .foFieldRow {
+      align-items: end;
+    }
+    input:not([type="range"]),
+    select {
+      min-height: 40px;
+      padding: 6px;
+    }
+  }
+}
+
+@media (max-height: 620px) {
+  .finnySky:has(.foShell:not([data-step="1"])) {
+    padding-top: 8px;
+  }
+  .finnySky .foShell:not([data-step="1"]) {
+    min-height: calc(100svh - 8px);
+    --question-gap: 5px;
+    .foTopbar {
+      grid-template-columns: 1fr auto;
+      gap: 4px;
+      padding: 4px 6px;
+    }
+    .foTopActions {
+      grid-column: 2;
+      grid-row: 1;
+      flex-wrap: nowrap;
+      gap: 2px;
+    }
+    .foTopActions .foGhostBtn {
+      font-size: 12px;
+      padding: 4px;
+      min-height: 34px;
+    }
+    .foProgressWrap {
+      grid-row: 2;
+      grid-column: 1/-1;
+      max-width: none;
+    }
+    .foStepCount {
+      font-size: 12px;
+      line-height: 14px;
+    }
+    .foBrand {
+      font-size: 16px;
+      gap: 4px;
+    }
+    .foBrand img {
+      width: 22px;
+      height: 22px;
+    }
+    .foScreen {
+      padding: 9px;
+    }
+    .foTitle {
+      font-size: 19px;
+    }
+    .foGoalCard {
+      min-height: 40px;
+      padding: 4px;
+    }
+    .foFooter {
+      padding-block: 5px;
+    }
+    .foFooterInner button {
+      min-height: 40px;
+    }
+    .foRangeLabels,
+    .foScoreReadout {
+      display: none;
+    }
+    .foChecklistItem {
+      padding: 4px;
+    }
+    .foBudgetLine {
+      font-size: 13px;
+    }
+    .foChipBtn,
+    .foAddButtons button {
+      min-height: 34px;
+    }
+  }
+}
+@media (max-width: 379px) and (max-height: 620px) {
+  .finnySky .foBrand span {
+    display: none;
+  }
+}
+@media (min-width: 600px) and (max-height: 500px) {
+  .finnySky .foShell:not([data-step="1"]) {
+    .foTopbar {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 10px;
+    }
+    .foTopActions {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .foProgressWrap {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .foScreen {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+      column-gap: 16px;
+      align-items: center;
+    }
+    .foScreen > * {
+      grid-column: 2;
+      min-width: 0;
+    }
+    .foScreen > :is(.foBuddyRow, .foTitle, .finnyWrap, .foSubtitle) {
+      grid-column: 1;
+      justify-self: center;
+      text-align: center;
+    }
+    .foScreen > :is(.foBuddyRow, .finnyWrap) {
+      grid-row: 1;
+      align-self: end;
+    }
+    .foScreen > .foTitle {
+      grid-row: 2;
+      align-self: start;
+    }
+    .foScreen > .foSubtitle {
+      grid-row: 3;
+    }
+    .foScreen
+      > :is(
+        .foPanel,
+        .foGoalGrid,
+        .foChecklist,
+        .foCardPreview,
+        .foSummaryGrid,
+        label
+      ) {
+      grid-row: 1;
+    }
+    .foScreen > .foCardPreview ~ label {
+      grid-row: 3;
+    }
+    .foScreen > :is(.foGoalGrid, .foCardPreview) ~ .foPanel {
+      grid-row: auto;
+    }
+    .foScreen > .foBuddyRow {
+      flex-direction: column;
+    }
+
+    .foScreen:not(:has(.foGoalGrid, .foCardPreview))
+      > :is(.foPanel, .foChecklist, label) {
+      grid-row: 1/4;
+    }
+    .foFieldRow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .foAccountCard .foFieldRow label {
+      font-size: 12px;
+    }
+    .foChecklistItem {
+      font-size: 12px;
+    }
+    .foChecklistItem small {
+      margin: 0;
+    }
+    .foCardPreview {
+      padding: 4px 10px;
+      gap: 1px;
+    }
+    .foScreen:has(.foCardPreview) {
+      row-gap: 3px;
+      padding-block: 6px;
+    }
+    .foScreen:has(.foCardPreview) .foCardMetrics span {
+      display: block;
+      line-height: 1;
+    }
+    .foScreen:has(.foCardPreview) .foCardTop {
+      line-height: 1.2;
+    }
+    .foScreen:has(.foCardPreview) .foBuddyRow {
+      flex-direction: row;
+    }
+    .foScreen:has(.foGoalGrid) .foBuddyRow {
+      flex-direction: row;
+    }
+    .foScreen:has(.foGoalGrid) {
+      padding-block: 5px;
+    }
+
+    .foCardMetrics strong {
+      font-size: 14px;
+    }
+    .foFooter {
+      padding-block: 3px;
+    }
+  }
+  .finnySky .foShell[data-step="5"]:has(.foCardPreview) .foScreen {
+    grid-template-rows: auto auto auto auto;
+  }
+  .finnySky .foShell[data-step="5"] .foScreen:has(.foCardPreview) .foBuddyRow {
+    grid-row: 1/3;
+  }
+  .finnySky .foShell[data-step="5"] .foScreen:has(.foCardPreview) .foTitle {
+    grid-row: 3/5;
+  }
+}

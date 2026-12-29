@@ -43,16 +43,16 @@ const GOAL_ICONS = [
 
 const HELP_TIPS: Record<string, { label: string; text: string }> = {
   usage: {
-    label: "What is credit used?",
-    text: "Credit used compares your card balance with its total credit limit. Divide the balance by the limit and multiply by 100 to get the percentage used.",
+    label: "Credit used",
+    text: "Credit used is your balance divided by your limit, shown as a percentage.",
   },
   overdue: {
-    label: "What is overdue?",
-    text: "Overdue is an amount that is already past its due date. Checking it against your latest statement helps confirm whether it is still unpaid.",
+    label: "Overdue",
+    text: "Overdue means a payment is past its due date. Check your latest statement.",
   },
   minimum: {
-    label: "What is minimum due?",
-    text: "The minimum due or EMI is the required amount to keep an account current. Paying only the minimum on a card still accrues interest on the remaining balance.",
+    label: "Minimum due",
+    text: "The minimum is the least due. Interest may still apply to the rest of the card balance.",
   },
 };
 
@@ -89,6 +89,8 @@ export function FinnyOnboarding({
   onExit,
 }: FinnyOnboardingProps) {
   const [step, setStep] = useState(0);
+  const [editing, setEditing] = useState<number | null>(null);
+  const [budgetReview, setBudgetReview] = useState(false);
   const [helpTopic, setHelpTopic] = useState<string | null>(null);
   const [goalReacting, setGoalReacting] = useState(false);
   const [error, setError] = useState("");
@@ -114,20 +116,24 @@ export function FinnyOnboarding({
     };
   }, []);
 
-  const prevStepRef = useRef(step);
+  const screenKey = [step, editing, budgetReview].join("-");
+  const prevStepRef = useRef(screenKey);
   useEffect(() => {
     window.scrollTo({ top: 0 });
-    if (prevStepRef.current === step) return;
-    prevStepRef.current = step;
+    if (prevStepRef.current === screenKey) return;
+    prevStepRef.current = screenKey;
     const frame = requestAnimationFrame(() => {
       headingRef.current?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
-  }, [step]);
+  }, [screenKey]);
 
   function goToStep(nextStep: number) {
     setError("");
     setStep(nextStep);
+    setEditing(null);
+    setHelpTopic(null);
+    setBudgetReview(nextStep === 5 && step === 6);
   }
 
   function patchCompanion(part: Partial<NonNullable<Profile["companion"]>>) {
@@ -317,13 +323,20 @@ export function FinnyOnboarding({
       );
       const enteredRequired = parseRupeesOrNull(draft.required) ?? 0;
       if (debtMinimums > enteredRequired) {
-        setError(
-          "Required payments must include the minimums entered in your accounts.",
-        );
+        setError("Include all account minimums in required payments.");
         return;
       }
     }
 
+    setError("");
+    if (step === 4 && editing !== null) {
+      setEditing(null);
+      return;
+    }
+    if (step === 5 && !budgetReview) {
+      setBudgetReview(true);
+      return;
+    }
     if (step < TOTAL_ONBOARDING_STEPS - 1) {
       goToStep(step + 1);
     } else {
@@ -337,6 +350,8 @@ export function FinnyOnboarding({
 
   function addDebt(kind: "Card" | "Loan" | "Other") {
     if (draft.debts.length >= 20) return;
+    setEditing(draft.debts.length);
+    setHelpTopic(null);
     onChange({
       debts: [...draft.debts, { ...emptyDebt, kind }],
     });
@@ -344,17 +359,19 @@ export function FinnyOnboarding({
 
   const progressPct = ((step + 1) / TOTAL_ONBOARDING_STEPS) * 100;
   const primaryLabel =
-    step === TOTAL_ONBOARDING_STEPS - 1
-      ? readOnly
-        ? "Continue to download"
-        : "Save and continue to download"
-      : step === 0
-        ? "Let's get started"
-        : step === 6
-          ? "Set my goal"
-          : step === 7
-            ? "See my personal plan"
-            : "Continue";
+    editing !== null
+      ? "Done"
+      : step === TOTAL_ONBOARDING_STEPS - 1
+        ? readOnly
+          ? "Download"
+          : "Save & download"
+        : step === 0
+          ? "Let's get started"
+          : step === 6
+            ? "Set my goal"
+            : step === 7
+              ? "View my plan"
+              : "Continue";
 
   const activeGoalLine =
     draft.goals.length > 0
@@ -436,7 +453,7 @@ export function FinnyOnboarding({
 
       <div ref={stageRef} className="foStage">
         <motion.div
-          key={step}
+          key={screenKey}
           className={`foScreen ${step === 0 || step === 8 ? "foHeroStage" : ""}`}
           initial={reduceAnimations ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -557,7 +574,7 @@ export function FinnyOnboarding({
               </div>
               <h1 ref={headingRef} tabIndex={-1} className="foTitle">
                 {userName
-                  ? `Nice to meet you, ${userName}. What would you like to achieve?`
+                  ? `What is your goal, ${userName}?`
                   : "What would you like to achieve?"}
               </h1>
               <div
@@ -595,7 +612,7 @@ export function FinnyOnboarding({
               {draft.goals.length > 1 && (
                 <div className="foPanel">
                   <label>
-                    Primary goal (leads your plan)
+                    Primary goal
                     <select
                       value={draft.goals[0]}
                       onChange={(e) => {
@@ -761,193 +778,224 @@ export function FinnyOnboarding({
                 <div className="finnySpeech" aria-live="polite">
                   {helpTopic
                     ? HELP_TIPS[helpTopic].text
-                    : "Add statement balances only — leave any unknown field blank. Tap a term below if you want me to explain it."}
+                    : "Use your statement. Leave unknown amounts blank."}
                 </div>
               </div>
               <h1 ref={headingRef} tabIndex={-1} className="foTitle">
-                Let&apos;s understand what you&apos;re currently paying
+                {editing === null
+                  ? "Your cards and loans"
+                  : "Account " + (editing + 1) + " of " + draft.debts.length}
               </h1>
 
-              {/* Live credit card illustration */}
-              <div className="foCardPreview" aria-label="Credit card preview">
-                <div className="foCardTop">
-                  <span>FinCreds · {previewCard?.label ?? "Credit card"}</span>
-                  <span>{previewCard?.source ?? "No card yet"}</span>
-                </div>
-                <div className="foCardMetrics">
-                  <div>
-                    <span>Outstanding</span>
-                    <strong>
-                      {previewCard?.balance != null
-                        ? formatRupees(previewCard.balance)
-                        : "—"}
-                    </strong>
-                  </div>
-                  <div>
-                    <span>Credit limit</span>
-                    <strong>
-                      {previewCard?.limit != null
-                        ? formatRupees(previewCard.limit)
-                        : "—"}
-                    </strong>
-                  </div>
-                </div>
-                <div>
-                  <div className="foCardTop" style={{ marginBottom: 6 }}>
-                    <span>Credit used</span>
-                    <span>
-                      {previewCard?.usage != null
-                        ? `${previewCard.usage}%`
-                        : "—"}
-                    </span>
-                  </div>
-                  <div className="foUsageBar">
-                    <motion.div
-                      className="foUsageFill"
-                      data-high={
-                        previewCard?.usage != null && previewCard.usage > 30
-                      }
-                      initial={false}
-                      animate={{
-                        width: `${Math.min(100, Math.max(0, previewCard?.usage ?? 0))}%`,
-                      }}
-                      transition={{
-                        duration: reduceAnimations ? 0 : 0.25,
-                        ease: "easeOut",
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div
-                className="foHelpChips"
-                role="group"
-                aria-label="Explain terms"
-              >
-                {Object.entries(HELP_TIPS).map(([key, item]) => (
-                  <button
-                    type="button"
-                    key={key}
-                    className="foChipBtn"
-                    aria-pressed={helpTopic === key}
-                    onClick={() => setHelpTopic(helpTopic === key ? null : key)}
+              {editing === null && (
+                <>
+                  <div
+                    className="foCardPreview"
+                    aria-label="Credit card preview"
                   >
-                    <Info size={14} aria-hidden="true" />
-                    {item.label}
-                  </button>
-                ))}
-              </div>
+                    <div className="foCardTop">
+                      <span>
+                        FinCreds · {previewCard?.label ?? "Credit card"}
+                      </span>
+                      <span>{previewCard?.source ?? "No card yet"}</span>
+                    </div>
+                    <div className="foCardMetrics">
+                      <div>
+                        <span>Outstanding</span>
+                        <strong>
+                          {previewCard?.balance != null
+                            ? formatRupees(previewCard.balance)
+                            : "—"}
+                        </strong>
+                      </div>
+                      <div>
+                        <span>Credit limit</span>
+                        <strong>
+                          {previewCard?.limit != null
+                            ? formatRupees(previewCard.limit)
+                            : "—"}
+                        </strong>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="foCardTop" style={{ marginBottom: 6 }}>
+                        <span>Credit used</span>
+                        <span>
+                          {previewCard?.usage != null
+                            ? `${previewCard.usage}%`
+                            : "—"}
+                        </span>
+                      </div>
+                      <div className="foUsageBar">
+                        <motion.div
+                          className="foUsageFill"
+                          data-high={
+                            previewCard?.usage != null && previewCard.usage > 30
+                          }
+                          initial={false}
+                          animate={{
+                            width: `${Math.min(100, Math.max(0, previewCard?.usage ?? 0))}%`,
+                          }}
+                          transition={{
+                            duration: reduceAnimations ? 0 : 0.25,
+                            ease: "easeOut",
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
 
-              {
-                <div className="foPanel">
-                  {draft.debts.map((debt, i) => {
-                    const patchDebt = (key: string, value: string) => {
-                      onChange({
-                        debts: draft.debts.map((row, j) =>
-                          j === i ? { ...row, [key]: value } : row,
-                        ),
-                      });
-                    };
-                    return (
-                      <fieldset key={i} className="foAccountCard">
-                        <legend className="sr-only">Account {i + 1}</legend>
-                        <div className="foAccountHeader">
-                          <strong>
-                            {debt.kind} {i + 1}
-                          </strong>
-                          <button
-                            type="button"
-                            className="foGhostBtn"
-                            onClick={() =>
-                              onChange({
-                                debts: draft.debts.filter((_, j) => j !== i),
-                              })
-                            }
+                  <div
+                    className="foHelpChips"
+                    role="group"
+                    aria-label="Explain terms"
+                  >
+                    {Object.entries(HELP_TIPS).map(([key, item]) => (
+                      <button
+                        type="button"
+                        key={key}
+                        className="foChipBtn"
+                        aria-pressed={helpTopic === key}
+                        onClick={() =>
+                          setHelpTopic(helpTopic === key ? null : key)
+                        }
+                      >
+                        <Info size={14} aria-hidden="true" />
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {draft.debts.length > 0 && (
+                    <label>
+                      Review an account
+                      <select
+                        value=""
+                        onChange={(e) => {
+                          if (e.target.value !== "") {
+                            setEditing(Number(e.target.value));
+                            setHelpTopic(null);
+                          }
+                        }}
+                      >
+                        <option value="">Choose an account</option>
+                        {draft.debts.map((d, i) => (
+                          <option key={i} value={i}>
+                            {d.kind} {i + 1} {d.due}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                </>
+              )}
+              <div className="foPanel">
+                {draft.debts.map((debt, i) => {
+                  if (i !== editing) return null;
+                  const patchDebt = (key: string, value: string) => {
+                    onChange({
+                      debts: draft.debts.map((row, j) =>
+                        j === i ? { ...row, [key]: value } : row,
+                      ),
+                    });
+                  };
+                  return (
+                    <fieldset key={i} className="foAccountCard">
+                      <legend className="sr-only">Account {i + 1}</legend>
+                      <div className="foAccountHeader">
+                        <strong>
+                          {debt.kind} {i + 1}
+                        </strong>
+                        <button
+                          type="button"
+                          className="foGhostBtn"
+                          onClick={() => {
+                            setEditing(null);
+                            onChange({
+                              debts: draft.debts.filter((_, j) => j !== i),
+                            });
+                          }}
+                        >
+                          Remove
+                        </button>
+                      </div>
+                      <div className="foFieldRow">
+                        <label>
+                          Type
+                          <select
+                            value={debt.kind}
+                            onChange={(e) => patchDebt("kind", e.target.value)}
                           >
-                            Remove
-                          </button>
-                        </div>
-                        <div className="foFieldRow">
+                            <option value="Card">Card</option>
+                            <option value="Loan">Loan</option>
+                            <option value="Other">Other</option>
+                          </select>
+                        </label>
+                        <label>
+                          Outstanding (₹)
+                          <input
+                            type="number"
+                            min={0}
+                            max={9999999999}
+                            step={0.01}
+                            value={debt.balance}
+                            onChange={(e) =>
+                              patchDebt("balance", e.target.value)
+                            }
+                          />
+                        </label>
+                        {debt.kind === "Card" && (
                           <label>
-                            Type
-                            <select
-                              value={debt.kind}
-                              onChange={(e) =>
-                                patchDebt("kind", e.target.value)
-                              }
-                            >
-                              <option value="Card">Card</option>
-                              <option value="Loan">Loan</option>
-                              <option value="Other">Other</option>
-                            </select>
-                          </label>
-                          <label>
-                            Outstanding (₹)
+                            Credit limit (₹)
                             <input
                               type="number"
                               min={0}
                               max={9999999999}
                               step={0.01}
-                              value={debt.balance}
+                              value={debt.limit}
                               onChange={(e) =>
-                                patchDebt("balance", e.target.value)
+                                patchDebt("limit", e.target.value)
                               }
                             />
                           </label>
-                          {debt.kind === "Card" && (
-                            <label>
-                              Credit limit (₹)
-                              <input
-                                type="number"
-                                min={0}
-                                max={9999999999}
-                                step={0.01}
-                                value={debt.limit}
-                                onChange={(e) =>
-                                  patchDebt("limit", e.target.value)
-                                }
-                              />
-                            </label>
-                          )}
-                          <label>
-                            Minimum / EMI (₹)
-                            <input
-                              type="number"
-                              min={0}
-                              max={9999999999}
-                              step={0.01}
-                              value={debt.minimum}
-                              onChange={(e) =>
-                                patchDebt("minimum", e.target.value)
-                              }
-                            />
-                          </label>
-                          <label>
-                            Overdue (₹)
-                            <input
-                              type="number"
-                              min={0}
-                              max={9999999999}
-                              step={0.01}
-                              value={debt.late}
-                              onChange={(e) =>
-                                patchDebt("late", e.target.value)
-                              }
-                            />
-                          </label>
-                          <label>
-                            Due date
-                            <input
-                              type="date"
-                              value={debt.due}
-                              onChange={(e) => patchDebt("due", e.target.value)}
-                            />
-                          </label>
-                        </div>
-                      </fieldset>
-                    );
-                  })}
+                        )}
+                        <label>
+                          Min. / EMI (₹)
+                          <input
+                            type="number"
+                            min={0}
+                            max={9999999999}
+                            step={0.01}
+                            value={debt.minimum}
+                            onChange={(e) =>
+                              patchDebt("minimum", e.target.value)
+                            }
+                          />
+                        </label>
+                        <label>
+                          Overdue (₹)
+                          <input
+                            type="number"
+                            min={0}
+                            max={9999999999}
+                            step={0.01}
+                            value={debt.late}
+                            onChange={(e) => patchDebt("late", e.target.value)}
+                          />
+                        </label>
+                        <label>
+                          Due date
+                          <input
+                            type="date"
+                            value={debt.due}
+                            onChange={(e) => patchDebt("due", e.target.value)}
+                          />
+                        </label>
+                      </div>
+                    </fieldset>
+                  );
+                })}
+                {editing === null && (
                   <div className="foAddButtons">
                     <button
                       type="button"
@@ -955,8 +1003,7 @@ export function FinnyOnboarding({
                       disabled={draft.debts.length >= 20}
                       onClick={() => addDebt("Card")}
                     >
-                      <CreditCard size={16} aria-hidden="true" />+ Add credit
-                      card
+                      <CreditCard size={16} aria-hidden="true" />+ Card
                     </button>
                     <button
                       type="button"
@@ -964,7 +1011,7 @@ export function FinnyOnboarding({
                       disabled={draft.debts.length >= 20}
                       onClick={() => addDebt("Loan")}
                     >
-                      <Landmark size={16} aria-hidden="true" />+ Add loan
+                      <Landmark size={16} aria-hidden="true" />+ Loan
                     </button>
                     <button
                       type="button"
@@ -972,11 +1019,11 @@ export function FinnyOnboarding({
                       disabled={draft.debts.length >= 20}
                       onClick={() => addDebt("Other")}
                     >
-                      <Wallet size={16} aria-hidden="true" />+ Add other debt
+                      <Wallet size={16} aria-hidden="true" />+ Other
                     </button>
                   </div>
-                </div>
-              }
+                )}
+              </div>
             </>
           )}
 
@@ -998,17 +1045,19 @@ export function FinnyOnboarding({
                   aria-live="polite"
                 >
                   {isShortfall
-                    ? `Your expenses, reserve and required payments exceed income by ${formatRupees(-rawNetPaise!)}. Let's protect essentials first before committing anything extra.`
+                    ? `Your monthly shortfall is ${formatRupees(-rawNetPaise!)}. Cover essentials first.`
                     : rawNetPaise != null && rawNetPaise > 0
                       ? `Based on the figures you entered, you have ${formatRupees(rawNetPaise)} remaining. Would you prefer to keep some of that aside?`
                       : "Include all monthly costs and minimum payments once. Enter 0 where none apply."}
                 </div>
               </div>
               <h1 ref={headingRef} tabIndex={-1} className="foTitle">
-                Let&apos;s find out how much you can comfortably afford
+                {budgetReview
+                  ? "What could you pay extra?"
+                  : "Your monthly budget"}
               </h1>
               <div className="foPanel">
-                {
+                {!budgetReview && (
                   <div className="foFieldRow">
                     {(
                       [
@@ -1034,49 +1083,53 @@ export function FinnyOnboarding({
                       </label>
                     ))}
                   </div>
-                }
+                )}
+                {budgetReview && (
+                  <>
+                    {maxSliderBudget > 0 && (
+                      <div className="foBudgetSummary">
+                        <label>
+                          Choose an extra payment
+                          <input
+                            type="range"
+                            aria-label="Comfortable extra budget slider"
+                            min={0}
+                            max={maxSliderBudget}
+                            step={100}
+                            value={sliderCapPaise}
+                            onChange={(e) =>
+                              onChange({
+                                cap: paiseToRupees(Number(e.target.value)),
+                              })
+                            }
+                          />
+                        </label>
+                        <div className="foBudgetLine">
+                          <span>Keep aside as buffer</span>
+                          <strong>{formatRupees(setAsidePaise)}</strong>
+                        </div>
+                        <div className="foBudgetLine foBudgetLineTotal">
+                          <span>Available extra budget</span>
+                          <strong>
+                            {formatRupees(effectiveAvailablePaise)}
+                          </strong>
+                        </div>
+                      </div>
+                    )}
 
-                {maxSliderBudget > 0 && (
-                  <div className="foBudgetSummary">
                     <label>
-                      Choose your comfortable extra budget
+                      Extra payment limit (optional, ₹)
                       <input
-                        type="range"
-                        aria-label="Comfortable extra budget slider"
+                        type="number"
                         min={0}
-                        max={maxSliderBudget}
-                        step={100}
-                        value={sliderCapPaise}
-                        onChange={(e) =>
-                          onChange({
-                            cap: paiseToRupees(Number(e.target.value)),
-                          })
-                        }
+                        max={9999999999}
+                        step={0.01}
+                        value={draft.cap}
+                        onChange={(e) => onChange({ cap: e.target.value })}
                       />
                     </label>
-                    <div className="foBudgetLine">
-                      <span>Keep aside as buffer</span>
-                      <strong>{formatRupees(setAsidePaise)}</strong>
-                    </div>
-                    <div className="foBudgetLine foBudgetLineTotal">
-                      <span>Available extra budget</span>
-                      <strong>{formatRupees(effectiveAvailablePaise)}</strong>
-                    </div>
-                  </div>
-                )}
-
-                <label>
-                  Comfortable extra payment limit (optional, ₹)
-                  <input
-                    type="number"
-                    min={0}
-                    max={9999999999}
-                    step={0.01}
-                    value={draft.cap}
-                    onChange={(e) => onChange({ cap: e.target.value })}
-                  />
-                </label>
-
+                  </>
+                )}{" "}
                 <output className="foBudgetLine">
                   <span>Monthly remainder</span>
                   <strong>
@@ -1256,14 +1309,21 @@ export function FinnyOnboarding({
       {step > 0 && (
         <footer className="foFooter">
           <div className="foFooterInner">
-            <button
-              type="button"
-              className="foSecondaryBtn"
-              onClick={() => goToStep(step - 1)}
-            >
-              <ArrowLeft size={16} aria-hidden="true" />
-              Back
-            </button>
+            {editing === null && (
+              <button
+                type="button"
+                className="foSecondaryBtn"
+                onClick={() => {
+                  if (budgetReview) {
+                    setBudgetReview(false);
+                    setError("");
+                  } else goToStep(step - 1);
+                }}
+              >
+                <ArrowLeft size={16} aria-hidden="true" />
+                Back
+              </button>
+            )}
             <button
               type="button"
               className="foPrimaryBtn"
