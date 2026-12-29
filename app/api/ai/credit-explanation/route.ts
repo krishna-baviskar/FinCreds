@@ -27,25 +27,28 @@ export async function POST(req: Request) {
     .safeParse(await body(req).catch(() => null));
   if (!data.success) return json({}, 400);
   const { topic, goal, check, brief } = data.data;
-  const result = await coach({
-    message: brief
-      ? "One generic reminder under 110 characters. No digits, names, amounts or links."
-      : "Explain one practical check in under 65 words. No predictions.",
-    topic,
-    goal:
-      goal === undefined
-        ? undefined
-        : [
-            "score",
-            "missed payments",
-            "debt",
-            "home loan",
-            "personal loan",
-            "history",
-            "report error",
-            "maintenance",
-          ][goal],
-    reviewSpending: check,
-  });
+  const result = await coach(
+    {
+      message: brief
+        ? "One generic reminder under 110 characters. No digits, names, amounts or links."
+        : "Explain one practical check in under 65 words. No predictions.",
+      topic,
+      goal:
+        goal === undefined
+          ? undefined
+          : [
+              "score",
+              "missed payments",
+              "debt",
+              "home loan",
+              "personal loan",
+              "history",
+              "report error",
+              "maintenance",
+            ][goal],
+      reviewSpending: check,
+    },
+    true,
+  );
   return json({ explanation: result.answer }, result.status);
 }

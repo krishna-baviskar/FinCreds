@@ -1,4 +1,5 @@
-﻿import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { freeModel } from "../../lib/ai/routing";
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
 import { coach } from "../../lib/ai/mobile-coach";
 beforeEach(() => {
   vi.stubEnv("OPENROUTER_API_KEY", "");
@@ -101,3 +102,10 @@ it.each(["limit", "broken JSON", "timeout", "empty answer"])(
     expect(call.mock.calls[1][1].headers.Authorization).toBeUndefined();
   },
 );
+
+it("only routes to free OpenRouter models even with stale paid settings", () => {
+  expect(freeModel()).toBe("openrouter/free");
+  expect(freeModel("qwen/qwen3-235b-a22b-2507")).toBe("openrouter/free");
+  expect(freeModel("vendor/model:free")).toBe("vendor/model:free");
+  expect(freeModel("vendor/model:free,paid")).toBe("openrouter/free");
+});

@@ -1,5 +1,11 @@
-export const model =
-  process.env.OPENROUTER_MODEL?.trim() || "qwen/qwen3-235b-a22b-2507";
+// Ignore old paid model settings, including those on existing deployments.
+export function freeModel(id?: string) {
+  const name = id?.trim() ?? "";
+  return /^[a-z0-9._-]+\/[a-z0-9._-]+:free$/i.test(name)
+    ? name
+    : "openrouter/free";
+}
+export const model = freeModel(process.env.OPENROUTER_MODEL);
 export function available() {
   return !!(
     process.env.OPENROUTER_API_KEY?.trim() || process.env.GEMINI_API_KEY?.trim()
@@ -29,7 +35,7 @@ export async function generate(
   maxOutputTokens: number,
   json = false,
   validate?: (text: string) => void,
-  primaryMs = 8500,
+  primaryMs = 5500,
 ) {
   const primary = process.env.OPENROUTER_API_KEY?.trim();
   const backup = process.env.GEMINI_API_KEY?.trim();
@@ -71,7 +77,7 @@ export async function generate(
                   ],
                   max_tokens: maxOutputTokens,
                   temperature: 0.25,
-                  provider: { data_collection: "deny" },
+                  provider: { data_collection: "deny", sort: "latency" },
                   ...(json ? { response_format: { type: "json_object" } } : {}),
                 }
               : {
