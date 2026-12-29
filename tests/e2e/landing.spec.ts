@@ -59,5 +59,5 @@ test("reduced motion keeps both hero and feature choices", async ({ page }) => {
   );
   expect(errors).toEqual([]);
   await page.locator(".heroCopy a").click();
-  await expect(page).toHaveURL(/demo/);
+  await expect(page).toHaveURL(/signup/);
 });

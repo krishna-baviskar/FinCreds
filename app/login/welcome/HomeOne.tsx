@@ -192,7 +192,6 @@ function Preview({ light = false }: { light?: boolean }) {
   );
 }
 export function HomeOne({
-  demo,
   header,
   tour,
   deck,
@@ -201,7 +200,6 @@ export function HomeOne({
   answers,
   closing,
 }: {
-  demo: boolean;
   header: ReactNode;
   tour: ReactNode;
   deck: ReactNode;
@@ -397,8 +395,8 @@ export function HomeOne({
             <a className="fxPrimary" href="/signup">
               Improve my credit <ArrowRight size={18} />
             </a>
-            <a className="fxSecondary" href={demo ? "/demo" : "#tour"}>
-              {demo ? "Explore demo" : "Take the tour"}
+            <a className="fxSecondary" href={"#tour"}>
+              {"Take the tour"}
             </a>
           </div>
           <div className="fxTrust">
@@ -887,7 +885,7 @@ export function HomeOne({
               <h3>{name}</h3>
               <p>{txt}</p>
               <b>{kind}</b>
-              <a href={i ? "/signup" : demo ? "/demo" : "#tour"}>
+              <a href={i ? "/signup" : "#tour"}>
                 {i ? "Create account" : "Get started"}
               </a>
               {rows.map((v, j) => (
@@ -959,7 +957,7 @@ export function HomeOne({
           {[
             [
               "How secure is my financial data?",
-              "You can try the public demo without entering personal information. Use only fictional details in practice mode.",
+              "The website tour uses fictional examples. Never enter passwords or account numbers in the questionnaire.",
             ],
             [
               "Can I review multiple accounts?",
@@ -1005,8 +1003,8 @@ export function HomeOne({
           <a className="fxTour fxPrimary" href="#tour">
             Take the tour <ArrowRight />
           </a>
-          <a className="fxSecondary" href={demo ? "/demo" : "/signup"}>
-            {demo ? "Try the live demo" : "Get started"}
+          <a className="fxSecondary" href={"/signup"}>
+            {"Get started"}
           </a>
         </div>
         <div className="xDirectory" role="contentinfo">
@@ -1043,7 +1041,7 @@ export function HomeOne({
             <a href="#coach">Ask the coach</a>
             <a href="#compare">Scenarios</a>
             <a href="#privacy">Privacy</a>
-            <a href={demo ? "/demo" : "#tour"}>View demo</a>
+            <a href={"#tour"}>View demo</a>
           </div>
           <div className="xCredits">
             <span>

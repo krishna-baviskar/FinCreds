@@ -8,7 +8,7 @@ import { FinnyMascot } from "@/components/finny/FinnyMascot";
 import { FinnyOnboarding } from "@/components/finny/FinnyOnboarding";
 import { blank, type Profile } from "@/lib/engagement";
 import { logout } from "@/lib/auth-context";
-import { saveEngagement } from "@/app/dashboard/engagement";
+import { saveEngagement } from "./engagement";
 import { Brand } from "@/components/Brand";
 import "@/components/companion.css";
 import "./download.css";
@@ -56,12 +56,9 @@ export default function Download({
       <main className="fcGlass group/app">
         <FinnyOnboarding
           draft={draft}
-          downloadFlow
           readOnly={readonlyProfile}
           wishes={wishes}
-          demo={false}
           today={today}
-          view={null}
           nextTitle="Get FinCreds on your phone"
           onChange={(part) => setDraft((d) => ({ ...d, ...part }))}
           onExit={() => setSetup(false)}

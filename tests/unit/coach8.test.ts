@@ -16,9 +16,6 @@ import { execute, registry } from "../../lib/ai/coach/tools";
 import { coach, response, verify } from "../../lib/ai/coach/orchestrator";
 import { empty, append, thread, job } from "../../lib/ai/coach/memory";
 import { mock, firewall, routeProvider } from "../../lib/ai/coach/provider";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { FinancialCards } from "../../components/FinancialCards";
 it("rejects malformed actions and output, handles authorized fallback only", async () => {
   const id = crypto.randomUUID();
   expect(
@@ -71,13 +68,10 @@ it("uses only owner-scoped registry outputs and records local timings", async ()
   const before = performance.now(),
     loaded = thread.parse(JSON.parse(data)),
     load = performance.now();
-  const html = renderToStaticMarkup(
-    createElement(FinancialCards, { data: loaded.turns[0].result }),
-  );
-  const render = performance.now();
+  expect(loaded.turns[0].result).toEqual(x.result);
   await coach(c, { ...q, question: "Show my credit summary" });
   console.info(
-    "coach ms: context,tool,multi,validate,verify,load,render,deterministic",
+    "coach ms: context,tool,multi,validate,verify,load,deterministic",
     [
       context - started,
       single - context,
@@ -85,11 +79,9 @@ it("uses only owner-scoped registry outputs and records local timings", async ()
       valid - multi,
       claims - valid,
       load - before,
-      render - load,
-      performance.now() - render,
+      performance.now() - load,
     ].map((x) => x.toFixed(3)),
   );
-  expect(html).toContain("Financial engine response");
   expect(registry.size).toBe(53);
   expect(x.result.panels.map((x) => x.tool)).toEqual([
     "get_credit_accounts",

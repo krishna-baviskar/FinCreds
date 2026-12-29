@@ -16,7 +16,6 @@ export default defineConfig({
     url: baseURL + "/login",
     timeout: 120000,
     env: {
-      NEXT_PUBLIC_DEMO: "true",
       GEMINI_API_KEY: "",
       NEXT_PUBLIC_APP_URL: baseURL,
       NEXT_PUBLIC_SUPABASE_URL: "",

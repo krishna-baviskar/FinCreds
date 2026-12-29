@@ -46,39 +46,6 @@
   background: color-mix(in srgb, var(--soft) 55%, var(--panel));
 }
 
-/* Full-screen distraction-free onboarding mode inside .fcGlass */
-.fcGlass[data-onboarding="true"] {
-  padding: 0;
-  gap: 0;
-}
-
-.fcGlass[data-onboarding="true"] > aside[aria-label="Workspace sidebar"],
-.fcGlass[data-onboarding="true"] .flowBar,
-.fcGlass[data-onboarding="true"] .screenHeader,
-.fcGlass[data-onboarding="true"] .guide,
-.fcGlass[data-onboarding="true"] .guideLab,
-.fcGlass[data-onboarding="true"] .flowKpis,
-.fcGlass[data-onboarding="true"] .screenPanels,
-.fcGlass[data-onboarding="true"] .flowMore,
-.fcGlass[data-onboarding="true"] .flowWork,
-.fcGlass[data-onboarding="true"] .cpDock,
-.fcGlass[data-onboarding="true"] .cpSource {
-  display: none !important;
-}
-
-.fcGlass[data-onboarding="true"] main#dashboard {
-  height: 100dvh;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-}
-
-.fcGlass[data-onboarding="true"] .flowScreens {
-  max-width: none;
-  min-height: 100dvh;
-  padding: 0;
-}
-
 .foShell {
   min-height: 100dvh;
   display: flex;

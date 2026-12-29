@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { cash, emptyDebt, limit, type Profile } from "@/lib/engagement";
 import { formatINR, paiseToRupees, rupeesToPaise } from "@/lib/domain/money";
-import type { View } from "../companion-model";
+
 import { FinnyMascot } from "./FinnyMascot";
 import { FINNY_GOAL_REACTIONS, greetName, type FinnyMood } from "./finny-types";
 import "./finny.css";
@@ -66,15 +66,13 @@ const parseRupeesOrNull = (raw: string): number | null => {
 };
 
 interface FinnyOnboardingProps {
-  downloadFlow?: boolean;
   readOnly?: boolean;
   draft: Profile;
   wishes: readonly string[];
   today: string;
-  demo: boolean;
-  view: View | null;
+
   nextTitle: string;
-  editor?: React.ReactNode;
+
   onChange: (part: Partial<Profile>) => void;
   onComplete: (finalProfile: Profile) => void;
   onExit: () => void;
@@ -84,12 +82,8 @@ export function FinnyOnboarding({
   draft,
   wishes,
   today,
-  demo,
-  view,
-  downloadFlow = false,
   readOnly = false,
   nextTitle,
-  editor,
   onChange,
   onComplete,
   onExit,
@@ -122,8 +116,7 @@ export function FinnyOnboarding({
 
   const prevStepRef = useRef(step);
   useEffect(() => {
-    const main = document.getElementById("dashboard");
-    main?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
     if (prevStepRef.current === step) return;
     prevStepRef.current = step;
     const frame = requestAnimationFrame(() => {
@@ -163,14 +156,11 @@ export function FinnyOnboarding({
   }
 
   // Real derived values — never fabricated.
-  const currentScoreValue = view
-    ? view.score
-    : draft.scoreUnknown || !draft.score
-      ? null
-      : Number(draft.score);
+  const currentScoreValue =
+    draft.scoreUnknown || !draft.score ? null : Number(draft.score);
 
-  const sliderMin = view?.low ?? 300;
-  const sliderMax = view?.high ?? 900;
+  const sliderMin = 300;
+  const sliderMax = 900;
   const scoreSliderValue =
     currentScoreValue != null &&
     currentScoreValue >= sliderMin &&
@@ -178,25 +168,8 @@ export function FinnyOnboarding({
       ? currentScoreValue
       : 650;
 
-  // Live credit card preview derived from verified report or first card entry
+  // Live credit card preview derived from the first card entry
   const previewCard = useMemo(() => {
-    if (view) {
-      const card =
-        view.accounts.find((a) => a.limit != null && a.limit > 0) ??
-        view.accounts[0];
-      if (!card) return null;
-      const usage =
-        card.balance != null && card.limit != null && card.limit > 0
-          ? Number(((card.balance / card.limit) * 100).toFixed(1))
-          : null;
-      return {
-        label: card.name || "Credit card",
-        balance: card.balance,
-        limit: card.limit,
-        usage,
-        source: "From report",
-      };
-    }
     const card = draft.debts.find((d) => d.kind === "Card");
     if (!card) return null;
     const balance = parseRupeesOrNull(card.balance);
@@ -212,14 +185,10 @@ export function FinnyOnboarding({
       usage,
       source: "Self-entered",
     };
-  }, [view, draft.debts]);
+  }, [draft.debts]);
 
   // Overall credit usage for Screen 9 summary
   const overallUsage = useMemo(() => {
-    if (view) {
-      const cardMetric = view.metrics[2]?.value;
-      return cardMetric ? cardMetric.replace(/\.00$/, "") : "Unavailable";
-    }
     const cards = draft.debts.filter((d) => d.kind === "Card");
     let totalBal = 0;
     let totalLim = 0;
@@ -235,16 +204,11 @@ export function FinnyOnboarding({
     }
     if (!hasPair || totalLim <= 0) return "Unavailable";
     return `${Number(((totalBal / totalLim) * 100).toFixed(1))}%`;
-  }, [view, draft.debts]);
+  }, [draft.debts]);
 
   // Affordability derived directly from existing engines
-  const rawNetPaise = view ? (view.budget?.net ?? null) : cash(draft);
-  const unsafeReport = Boolean(
-    view && (view.attention === "check" || view.coverage !== "complete"),
-  );
-  const effectiveAvailablePaise = unsafeReport
-    ? null
-    : limit(rawNetPaise, draft.cap);
+  const rawNetPaise = cash(draft);
+  const effectiveAvailablePaise = limit(rawNetPaise, draft.cap);
   const isShortfall = rawNetPaise != null && rawNetPaise < 0;
   const maxSliderBudget =
     rawNetPaise != null && rawNetPaise > 0 ? rawNetPaise : 0;
@@ -256,10 +220,10 @@ export function FinnyOnboarding({
 
   // Real analysis checklist for Screen 8 (zero artificial delays)
   const analysisItems = useMemo(() => {
-    const accountCount = view ? view.accounts.length : draft.debts.length;
-    const overdueCount = view
-      ? view.accounts.filter((a) => (a.overdue ?? 0) > 0).length
-      : draft.debts.filter((d) => (parseRupeesOrNull(d.late) ?? 0) > 0).length;
+    const accountCount = draft.debts.length;
+    const overdueCount = draft.debts.filter(
+      (d) => (parseRupeesOrNull(d.late) ?? 0) > 0,
+    ).length;
     const primaryGoal =
       draft.goals.length > 0 ? wishes[draft.goals[0]] : "Review credit health";
 
@@ -305,7 +269,6 @@ export function FinnyOnboarding({
       },
     ];
   }, [
-    view,
     draft.debts,
     draft.goals,
     wishes,
@@ -347,7 +310,7 @@ export function FinnyOnboarding({
       return;
     }
 
-    if (!view && step === 5 && draft.required) {
+    if (step === 5 && draft.required) {
       const debtMinimums = draft.debts.reduce(
         (sum, d) => sum + (parseRupeesOrNull(d.minimum) ?? 0),
         0,
@@ -381,7 +344,7 @@ export function FinnyOnboarding({
 
   const progressPct = ((step + 1) / TOTAL_ONBOARDING_STEPS) * 100;
   const primaryLabel =
-    downloadFlow && step === TOTAL_ONBOARDING_STEPS - 1
+    step === TOTAL_ONBOARDING_STEPS - 1
       ? readOnly
         ? "Continue to download"
         : "Save and continue to download"
@@ -391,11 +354,7 @@ export function FinnyOnboarding({
           ? "Set my goal"
           : step === 7
             ? "See my personal plan"
-            : step === 8
-              ? demo
-                ? "Start my journey"
-                : "Save and start my journey"
-              : "Continue";
+            : "Continue";
 
   const activeGoalLine =
     draft.goals.length > 0
@@ -509,13 +468,9 @@ export function FinnyOnboarding({
                 A calmer path to better credit
               </h1>
               <p className="foSubtitle">
-                {downloadFlow
-                  ? readOnly
-                    ? "Saving is unavailable. You can skip to download or try the questions without saving."
-                    : "Answer a few optional questions before downloading FinCreds. Never enter account numbers or passwords."
-                  : demo
-                    ? "Practice with fictional figures. Changes reset when you refresh."
-                    : "Answer a few quick questions to build your personal plan. Never enter account numbers or passwords."}
+                {readOnly
+                  ? "Saving is unavailable. You can skip to download or try the questions without saving."
+                  : "Answer a few optional questions before downloading FinCreds. Never enter account numbers or passwords."}
               </p>
               <div className="foHeroCtas">
                 <button
@@ -526,7 +481,7 @@ export function FinnyOnboarding({
                   {primaryLabel}
                   <ArrowRight size={17} aria-hidden="true" />
                 </button>
-                {downloadFlow ? (
+                {
                   <button
                     type="button"
                     className="foSampleLink"
@@ -534,24 +489,7 @@ export function FinnyOnboarding({
                   >
                     Skip to app download
                   </button>
-                ) : demo ? (
-                  <button
-                    type="button"
-                    className="foSampleLink"
-                    onClick={onExit}
-                  >
-                    Explore the sample dashboard
-                  </button>
-                ) : (
-                  <a
-                    href="/demo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="foSampleLink"
-                  >
-                    Explore a sample
-                  </a>
-                )}
+                }
               </div>
             </>
           )}
@@ -699,37 +637,15 @@ export function FinnyOnboarding({
                   data-tone={draft.scoreUnknown ? "supportive" : undefined}
                   aria-live="polite"
                 >
-                  {view
-                    ? `I loaded this score directly from your ${view.bureau} report dated ${view.date ?? "unknown"}.`
-                    : draft.scoreUnknown
-                      ? "That is completely fine. Many people start without knowing their score — we will focus on habits and report clarity first."
-                      : "Enter the score from your latest report, or skip this if you do not know it yet."}
+                  {draft.scoreUnknown
+                    ? "That is completely fine. Many people start without knowing their score — we will focus on habits and report clarity first."
+                    : "Enter the score from your latest report, or skip this if you do not know it yet."}
                 </div>
               </div>
               <h1 ref={headingRef} tabIndex={-1} className="foTitle">
                 Do you know your current credit score?
               </h1>
-              {view ? (
-                <div className="foPanel">
-                  <div className="foScoreReadout">
-                    <div className="foScoreNumber">
-                      {view.score ?? "Unknown"}
-                    </div>
-                  </div>
-                  <div className="foBudgetLine">
-                    <span>Bureau</span>
-                    <strong>{view.bureau}</strong>
-                  </div>
-                  <div className="foBudgetLine">
-                    <span>Report date</span>
-                    <strong>{view.date ?? "Not dated"}</strong>
-                  </div>
-                  <div className="foBudgetLine">
-                    <span>Source</span>
-                    <strong>{view.source}</strong>
-                  </div>
-                </div>
-              ) : (
+              {
                 <div className="foPanel">
                   {!draft.scoreUnknown && (
                     <>
@@ -826,7 +742,7 @@ export function FinnyOnboarding({
                       : "I don't know my score"}
                   </button>
                 </div>
-              )}
+              }
             </>
           )}
 
@@ -845,11 +761,7 @@ export function FinnyOnboarding({
                 <div className="finnySpeech" aria-live="polite">
                   {helpTopic
                     ? HELP_TIPS[helpTopic].text
-                    : view
-                      ? view.accounts.length === 1
-                        ? "Here is the 1 account from your report. Tap any term below if you want a simple explanation."
-                        : `Here are the ${view.accounts.length} accounts from your report. Tap any term below if you want a simple explanation.`
-                      : "Add statement balances only — leave any unknown field blank. Tap a term below if you want me to explain it."}
+                    : "Add statement balances only — leave any unknown field blank. Tap a term below if you want me to explain it."}
                 </div>
               </div>
               <h1 ref={headingRef} tabIndex={-1} className="foTitle">
@@ -927,32 +839,7 @@ export function FinnyOnboarding({
                 ))}
               </div>
 
-              {view ? (
-                <div className="foPanel">
-                  {view.accounts.length === 0 ? (
-                    <p className="foSubtitle">
-                      No accounts listed in this report.
-                    </p>
-                  ) : (
-                    view.accounts.map((acc) => (
-                      <div key={acc.id} className="foAccountCard">
-                        <div className="foAccountHeader">
-                          <strong>{acc.name}</strong>
-                          <span>{formatRupees(acc.balance)}</span>
-                        </div>
-                        <div className="foBudgetLine">
-                          <span>Required</span>
-                          <span>{formatRupees(acc.required)}</span>
-                        </div>
-                        <div className="foBudgetLine">
-                          <span>Due date</span>
-                          <span>{acc.due ?? "Unavailable"}</span>
-                        </div>
-                      </div>
-                    ))
-                  )}
-                </div>
-              ) : (
+              {
                 <div className="foPanel">
                   {draft.debts.map((debt, i) => {
                     const patchDebt = (key: string, value: string) => {
@@ -1089,7 +976,7 @@ export function FinnyOnboarding({
                     </button>
                   </div>
                 </div>
-              )}
+              }
             </>
           )}
 
@@ -1121,29 +1008,7 @@ export function FinnyOnboarding({
                 Let&apos;s find out how much you can comfortably afford
               </h1>
               <div className="foPanel">
-                {view ? (
-                  <>
-                    <div className="foBudgetSummary">
-                      <div className="foBudgetLine">
-                        <span>Monthly income</span>
-                        <strong>{formatRupees(view.budget?.income)}</strong>
-                      </div>
-                      <div className="foBudgetLine">
-                        <span>Expenses and reserve</span>
-                        <strong>{formatRupees(view.budget?.costs)}</strong>
-                      </div>
-                      <div className="foBudgetLine">
-                        <span>Required payments</span>
-                        <strong>{formatRupees(view.budget?.required)}</strong>
-                      </div>
-                      <div className="foBudgetLine foBudgetLineTotal">
-                        <span>Available remaining</span>
-                        <strong>{formatRupees(rawNetPaise)}</strong>
-                      </div>
-                    </div>
-                    {editor}
-                  </>
-                ) : (
+                {
                   <div className="foFieldRow">
                     {(
                       [
@@ -1169,9 +1034,9 @@ export function FinnyOnboarding({
                       </label>
                     ))}
                   </div>
-                )}
+                }
 
-                {maxSliderBudget > 0 && !unsafeReport && (
+                {maxSliderBudget > 0 && (
                   <div className="foBudgetSummary">
                     <label>
                       Choose your comfortable extra budget
@@ -1269,8 +1134,8 @@ export function FinnyOnboarding({
                   Personal score target (optional)
                   <input
                     type="number"
-                    min={view?.low ?? 1}
-                    max={view?.high ?? 9999}
+                    min={1}
+                    max={9999}
                     value={draft.target}
                     onChange={(e) => onChange({ target: e.target.value })}
                   />
@@ -1372,9 +1237,9 @@ export function FinnyOnboarding({
                 <span>Your first recommended action</span>
                 <strong>{nextTitle}</strong>
                 <p>
-                  {demo
-                    ? "Sample data stays in memory and resets when you refresh."
-                    : "Your plan preferences save privately to your FinCreds account."}
+                  {readOnly
+                    ? "Your answers will not be saved."
+                    : "Your preferences will be saved to your account."}
                 </p>
               </div>
             </>

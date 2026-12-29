@@ -3,7 +3,6 @@
 import { Brand } from "@/components/Brand";
 import { useAuth } from "@/lib/auth-context";
 import { browser } from "@/lib/supabase/browser";
-import { config } from "@/lib/config";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion, MotionConfig } from "motion/react";
@@ -183,8 +182,8 @@ function SignIn({
           <div role="status" className="mt-8 space-y-6 break-words">
             <p>
               Open the confirmation link sent to <strong>{sent}</strong> to
-              activate your account and meet Finny. Check your spam
-              folder if needed.
+              activate your account and meet Finny. Check your spam folder if
+              needed.
             </p>
             <Link className={textLink} href="/login">
               Back to sign in
@@ -369,14 +368,6 @@ function SignIn({
             >
               Privacy and data use
             </Link>
-            {config.features.demo && (
-              <Link
-                href="/demo"
-                className={textLink + " mt-6 block text-center text-sm"}
-              >
-                Explore synthetic demo
-              </Link>
-            )}
           </>
         )}
       </div>

@@ -2,24 +2,23 @@
 
 **A smarter path to better credit.**
 
-India-focused educational simulator with a 24-month timeline, scheduled scenarios, saved history and optional AI explanations. Supabase handles sign-in, signup, email confirmation and password recovery. The legacy 300–850 teaching scale is hypothetical. FinCreds has no affiliation or integration with Sure Financial, CIBIL or another financial institution.
+This repository contains the FinCreds onboarding website and the backend for financial tools, AI coaching and reminders. Supabase handles sign-in, signup, email confirmation and password recovery. The legacy 300–850 teaching scale is hypothetical. FinCreds has no affiliation or integration with Sure Financial, CIBIL or another financial institution.
 
 See [Gemini and Web Push setup](docs/GEMINI_PUSH.md) for hosted AI, the notification migration and device permissions.
 
 ## Website flow
 
-The production site offers registration, login, password recovery, optional Finny onboarding and app downloads. Set FINCREDS_PLAY_URL and FINCREDS_IOS_URL to the published store links to enable download buttons and QR codes. The mobile app is maintained separately. Financial dashboards remain available for local development only.
+The production site offers registration, login, password recovery, optional Finny onboarding and app downloads. Set FINCREDS_PLAY_URL and FINCREDS_IOS_URL to the published store links to enable download buttons and QR codes. The mobile app is maintained separately.
 
 ## Get started
 
-Use Node 24 LTS or compatible newer Node with npm. Verification used Node 26.15.1. Run `npm ci` for a locked install or `npm install` to update dependencies. Copy .env.example to .env.local if no local configuration exists. Run `npm run dev` and open http://localhost:3000/login. Restart after environment changes. Rebuild for production.
+Use Node 24 LTS or compatible newer Node with npm. Verification used Node 26.15.1. Install Python 3.13 and run `python -m pip install -r workers/requirements.txt` for PDF extraction tests. Run `npm ci` for a locked install or `npm install` to update dependencies. Copy .env.example to .env.local if no local configuration exists. Run `npm run dev` and open http://localhost:3000/login. Restart after environment changes. Rebuild for production.
 
 | Variable | Purpose |
 | --- | --- |
 | NEXT_PUBLIC_APP_URL | Canonical app origin for callbacks and API checks |
 | NEXT_PUBLIC_SUPABASE_URL | Project URL |
 | NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | Public key. NEXT_PUBLIC_SUPABASE_ANON_KEY is the fallback |
-| NEXT_PUBLIC_DEMO | Set true for /demo without credentials or AI. Demo saves expire on refresh |
 | GEMINI_API_KEY | Optional server key for AI |
 | AI_REQUESTS_PER_MINUTE | Per user, 1–30, default 5 |
 | SUPABASE_SERVICE_ROLE_KEY | Optional server maintenance only. Omit from app deployment |
@@ -43,7 +42,7 @@ Next.js App Router, React, strict TypeScript, Tailwind 4, Radix, Motion and Rech
 
 ## Recovery branch
 
-See [the parity matrix](docs/PHASE_01_PARITY_MATRIX.md) and [recovery report](docs/PHASE_01_RECOVERY_REPORT.md). Run npm run test:e2e for all browser regressions. The demo supports temporary in-memory saves. Custom actions take your own fictional point and duration assumptions. AI only supplies commentary.
+See [the parity matrix](docs/PHASE_01_PARITY_MATRIX.md) and [recovery report](docs/PHASE_01_RECOVERY_REPORT.md). Run npm run test:e2e for all browser regressions.
 
 ## Attribution
 

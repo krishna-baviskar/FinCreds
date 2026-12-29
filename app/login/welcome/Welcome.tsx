@@ -68,8 +68,8 @@ const products = [
 ];
 const faq = [
   [
-    "Does exploring the demo affect my credit score?",
-    "No. The demo uses fictional records. It does not request a live bureau report or change your credit history.",
+    "Does exploring the tour affect my credit score?",
+    "No. The tour uses fictional records. It does not request a live bureau report or change your credit history.",
   ],
   [
     "Can FinCreds predict my next score?",
@@ -85,7 +85,7 @@ const faq = [
   ],
 ];
 const money = (x: number) => "₹" + x.toLocaleString("en-IN");
-export default function Welcome({ demo }: { demo: boolean }) {
+export default function Welcome() {
   const root = useRef<HTMLElement>(null),
     menu = useRef<HTMLButtonElement>(null);
   const [open, toggle] = useState(false),
@@ -186,7 +186,7 @@ export default function Welcome({ demo }: { demo: boolean }) {
       .getElementById(id)
       ?.scrollIntoView({ behavior: reduce ? "instant" : "smooth" });
   }
-  const link = demo ? "/demo" : "/signup";
+  const link = "/signup";
   return (
     <MotionConfig reducedMotion="user">
       <main
@@ -201,7 +201,6 @@ export default function Welcome({ demo }: { demo: boolean }) {
         }}
       >
         <HomeOne
-          demo={demo}
           header={
             <header>
               <a className="wordmark" href="#top">
@@ -213,8 +212,8 @@ export default function Welcome({ demo }: { demo: boolean }) {
                 <button onClick={() => jump("plans")}>Plans</button>
                 <a href="/login">Log in</a>
               </nav>
-              <a className="pill" href={demo ? "/demo" : "/signup"}>
-                {demo ? "Try it free" : "Get started"} <ArrowRight />
+              <a className="pill" href={"/signup"}>
+                {"Get started"} <ArrowRight />
               </a>
               <button
                 className="burger"
@@ -273,7 +272,7 @@ export default function Welcome({ demo }: { demo: boolean }) {
                       options and build a plan that fits your life.
                     </p>
                     <a className="pill" href={link}>
-                      {demo ? "Explore the demo" : "Get started"}
+                      {"Get started"}
                       <ArrowUpRight size={20} />
                     </a>
                   </div>
@@ -391,11 +390,8 @@ export default function Welcome({ demo }: { demo: boolean }) {
                   a ₹1,00,000 limit. See how much of the limit you’d still be
                   using.
                 </p>
-                <a
-                  className="xBlack"
-                  href={demo ? "/demo#financial-workspace" : link}
-                >
-                  {demo ? "Try the full simulator" : "Create an account"}
+                <a className="xBlack" href={link}>
+                  {"Create an account"}
                   <ArrowRight size={18} />
                 </a>
               </div>
@@ -431,7 +427,7 @@ export default function Welcome({ demo }: { demo: boolean }) {
               </div>
             </section>
           }
-          coach={<CoachPreview demo={demo} />}
+          coach={<CoachPreview />}
           answers={
             <section className="answers" id="faq">
               {faq.map(([q, a]) => (
@@ -476,7 +472,7 @@ const questions = [
     "With no new charges, that leaves ₹75,000 outstanding, or 75% of the same limit. It doesn’t predict a score change.",
   ],
 ];
-function CoachPreview({ demo }: { demo: boolean }) {
+function CoachPreview() {
   const [q, ask] = useState(0);
   const reduce = useReducedMotion();
   return (
@@ -495,7 +491,7 @@ function CoachPreview({ demo }: { demo: boolean }) {
             <p>{questions[q][1]}</p>
           </motion.div>
         </div>
-        <a href={demo ? "/demo#practice-coach" : "/signup"}>
+        <a href={"/signup"}>
           Try the coach <ArrowUpRight size={18} />
         </a>
       </div>

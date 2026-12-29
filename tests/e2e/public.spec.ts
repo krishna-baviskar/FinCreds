@@ -24,29 +24,16 @@ for (const width of [375, 1280])
     await expect(page.getByText(/Sign-in is unavailable/)).toBeVisible();
     expect(failures).toEqual([]);
   });
-test("protected dashboard redirects and demo works without keys", async ({
+test("financial screens are absent and downloads require authentication", async ({
   page,
+  request,
 }) => {
-  await page.goto("/");
-  await expect(page).toHaveURL(/login/);
-  await page.goto("/demo");
-  if ((page.viewportSize()?.width ?? 1280) < 940)
-    await page.getByLabel("Toggle sidebar").click();
-  await page
-    .getByRole("navigation", { name: "Dashboard navigation" })
-    .getByRole("button", { name: "Points exercise", exact: true })
-    .click();
-  await expect(page.getByText(/Synthetic demo/)).toBeVisible();
-  for (const select of await page.getByRole("combobox").all()) {
-    await select.click();
-    await page.getByRole("option").first().click();
+  for (const path of ["/dashboard", "/demo"]) {
+    expect((await request.get(path)).status()).toBe(404);
   }
-  await page.getByRole("button", { name: "Add Scenario" }).click();
-  await expect(page.getByText("715", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Remove scenario" }).click();
-  await expect(page.getByText(/No scenarios yet/)).toBeVisible();
+  await page.goto("/download");
+  await expect(page).toHaveURL(/\/login$/);
 });
-
 test("AI routes require a session and return no-store JSON", async ({
   request,
   baseURL,
@@ -68,4 +55,16 @@ test("AI routes require a session and return no-store JSON", async ({
       error: { message: "Sign in again" },
     });
   }
+});
+
+test("advice and scheduled tips require authorization", async ({
+  request,
+  baseURL,
+}) => {
+  const inbox = await request.post("/api/advice", {
+    headers: { Origin: baseURL! },
+    data: { action: "list" },
+  });
+  expect(inbox.status()).toBe(401);
+  expect((await request.get("/api/advice/weekly")).status()).toBe(401);
 });
