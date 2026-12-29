@@ -174,11 +174,27 @@ export default function Download({
                     ? `v${releaseVersion} preview build available via release download.`
                     : "Release APK build is not yet available on this server."}
               </p>
+              {androidReleaseUrl && (
+                <p>
+                  Keep the browser tab open and tap{" "}
+                  <strong>Download anyway</strong> if your browser shows a
+                  &ldquo;File might be harmful&rdquo; prompt.
+                </p>
+              )}
             </div>
             {androidReleaseUrl && (
               <a
-                download={release ? release.filename : undefined}
+                download={
+                  androidReleaseUrl.startsWith("/") && release
+                    ? release.filename
+                    : undefined
+                }
                 href={androidReleaseUrl}
+                rel={
+                  androidReleaseUrl.startsWith("/")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
                 className="fcReleaseBtn"
               >
                 <DownloadIcon size={16} />
