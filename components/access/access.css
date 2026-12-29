@@ -1,244 +1,248 @@
 .fcAccess {
-  font-family: "Inter Variable", Arial, sans-serif;
-  color-scheme: light;
-}
-.fcAccess .accessBrand h1 {
-  font-size: 25px;
-  font-weight: 700;
-  color: #1c4532;
-}
-.fcAccess :is(button, a, input):focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-.fcAccess input:focus {
-  border-color: #1c4532;
-  box-shadow: 0 0 0 4px #1c453212;
-}
-.fcAccess button:disabled {
-  opacity: 0.62;
-  cursor: wait;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fcAccess :is(button, a, input) {
-    transition:
-      background-color 0.2s,
-      color 0.2s,
-      box-shadow 0.2s,
-      transform 0.2s;
-  }
-  .fcAccess button:active {
-    transform: scale(0.98);
-  }
-  .fcAccess section,
-  .fcAccess dialog[open] {
-    animation: accessEnter 0.42s ease-out;
-  }
-  .fcAccess aside > div:last-child > div:nth-child(2) > div:last-child {
-    animation: accessEnter 0.65s ease-out;
-  }
-  @keyframes accessEnter {
-    from {
-      opacity: 0.25;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-}
-.fcAccess + footer {
-  display: none;
-}
-.fcAccess aside button[aria-label]:hover {
-  background: #ffffff18;
-  border-radius: 30px;
-}
-.fcAccess section input[type="password"],
-.fcAccess section input[type="text"] {
-  padding-right: 64px;
-}
-
-.fcAccess section {
-  --space: clamp(10px, calc(9dvh - 55px), 38px);
-  --control: clamp(44px, 6dvh, 56px);
-  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: max(12px, env(safe-area-inset-top), var(--space))
-    clamp(16px, 6vw, 56px) max(12px, env(safe-area-inset-bottom), var(--space));
+  color-scheme: light;
 }
-.fcAccess section > div {
+.fcAccess .skyBar {
   width: 100%;
-  max-width: 528px;
-  margin: 0 auto;
+  margin-block: 0;
 }
-.fcAccess section > div + div {
-  margin-top: var(--space);
-}
-.fcAccess section h2 {
-  font-size: clamp(26px, 4dvh, 34px);
-  line-height: 1.08;
-}
-.fcAccess section h2 + div,
-.fcAccess section form,
-.fcAccess section form + div,
-.fcAccess section form + div + div,
-.fcAccess section form + div + div + div,
-.fcAccess section a[href="/demo"] {
-  margin-top: var(--space);
-}
-.fcAccess section form > div {
+.accessLayout {
   width: 100%;
+  max-width: 1080px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(395px, 44%);
+  gap: 7%;
+  align-items: center;
+  padding-block: 40px 18px;
 }
-.fcAccess section form > div + div,
-.fcAccess section label[for="password"],
-.fcAccess section button[type="submit"] {
-  margin-top: var(--space);
+.accessPanel {
+  grid-column: 2;
+  grid-row: 1;
+  background: white;
+  border-radius: 28px;
+  padding: clamp(28px, 3.3vw, 48px);
+  box-shadow:
+    0 0 0 5px #ffffff4d,
+    0 20px 64px #10214020;
+  color: #293342;
 }
-.fcAccess section input:not([type="checkbox"]),
-.fcAccess section form label + div {
-  margin-top: clamp(6px, 1dvh, 12px);
+.accessPanel h2,
+.skyFeatures h2 {
+  font: 600 clamp(38px, 3.6vw, 54px)/1.03 var(--display);
+  letter-spacing: -0.028em;
+  color: #191919;
 }
-.fcAccess section input:not([type="checkbox"]),
-.fcAccess section button[type="submit"],
-.fcAccess section form + div + div button {
-  height: var(--control);
+.accountSwitch p {
+  font-size: 14px;
+  margin-top: 10px;
+  color: #536071;
 }
-.fcAccess section form + div + div {
-  gap: clamp(10px, 2dvh, 24px);
+.accessLink {
+  color: var(--blue);
+  font-weight: 550;
 }
-.fcAccess section input {
-  scroll-margin-block: 20px;
+.accessLink:hover {
+  text-decoration: underline;
 }
-.fcAccess dialog {
-  max-height: 90dvh;
-  overflow: auto;
-}
-@media (min-width: 60rem) {
-  .fcAccess aside {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-block: 14px;
-  }
-  .fcAccess .featureContent {
-    margin: 0;
-    zoom: min(1, calc(47vw / 525px), max(0.72, calc(100dvh / 860px)));
-  }
-  .fcAccess .featureContent > div:first-child {
-    padding-top: 0;
-  }
-  .fcAccess .featureContent > div:nth-child(2) {
-    margin-top: clamp(24px, calc(30dvh - 215px), 146px);
-  }
-  .fcAccess aside [aria-live] {
-    margin-top: clamp(24px, 5dvh, 70px);
-    min-height: 175px;
-  }
-  .fcAccess aside [aria-live] p {
-    margin-top: clamp(16px, 3dvh, 40px);
-  }
-}
-@media (max-height: 760px) {
-  .fcAccess section {
-    --space: 9px;
-  }
-  .fcAccess .accessBrand h1 {
-    font-size: 24px;
-  }
-  .fcAccess .accessBrand img {
-    width: 34px;
-    height: 34px;
-  }
-  .fcAccess section form + div + div {
-    gap: 10px;
-  }
-}
-@media (max-width: 359px) {
-  .fcAccess section form > div.flex {
-    font-size: 13px;
-    gap: 4px;
-  }
-}
-
-.fcAccess :is(h1, h2) {
-  font-family: "Bricolage Grotesque Variable", Arial, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-}
-.fcAccess section {
-  letter-spacing: -0.02em;
+.credentials {
+  margin-top: 24px;
   font-size: 14px;
 }
-.fcAccess section :is(label, p, a, input:not([type="checkbox"])) {
+.credentials label {
   font-size: 14px;
+  font-weight: 550;
 }
-.fcAccess section form p {
-  font-size: 13px;
+.credentials label[for="password"] {
+  margin-top: 16px;
 }
-.fcAccess aside [aria-live] h2 {
-  font-size: 34px;
+.credentials .relative:not(span),
+.credentials #email {
+  margin-top: 7px;
 }
-.fcAccess aside [aria-live] p,
-.fcAccess aside button:not([aria-label]) {
+.accessInput {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #cfd8e1;
+  border-radius: 13px;
+  padding-left: 15px;
   font-size: 16px;
+  color: #1d2531;
+  background: #f9fbfd;
 }
-.fcAccess section button[type="submit"],
-.fcAccess .accessGoogle {
+.accessInput::placeholder {
+  color: #6b7788;
+  font-size: 14px;
+}
+.accessInput:focus {
+  background: white;
+}
+.accountOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.credentials .skyAction {
+  width: 100%;
+  margin-top: 14px;
+}
+.accessDivider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #697587;
+  font-size: 13px;
+  margin: 17px 0;
+}
+.accessDivider:before,
+.accessDivider:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dfe5eb;
+}
+.accessGoogle {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  font:
-    600 15px/1.25 "Inter Variable",
-    sans-serif;
-  letter-spacing: -0.025em;
-  border-radius: 999px;
-  border: 1px solid #0e392e;
-  background:
-    linear-gradient(175deg, #ffffff30, transparent 50%),
-    linear-gradient(#255842ed, #103c2df5);
-  box-shadow:
-    inset 0 2px 5px #ffffff66,
-    inset 0 -3px 6px #041c1961,
-    0 4px 10px #16382c24;
-  backdrop-filter: blur(14px);
-}
-.fcAccess .accessGoogle {
+  min-height: 48px;
+  border-radius: 99px;
+  border: 1px solid #d2dae3;
+  color: #202733;
+  background: white;
+  font-size: 15px;
   font-weight: 550;
-  color: #233a35;
-  border-color: #cbd9dd;
-  background: linear-gradient(175deg, #ffffffed, #eef5f6a8);
-  box-shadow:
-    inset 0 2px 4px white,
-    inset 0 -2px 4px #bacdd638,
-    0 4px 10px #16382c14;
 }
-.fcAccess section :is(button[type="submit"], .accessGoogle):focus-visible {
-  outline-color: #13513c;
+.accessGoogle:hover {
+  background: #f1f6ff;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .fcAccess section :is(button[type="submit"], .accessGoogle):enabled:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.045);
+.fcAccess button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.accessPanel a[href*="privacy"] {
+  color: #536071;
+  font-size: 13px;
+  margin-top: 18px;
+  text-underline-offset: 3px;
+}
+.mobileBuddy {
+  display: none;
+}
+.skyFeatures {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: center;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.skyFeatures h2 {
+  font-size: clamp(46px, 5vw, 74px);
+  text-wrap: balance;
+  line-height: 1.01;
+}
+.skyFeatures [aria-live] {
+  min-height: clamp(196px, 17vw, 250px);
+  display: grid;
+  align-items: end;
+}
+.skyFeatures p {
+  font-size: clamp(16px, 1.4vw, 20px);
+  color: #283d50;
+  max-width: 39ch;
+  margin: 18px auto 0;
+  text-wrap: pretty;
+}
+.skyBuddy {
+  order: 5;
+  margin-top: 12px;
+  filter: drop-shadow(0 10px 12px #14274c1a);
+}
+.skyControls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 16px;
+}
+.skyControls button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  width: 26px;
+}
+.skyControls span {
+  width: 7px;
+  height: 7px;
+  border-radius: 20px;
+  background: #627d96;
+}
+.skyControls [aria-pressed="true"] span {
+  width: 21px;
+  background: #1e344a;
+}
+.skyControls button:is(:first-child, :last-child) {
+  width: 44px;
+  border: 1px solid #fff9;
+  border-radius: 100%;
+  background: #ffffffb5;
+  margin-inline: 8px;
+}
+.skyControls button:hover {
+  background: white;
+  border-radius: 30px;
+}
+.featureMore {
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  .skyFeatures {
+    display: none;
   }
-}
-@media (max-width: 48rem) {
-  .fcAccess section input:not([type="checkbox"]) {
-    font-size: 16px;
+  .accessLayout {
+    display: block;
+    max-width: 480px;
+    padding: 30px 0 12px;
   }
-}
-
-.fcAccess .accessDestination {
-  margin-bottom: 6px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #476154;
-}
-.fcAccess section {
-  min-width: 0;
+  .accessPanel {
+    padding: clamp(20px, 5vw, 32px);
+    border-radius: 22px;
+  }
+  .accessTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .accessPanel h2 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+  .mobileBuddy {
+    display: flex;
+    flex: none;
+  }
+  .accountSwitch p {
+    margin-top: 4px;
+  }
+  .credentials {
+    margin-top: 20px;
+  }
+  .accountOptions,
+  .accountOptions label {
+    font-size: 13px;
+  }
 }

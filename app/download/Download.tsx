@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { ArrowUpRight, Smartphone, LogOut, Check } from "lucide-react";
@@ -11,6 +12,7 @@ import { logout } from "@/lib/auth-context";
 import { saveEngagement } from "./engagement";
 import { Brand } from "@/components/Brand";
 import "@/components/companion.css";
+import "@/components/landscape.css";
 import "./download.css";
 const wishes = [
   "Improve my credit score",
@@ -53,7 +55,7 @@ export default function Download({
   if (device === "ios") stores.reverse();
   if (setup)
     return (
-      <main className="fcGlass group/app">
+      <main className="fcGlass group/app skyPage finnySky">
         <FinnyOnboarding
           draft={draft}
           readOnly={readonlyProfile}
@@ -83,9 +85,11 @@ export default function Download({
       </main>
     );
   return (
-    <main className="fcGet">
-      <header>
-        <Brand />
+    <main className="fcGet skyPage">
+      <header className="skyBar">
+        <Link href="/login/welcome">
+          <Brand />
+        </Link>
         <button onClick={logout}>
           <LogOut size={16} /> Sign out
         </button>
@@ -103,8 +107,8 @@ export default function Download({
             </p>
             <h2>Take FinCreds with you</h2>
             <p>
-              Track your score, plan repayments and get reminders before bills
-              are due.
+              Use the same account on your phone to keep track of credit,
+              payments and reminders.
             </p>
           </div>
         </div>
@@ -115,7 +119,7 @@ export default function Download({
                 <Smartphone size={25} />
                 <h3>{s.name}</h3>
                 {s.url ? (
-                  <a href={s.url}>
+                  <a className="skyAction" href={s.url}>
                     Get it on {s.store} <ArrowUpRight size={17} />
                   </a>
                 ) : (
@@ -156,7 +160,7 @@ export default function Download({
             <p>
               {readonlyProfile
                 ? "We couldn’t load your answers. Refresh to try again."
-                : "Finny can help you set your first credit goal."}
+                : "Choose what you want to work on in the app."}
             </p>
           </div>
           {!readonlyProfile && (
