@@ -14,6 +14,11 @@ import Dashboard from "@/components/Dashboard";
 export default async function DashboardPage() {
   const session = await verified(true);
   if (!session) redirect("/login");
+  if (
+    process.env.NODE_ENV === "production" ||
+    process.env.FINCREDS_SYNTHETIC_LAB !== "true"
+  )
+    redirect("/download");
   const { data: preferences } = await session.db
     .from("fc_engagement")
     .select("profile")
@@ -112,10 +117,7 @@ export default async function DashboardPage() {
       <div id="reports">
         <ReportCenter
           latestId={latest?.id}
-          lab={
-            process.env.NODE_ENV !== "production" &&
-            process.env.FINCREDS_SYNTHETIC_LAB === "true"
-          }
+          lab={process.env.FINCREDS_SYNTHETIC_LAB === "true"}
         />
       </div>
     </Dashboard>

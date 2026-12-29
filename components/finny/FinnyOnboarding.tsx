@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useFinnyReducedMotion } from "./useFinnyReducedMotion";
 import {
   AlertCircle,
   ArrowLeft,
@@ -65,6 +66,8 @@ const parseRupeesOrNull = (raw: string): number | null => {
 };
 
 interface FinnyOnboardingProps {
+  downloadFlow?: boolean;
+  readOnly?: boolean;
   draft: Profile;
   wishes: readonly string[];
   today: string;
@@ -83,6 +86,8 @@ export function FinnyOnboarding({
   today,
   demo,
   view,
+  downloadFlow = false,
+  readOnly = false,
   nextTitle,
   editor,
   onChange,
@@ -96,7 +101,7 @@ export function FinnyOnboarding({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const goalTimerRef = useRef<number | null>(null);
-  const systemReduced = useReducedMotion();
+  const systemReduced = useFinnyReducedMotion();
 
   const companionPrefs = draft.companion ?? {};
   const reduceAnimations = Boolean(
@@ -150,7 +155,10 @@ export function FinnyOnboarding({
     if (!exists && !reduceAnimations) {
       setGoalReacting(true);
       if (goalTimerRef.current) window.clearTimeout(goalTimerRef.current);
-      goalTimerRef.current = window.setTimeout(() => setGoalReacting(false), 780);
+      goalTimerRef.current = window.setTimeout(
+        () => setGoalReacting(false),
+        780,
+      );
     }
   }
 
@@ -373,17 +381,21 @@ export function FinnyOnboarding({
 
   const progressPct = ((step + 1) / TOTAL_ONBOARDING_STEPS) * 100;
   const primaryLabel =
-    step === 0
-      ? "Let's get started"
-      : step === 6
-        ? "Set my goal"
-        : step === 7
-          ? "See my personal plan"
-          : step === 8
-            ? demo
-              ? "Start my journey"
-              : "Save and start my journey"
-            : "Continue";
+    downloadFlow && step === TOTAL_ONBOARDING_STEPS - 1
+      ? readOnly
+        ? "Continue to download"
+        : "Save and continue to download"
+      : step === 0
+        ? "Let's get started"
+        : step === 6
+          ? "Set my goal"
+          : step === 7
+            ? "See my personal plan"
+            : step === 8
+              ? demo
+                ? "Start my journey"
+                : "Save and start my journey"
+              : "Continue";
 
   const activeGoalLine =
     draft.goals.length > 0
@@ -469,7 +481,10 @@ export function FinnyOnboarding({
           className={`foScreen ${step === 0 || step === 8 ? "foHeroStage" : ""}`}
           initial={reduceAnimations ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceAnimations ? 0 : 0.22, ease: "easeOut" }}
+          transition={{
+            duration: reduceAnimations ? 0 : 0.22,
+            ease: "easeOut",
+          }}
         >
           {/* Screen 1 — Meet your buddy */}
           {step === 0 && (
@@ -494,9 +509,13 @@ export function FinnyOnboarding({
                 A calmer path to better credit
               </h1>
               <p className="foSubtitle">
-                {demo
-                  ? "Practice with fictional figures. Changes reset when you refresh."
-                  : "Answer a few quick questions to build your personal plan. Never enter account numbers or passwords."}
+                {downloadFlow
+                  ? readOnly
+                    ? "Saving is unavailable. You can skip to download or try the questions without saving."
+                    : "Answer a few optional questions before downloading FinCreds. Never enter account numbers or passwords."
+                  : demo
+                    ? "Practice with fictional figures. Changes reset when you refresh."
+                    : "Answer a few quick questions to build your personal plan. Never enter account numbers or passwords."}
               </p>
               <div className="foHeroCtas">
                 <button
@@ -507,7 +526,15 @@ export function FinnyOnboarding({
                   {primaryLabel}
                   <ArrowRight size={17} aria-hidden="true" />
                 </button>
-                {demo ? (
+                {downloadFlow ? (
+                  <button
+                    type="button"
+                    className="foSampleLink"
+                    onClick={onExit}
+                  >
+                    Skip to app download
+                  </button>
+                ) : demo ? (
                   <button
                     type="button"
                     className="foSampleLink"
@@ -595,7 +622,11 @@ export function FinnyOnboarding({
                   ? `Nice to meet you, ${userName}. What would you like to achieve?`
                   : "What would you like to achieve?"}
               </h1>
-              <div className="foGoalGrid" role="group" aria-label="Credit goals">
+              <div
+                className="foGoalGrid"
+                role="group"
+                aria-label="Credit goals"
+              >
                 {wishes.map((wishLabel, idx) => {
                   const Icon = GOAL_ICONS[idx] ?? TrendingUp;
                   const selected = draft.goals.includes(idx);
@@ -877,16 +908,18 @@ export function FinnyOnboarding({
                 </div>
               </div>
 
-              <div className="foHelpChips" role="group" aria-label="Explain terms">
+              <div
+                className="foHelpChips"
+                role="group"
+                aria-label="Explain terms"
+              >
                 {Object.entries(HELP_TIPS).map(([key, item]) => (
                   <button
                     type="button"
                     key={key}
                     className="foChipBtn"
                     aria-pressed={helpTopic === key}
-                    onClick={() =>
-                      setHelpTopic(helpTopic === key ? null : key)
-                    }
+                    onClick={() => setHelpTopic(helpTopic === key ? null : key)}
                   >
                     <Info size={14} aria-hidden="true" />
                     {item.label}
@@ -897,7 +930,9 @@ export function FinnyOnboarding({
               {view ? (
                 <div className="foPanel">
                   {view.accounts.length === 0 ? (
-                    <p className="foSubtitle">No accounts listed in this report.</p>
+                    <p className="foSubtitle">
+                      No accounts listed in this report.
+                    </p>
                   ) : (
                     view.accounts.map((acc) => (
                       <div key={acc.id} className="foAccountCard">

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useFinnyReducedMotion } from "./useFinnyReducedMotion";
 import gsap from "gsap";
 import {
   FINNY_SIZES,
@@ -47,7 +48,7 @@ export function FinnyMascot({
   className = "",
 }: FinnyMascotProps) {
   const uid = useId().replace(/:/g, "");
-  const systemReduced = useReducedMotion();
+  const systemReduced = useFinnyReducedMotion();
   const staticMode = Boolean(systemReduced || reduceAnimations);
   const introRef = useRef<HTMLDivElement>(null);
   const px = FINNY_SIZES[size];

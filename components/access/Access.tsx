@@ -170,8 +170,8 @@ function SignIn({
       <div>
         <p className="accessDestination">
           {signup
-            ? "Set up your personal dashboard"
-            : "Access your FinCreds dashboard"}
+            ? "Create your FinCreds account"
+            : "Sign in to get the FinCreds app"}
         </p>
         <h2
           id="signin-title"
@@ -183,7 +183,7 @@ function SignIn({
           <div role="status" className="mt-8 space-y-6 break-words">
             <p>
               Open the confirmation link sent to <strong>{sent}</strong> to
-              activate your account and open your dashboard. Check your spam
+              activate your account and meet Finny. Check your spam
               folder if needed.
             </p>
             <Link className={textLink} href="/login">

@@ -8,7 +8,12 @@ export const config = {
   zone: "Asia/Kolkata",
   currency: "INR",
   reportSources: sources,
-  features: { reports: false, demo: process.env.NEXT_PUBLIC_DEMO === "true" },
+  features: {
+    reports: false,
+    demo:
+      process.env.NODE_ENV !== "production" &&
+      process.env.NEXT_PUBLIC_DEMO === "true",
+  },
   maxBytes: 32768,
   timeout: 20000,
 } as const;

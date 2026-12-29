@@ -1,6 +1,6 @@
 # FinCreds engagement rollout
 
-Open /demo#setup for the synthetic flow. The demo keeps its selected report and resets on reload. The account flow opens setup at /dashboard when no profile start date or report exists. Explicit deep links still work.
+After authentication, /download opens Finny for visitors without a saved profile start date. Completing the questions saves the profile and opens the app download options. Skipping goes directly to downloads without saving. Returning users can review answers. Production redirects authenticated /dashboard visits to /download and disables /demo. For local synthetic review, enable NEXT_PUBLIC_DEMO and open /demo#setup in development.
 
 The onboarding estimate is self-entered. Required payments must include the minimums entered on individual accounts. Blank costs keep the estimate unavailable. A saved report takes precedence. The simulator needs a report and checks the lower of the available amount and personal ceiling.
 

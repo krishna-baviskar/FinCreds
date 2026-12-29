@@ -11,7 +11,9 @@ Use synthetic scenarios only. Keep secrets in .env.local and the Vercel project 
 5. Set VAPID_SUBJECT to mailto: followed by your monitored contact email. Copy NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and CRON_SECRET from the generated local values into Vercel. To generate a fresh pair on a new machine run npx web-push generate-vapid-keys and use a password manager to generate a separate random 32-byte cron secret. Keep the pair stable across deployments. Key changes require resubscription.
 6. Add these settings in Vercel Project Settings ? Environment Variables for Production. Redeploy after changes. Restart npm run dev for local changes. Check that Vercel lists /api/advice/weekly as a Monday job at 04:30 UTC. Allow for scheduling delays. The endpoint requires Authorization Bearer with CRON_SECRET.
 
-## Verify with a synthetic account
+## Verify with a synthetic account in the local development lab
+
+The production website ends at app download. The following dashboard controls require npm run dev with FINCREDS_SYNTHETIC_LAB=true. Web Push subscriptions do not register native mobile devices.
 
 - Sign in, open /dashboard#alerts and enable the advice inbox. Enable device alerts separately and grant permission. On iOS use the installed Home Screen app. Use a personal browser profile. Subscription endpoints and keys are stored until removal or expiration. Disable device alerts before leaving a shared device.
 - Ask a simulation chat question or opt into Gemini assistance in the saved report coach. Only successful Gemini replies and AI-assisted summaries create entries. A deterministic fallback does not. The inbox shows the latest 30. Reopen it to refresh. Tap the generic device alert to open the inbox. Mark the entry read, then check that another account cannot see it.

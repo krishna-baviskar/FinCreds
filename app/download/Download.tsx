@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { ArrowUpRight, Smartphone, LogOut, Check } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useFinnyReducedMotion } from "@/components/finny/useFinnyReducedMotion";
 import { FinnyMascot } from "@/components/finny/FinnyMascot";
 import { FinnyOnboarding } from "@/components/finny/FinnyOnboarding";
 import { blank, type Profile } from "@/lib/engagement";
@@ -42,9 +43,9 @@ export default function Download({
   ios,
 }: Props) {
   const [draft, setDraft] = useState(profile ?? blank);
-  const [setup, setSetup] = useState(false);
+  const [setup, setSetup] = useState(!profile?.start);
   const [message, setMessage] = useState("");
-  const reduce = useReducedMotion();
+  const reduce = useFinnyReducedMotion();
   const stores = [
     { id: "android", name: "Android", store: "Google Play", url: android },
     { id: "ios", name: "iPhone", store: "App Store", url: ios },
@@ -55,6 +56,8 @@ export default function Download({
       <main className="fcGlass group/app">
         <FinnyOnboarding
           draft={draft}
+          downloadFlow
+          readOnly={readonlyProfile}
           wishes={wishes}
           demo={false}
           today={today}
@@ -64,6 +67,12 @@ export default function Download({
           onExit={() => setSetup(false)}
           onComplete={async (final) => {
             setSetup(false);
+            if (readonlyProfile) {
+              setMessage(
+                "Your answers were not saved. You can still download the app.",
+              );
+              return;
+            }
             setDraft(final);
             setMessage("Saving your answers…");
             const ok = await saveEngagement(owner, final).catch(() => false);

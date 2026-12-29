@@ -6,6 +6,10 @@ India-focused educational simulator with a 24-month timeline, scheduled scenario
 
 See [Gemini and Web Push setup](docs/GEMINI_PUSH.md) for hosted AI, the notification migration and device permissions.
 
+## Website flow
+
+The production site offers registration, login, password recovery, optional Finny onboarding and app downloads. Set FINCREDS_PLAY_URL and FINCREDS_IOS_URL to the published store links to enable download buttons and QR codes. The mobile app is maintained separately. Financial dashboards remain available for local development only.
+
 ## Get started
 
 Use Node 24 LTS or compatible newer Node with npm. Verification used Node 26.15.1. Run `npm ci` for a locked install or `npm install` to update dependencies. Copy .env.example to .env.local if no local configuration exists. Run `npm run dev` and open http://localhost:3000/login. Restart after environment changes. Rebuild for production.
