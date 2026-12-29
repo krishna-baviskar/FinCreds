@@ -1017,8 +1017,7 @@ export function HomeOne({
           </div>
           <div className="xCredits">
             <span>
-              FinCreds · Design by{" "}
-              <a href="https://fintechx-wbs.framer.website/">Webestica</a>
+              FinCreds · Design by Krishna <span aria-hidden="true">❤️</span>
             </span>
             <a href="#top" aria-label="Back to top">
               ↑
