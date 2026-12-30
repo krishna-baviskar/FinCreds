@@ -484,11 +484,6 @@ npx vercel@63.0.0 dev --local
 [![Website](https://img.shields.io/badge/Portfolio-k22.vercel.app-2854ce?logo=vercel&logoColor=white)](https://k22.vercel.app/)
 
 ---
-
-## Attribution & License
-
-Adapted with requester-confirmed permission from **AI Credit Sandbox** by Abdulwakil Abdulkadir (project management and AI), Gavino Vargas (frontend), Jadyn Gray (backend), and Jiashu Hu (data and testing). No upstream license file was supplied; this attribution does not grant redistribution rights to upstream materials. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full details.
-
 Original FinCreds contributions are licensed under the [MIT License](LICENSE).
 
 <div align="center">
