@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="app/icon.svg" alt="FinCreds logo" width="84" height="84" />
+
 # FinCreds
 
 **A smarter path to better credit.**
