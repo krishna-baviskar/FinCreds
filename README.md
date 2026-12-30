@@ -49,6 +49,7 @@ FinCreds is a full-stack credit education, financial simulation, planning, payme
 - [Deployment (Vercel Services)](#deployment-vercel-services)
 - [Mobile Companion Release (v1.0.0)](#mobile-companion-release-v100)
 - [Documentation & Community](#documentation--community)
+- [Author & Contact](#author--contact)
 - [Attribution & License](#attribution--license)
 
 ---
@@ -470,6 +471,17 @@ npx vercel@63.0.0 dev --local
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Phase plan and release checks |
 | [docs/PHASE_01_PARITY_MATRIX.md](docs/PHASE_01_PARITY_MATRIX.md) | Recovery branch parity matrix |
 | [docs/PHASE_01_RECOVERY_REPORT.md](docs/PHASE_01_RECOVERY_REPORT.md) | Recovery branch report |
+
+---
+
+## Author & Contact
+
+**Krishna Baviskar**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/krishna-baviskar)
+[![Email](https://img.shields.io/badge/Email-krishnabaviskar40%40gmail.com-EA4335?logo=gmail&logoColor=white)](mailto:krishnabaviskar40@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-krishna--baviskar-181717?logo=github&logoColor=white)](https://github.com/krishna-baviskar)
+[![Website](https://img.shields.io/badge/Portfolio-k22.vercel.app-2854ce?logo=vercel&logoColor=white)](https://k22.vercel.app/)
 
 ---
 
